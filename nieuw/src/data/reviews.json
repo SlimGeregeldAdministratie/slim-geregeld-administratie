@@ -1,6 +1,6 @@
 {
  "_uitleg": "Reviews en scores voor de site. De n8n-flow \"Site: reviews bijwerken\" werkt op de laatste dag van de maand de scores bij en voegt nieuwe reviews toe (minimaal 4 sterren, niet op de uitsluitlijst). Handmatig mag je branche, bedrijf, foto, link, vertaling en de volgorde aanpassen; die laat de flow staan. De lijst gezien bevat elke review die al beoordeeld is (getoond of bewust niet); alleen reviews die daar niet in staan voegt de flow toe, en daarna zet hij ze in gezien.",
- "bijgewerkt": "2026-11-22",
+ "bijgewerkt": "2026-11-30",
  "google": {
   "score": "4,9",
   "aantal": 17,
@@ -22,6 +22,7 @@
  "gezien": [
   "google:andries min",
   "google:barry sims",
+  "google:benthe bomans",
   "google:burak sahin",
   "google:christel pronk",
   "google:daan van der mark",
@@ -199,6 +200,16 @@
    "link": "https://maps.app.goo.gl/cz2LpkpYzyJQTiyg6",
    "tekst": "Prima, lekker makkelijk zo.",
    "vertaling": "Great, nice and easy this way."
+  },
+  {
+   "bron": "google",
+   "naam": "Benthe Bomans",
+   "sterren": 5,
+   "taal": "nl",
+   "tekst": "Top boekhouder Begin dit jaar ben ik de samenwerking gestart met Kyle van SlimGeregeld Administratie voor de boekhouding van mijn BV. Kyle is betrokken, communiceert proactief en komt zijn afspraken na. Hij ondersteunt waar nodig, denkt mee en geeft waardevol advies wanneer hij mogelijkheden zie. Een prettige en betrouwbare samenwerking. Zeker een aanrader!",
+   "datum": "2026-11-02",
+   "vertaling": "Top bookkeeper. Earlier this year, I started working with Kyle from SlimGeregeld Administratie for the bookkeeping of my BV. Kyle is committed, communicates proactively, and honors his agreements. He provides support where needed, thinks along with you, and offers valuable advice when he sees opportunities. A pleasant and reliable collaboration. Highly recommended!",
+   "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT205NWJXVnJUVUpxTjNadGVqUmhNVXRVTmxKSWVtYxAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841"
   }
  ]
 }
