@@ -18,6 +18,8 @@ faq:
   - q: "Kan ik btw terugvragen op een zakelijke aankoop die ik privé betaalde?"
     a: "Dat kan alleen als je aan de voorwaarden voor btw-aftrek voldoet. De boeking als privéstorting geeft op zichzelf geen recht op btw-aftrek."
 kort: ["Bewaar bonnen en facturen van zakelijke kosten die je privé betaalde voordat je zakelijke rekening open was.", "Boek de zakelijke kosten met een privéstorting als tegenboeking.", "De kosten kunnen je winst verlagen. De privéstorting geeft geen extra aftrek."]
+klikken: 0
+klikkenBijgewerkt: 2026-11-30
 status: live
 image: /blog/img/zakelijke-kosten-prive-betaald-boeken.png
 ---

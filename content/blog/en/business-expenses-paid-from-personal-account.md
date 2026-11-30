@@ -18,6 +18,8 @@ faq:
   - q: "Can I reclaim VAT on a personally paid business purchase?"
     a: "Only if the conditions for reclaiming VAT are met. Recording the payment as a capital contribution does not establish VAT entitlement."
 kort: ["Keep receipts and invoices for business costs you paid personally before opening your business account.", "Record qualifying expenses in your sole proprietorship with a private capital contribution as the corresponding entry.", "The expense can reduce profit. The capital contribution creates no additional deduction."]
+klikken: 0
+klikkenBijgewerkt: 2026-11-30
 status: live
 image: /blog/img/business-expenses-paid-from-personal-account.png
 ---
