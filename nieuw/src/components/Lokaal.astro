@@ -15,17 +15,25 @@ interface Props {
 const { plaats, titel, omschrijving, h1, sub, plaatsen, faq, foto } = Astro.props;
 const rest = plaatsen.filter((p) => p !== plaats);
 const omgeving = rest.length ? `zoals ${rest.slice(0, -1).join(', ')}${rest.length > 1 ? ' of ' : ''}${rest[rest.length - 1]}` : '';
+// Eigen dienst per plaats; de organisatie zelf (adres, KvK, reviews) staat al in Basis onder #org.
 const ld = {
-  '@context': 'https://schema.org', '@type': 'AccountingService',
-  '@id': 'https://slim-geregeld.nl/#org',
-  name: 'Slim Geregeld Administratie', url: 'https://slim-geregeld.nl/',
-  telephone: '+31621311043', email: 'kyle@slim-geregeld.nl',
-  priceRange: '€95 per maand',
+  '@context': 'https://schema.org', '@type': 'Service',
+  '@id': `https://slim-geregeld.nl${Astro.url.pathname}#dienst`,
+  name: `Boekhouder ${plaats}`,
+  serviceType: 'Boekhouding, btw-aangifte en jaarcijfers',
+  description: omschrijving,
+  provider: { '@id': 'https://slim-geregeld.nl/#org' },
   areaServed: plaatsen.map((p) => ({ '@type': 'City', name: p })),
+  availableLanguage: ['nl', 'en'],
+  offers: {
+    '@type': 'Offer', price: '95', priceCurrency: 'EUR',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: '95', priceCurrency: 'EUR', unitText: 'maand', valueAddedTaxIncluded: false },
+    description: 'Eenmanszaak of vof, volledige service',
+  },
 };
 ---
 <Basis titel={titel} omschrijving={omschrijving}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Fragment slot="head"><script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} /></Fragment>
   <Paginakop
     kruimel={`Boekhouder ${plaats}`}
     tag={`Boekhouder ${plaats}`}
