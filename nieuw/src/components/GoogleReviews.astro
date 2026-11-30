@@ -2,10 +2,15 @@
 /* Reviewblok: Google en Moneybird door elkaar, met per kaart de bron.
    Scores bovenaan; die kunnen live worden bijgewerkt via data-live (n8n),
    met de waarden uit reviews.ts als terugval. */
-import { google, moneybird, reviews } from '../data/reviews';
+import { google, moneybird, reviews, plaatsing, zelfdePersoon } from '../data/reviews';
 interface Props { taal?: 'nl' | 'en' | 'ja'; titel?: string; max?: number; eerst?: string[] }
 /* eerst: namen van reviews die bij deze pagina passen; die komen vooraan. */
-const { taal = 'nl', titel, max = 9, eerst = [] } = Astro.props;
+const { taal = 'nl', titel, max = 9, eerst: eerstCode = [] } = Astro.props;
+/* De pagina herkennen aan het pad; staat er voor dit pad een keuze in
+   reviews.json (veld plaatsing), dan gaat die voor de keuze in de code. */
+const pad = (Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/')) || '/';
+const eerst: string[] = plaatsing[pad] ?? eerstCode;
+const persoon = (n: string) => { const g = zelfdePersoon.find((x) => x.includes(n)); return g ? g[0] : n; };
 const T = taal === 'ja'
   ? { titel: 'お客様の声', op: { google: 'Google', moneybird: 'Moneybird' }, reviews: '件のレビュー', meer: '続きを読む', vertaald: '', vertaaldMb: '' }
   : taal === 'en'
@@ -18,7 +23,9 @@ const lijst = reviews
   .filter((r) => (taal === 'nl' ? r.taal === 'nl' : taal === 'ja' ? r.taal === 'en' : r.taal === 'en' || !!r.vertaling))
   .map((r, i) => ({ r: { ...r, vertaald: taal === 'en' && r.taal === 'nl', tekst: taal === 'en' && r.taal === 'nl' ? r.vertaling! : r.tekst }, i }))
   .sort((a, b) => rang(a.r.naam) - rang(b.r.naam) || Number(a.r.vertaald) - Number(b.r.vertaald) || a.i - b.i)
-  .map((x) => x.r).slice(0, max);
+  .map((x) => x.r)
+  .filter((r, i, alle) => r.naam === 'Anoniem' || alle.findIndex((x) => persoon(x.naam) === persoon(r.naam)) === i)
+  .slice(0, max);
 const EN: Record<string, string> = { 'consultant, bv': 'consultant, BV', 'online marketeer': 'online marketer', 'evenementen': 'events', 'bouwbedrijf': 'construction', 'timmerman': 'carpenter', 'aangifte inkomstenbelasting': 'income tax return', 'visual en motion designer': 'visual and motion designer', "zzp'er, aangifte IB": 'freelancer, income tax return', 'evenementen en logistiek': 'events and logistics' };
 /* Initiaal van een anonieme review: A, in beide talen. */
 const branche = (b?: string) => (b && taal === 'en' ? EN[b] ?? b : b);
@@ -27,7 +34,7 @@ const sterren = (n: number) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'
 const G = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`;
 const MB = `<img class="mb-logo" src="/img/moneybird.svg" alt="" width="18" height="18">`;
 ---
-<div class="gr">
+<div class="gr" data-pagina={pad} data-taal={taal} data-eerst={eerst.join('|')}>
   <div class="gr-kop">
     <h2>{titel ?? T.titel}</h2>
     <div class="scores">
