@@ -11,7 +11,10 @@
     "taal": "nl",
     "blogSlug": "apply-kor-2026-moneybird-deadline",
     "cluster": "zzp-btw",
-    "toon": false
+    "toon": false,
+    "impressies": 5,
+    "impressiesBijgewerkt": "2026-11-30",
+    "reacties": 1
   },
   {
     "id": "urn:li:share:7532020459572252672",
@@ -25,7 +28,10 @@
     "taal": "nl",
     "blogSlug": "sole-trader-year-end-documents",
     "cluster": "jaarwerk",
-    "toon": false
+    "toon": false,
+    "impressies": 8,
+    "impressiesBijgewerkt": "2026-11-30",
+    "reacties": 0
   },
   {
     "id": "urn:li:share:7531295672227020800",
@@ -39,7 +45,10 @@
     "taal": "en",
     "blogSlug": "djtt-change-of-purpose-opening-balance-sheet",
     "cluster": "djtt",
-    "toon": false
+    "toon": false,
+    "impressies": 7,
+    "impressiesBijgewerkt": "2026-11-30",
+    "reacties": 1
   },
   {
     "id": "urn:li:share:7530933305714589697",
@@ -53,7 +62,10 @@
     "taal": "nl",
     "blogSlug": null,
     "cluster": "zzp-btw",
-    "toon": true
+    "toon": true,
+    "impressies": 456,
+    "impressiesBijgewerkt": "2026-11-30",
+    "reacties": 4
   },
   {
     "id": "urn:li:share:7530570899901554688",
@@ -68,8 +80,8 @@
     "blogSlug": "daft-after-approval-six-months-to-invest",
     "cluster": "daft-verlenging",
     "toon": false,
-    "impressies": 11,
-    "impressiesBijgewerkt": "2026-11-23",
+    "impressies": 12,
+    "impressiesBijgewerkt": "2026-11-30",
     "reacties": 0
   },
   {
@@ -123,8 +135,8 @@
     "blogSlug": "holding-company-above-dutch-bv",
     "cluster": "bv-dga",
     "toon": false,
-    "impressies": 13,
-    "impressiesBijgewerkt": "2026-11-23",
+    "impressies": 14,
+    "impressiesBijgewerkt": "2026-11-30",
     "reacties": 0
   },
   {
@@ -140,8 +152,8 @@
     "blogSlug": null,
     "cluster": "daft-verlenging",
     "toon": true,
-    "impressies": 139,
-    "impressiesBijgewerkt": "2026-11-23",
+    "impressies": 144,
+    "impressiesBijgewerkt": "2026-11-30",
     "reacties": 4
   },
   {
@@ -157,8 +169,8 @@
     "blogSlug": null,
     "cluster": "bv-dga",
     "toon": true,
-    "impressies": 956,
-    "impressiesBijgewerkt": "2026-11-23",
+    "impressies": 959,
+    "impressiesBijgewerkt": "2026-11-30",
     "reacties": 16
   },
   {
@@ -174,8 +186,8 @@
     "taal": "nl",
     "cluster": "zzp-btw",
     "blogSlug": null,
-    "impressies": 124,
-    "impressiesBijgewerkt": "2026-11-23",
+    "impressies": 133,
+    "impressiesBijgewerkt": "2026-11-30",
     "reacties": 5
   },
   {
