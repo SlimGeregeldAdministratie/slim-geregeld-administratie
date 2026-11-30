@@ -28,10 +28,19 @@ document.addEventListener('DOMContentLoaded',function(){
   var pad=location.pathname.replace(/\/$/,'')||'/';
   var naam=(document.title.split(' | ')[0]||'').trim();
   var waar=pad==='/'?(nl?'de homepage':'the homepage'):(nl?'de pagina "'+naam+'"':'the page "'+naam+'"');
-  var tekst=nl?'Hoi Kyle, ik kom via '+waar+' op slim-geregeld.nl. Mijn vraag: ':'Hi Kyle, I found you via '+waar+' on slim-geregeld.nl. My question: ';
+  /* Herkomst uit bron.js (zelfde label als in de formulieren), zonder cookies: de
+     verwijzende site of een ?via=-label. Alleen een leesbare naam, geen ID. */
+  var b=(window.sgBron&&window.sgBron())||{}, v=b.via||'', herkomst='';
+  var namen={'ref-google':'Google','ref-bing':'Bing','ref-duckduckgo':'DuckDuckGo','ref-chatgpt':'ChatGPT','ref-perplexity':'Perplexity','ref-claude':'Claude','ref-gemini':'Gemini','ref-copilot':'Copilot','ref-linkedin':'LinkedIn','ref-instagram':'Instagram','ref-facebook':'Facebook','ref-reddit':'Reddit','ref-moneybird':'Moneybird','gbp':'Google Maps'};
+  if(namen[v]) herkomst=namen[v];
+  else if(/^ads/.test(v)) herkomst=nl?'een advertentie':'an ad';
+  else if(/^ref-/.test(v)) herkomst=v.slice(4);
+  else if(v) herkomst=v;
+  var gevonden=herkomst?(nl?' (gevonden via '+herkomst+')':' (found via '+herkomst+')'):'';
+  var tekst=nl?'Hoi Kyle, ik kom via '+waar+' op slim-geregeld.nl'+gevonden+'. Mijn vraag: ':'Hi Kyle, I found you via '+waar+' on slim-geregeld.nl'+gevonden+'. My question: ';
   document.querySelectorAll('a[href^="https://wa.me/31621311043"]').forEach(function(a){
     a.href='https://wa.me/31621311043?text='+encodeURIComponent(tekst);
-    a.addEventListener('click',function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'whatsapp_klik',pagina:pad});});
+    a.addEventListener('click',function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'whatsapp_klik',pagina:pad,bron:v||'onbekend'});});
   });
 });
 (function(){
