@@ -213,7 +213,67 @@
    "branche": "consultant, bv"
   }
  ],
- "plaatsing": {},
+ "plaatsing": {
+  "/boekhouder-amsterdam/": [
+   "Benthe Lokhorst",
+   "Mirte Groen",
+   "Dany Cramer",
+   "Daan van der Mark"
+  ],
+  "/boekhouder-zaanstreek/": [
+   "Dany Cramer",
+   "Mirte Groen",
+   "Daan van der Mark",
+   "Christel Pronk"
+  ],
+  "/daft/renewal/": [
+   "Anoniem",
+   "Barry Sims",
+   "Orlando Guerra"
+  ],
+  "/djtt/": [
+   "Anoniem",
+   "Barry Sims",
+   "Orlando Guerra"
+  ],
+  "/djtt/ja/": [
+   "Anoniem",
+   "Barry Sims",
+   "Orlando Guerra"
+  ],
+  "/en/": [
+   "Anoniem",
+   "Barry Sims",
+   "Orlando Guerra",
+   "Jozsa-Fetzer Huba"
+  ],
+  "/en/about/": [
+   "Anoniem",
+   "Jozsa-Fetzer Huba",
+   "Barry Sims",
+   "Orlando Guerra"
+  ],
+  "/en/bookkeeping/": [
+   "Anoniem",
+   "Jozsa-Fetzer Huba",
+   "Mirte Groen",
+   "Daan van der Mark"
+  ],
+  "/over/": [
+   "Dany Cramer",
+   "Benthe Lokhorst",
+   "Umesh ten Kate",
+   "Nosh van Campenhout",
+   "Mirte Groen"
+  ],
+  "/tarieven/": [
+   "Mirte Groen",
+   "Benthe Lokhorst",
+   "Daan van der Mark",
+   "Christel Pronk",
+   "Edwin Postma"
+  ]
+ },
  "zelfde_persoon": [
   [
    "Benthe Lokhorst",
