@@ -31,7 +31,8 @@ document.addEventListener('DOMContentLoaded',function(){
   /* Herkomst uit bron.js (zelfde label als in de formulieren), zonder cookies: de
      verwijzende site of een ?via=-label. Alleen een leesbare naam, geen ID. */
   var b=(window.sgBron&&window.sgBron())||{}, v=b.via||'', herkomst='';
-  var namen={'ref-google':'Google','ref-bing':'Bing','ref-duckduckgo':'DuckDuckGo','ref-chatgpt':'ChatGPT','ref-perplexity':'Perplexity','ref-claude':'Claude','ref-gemini':'Gemini','ref-copilot':'Copilot','ref-linkedin':'LinkedIn','ref-instagram':'Instagram','ref-facebook':'Facebook','ref-reddit':'Reddit','ref-moneybird':'Moneybird','gbp':'Google Maps'};
+  var namen={'ref-google':'Google','ref-bing':'Bing','ref-duckduckgo':'DuckDuckGo','ref-ecosia':'Ecosia','ref-startpage':'Startpage','ref-brave':'Brave','ref-qwant':'Qwant','ref-kagi':'Kagi','ref-yahoo':'Yahoo','ref-yandex':'Yandex','ref-chatgpt':'ChatGPT','ref-perplexity':'Perplexity','ref-claude':'Claude','ref-gemini':'Gemini','ref-copilot':'Copilot','ref-mistral':'Mistral','ref-deepseek':'DeepSeek','ref-grok':'Grok','ref-metaai':'Meta AI','ref-youcom':'You.com','ref-phind':'Phind','ref-poe':'Poe','ref-linkedin':'LinkedIn','ref-instagram':'Instagram','ref-facebook':'Facebook','ref-threads':'Threads','ref-x':'X','ref-reddit':'Reddit','ref-youtube':'YouTube','ref-tiktok':'TikTok','ref-whatsapp':'WhatsApp','ref-pinterest':'Pinterest','ref-moneybird':'Moneybird','ref-kvk':'KVK','ref-trustpilot':'Trustpilot','ref-mail':'e-mail','gbp':'Google Maps',
+    'ads':'Google Ads','ads-nl':'Google Ads','ads-us':'Google Ads','ads-jp':'Google Ads','ads-microsoft':'Microsoft Ads','ads-linkedin':'LinkedIn Ads','ads-tiktok':'TikTok Ads'};
   if(namen[v]) herkomst=namen[v];
   else if(/^ads/.test(v)) herkomst=nl?'een advertentie':'an ad';
   else if(/^ref-/.test(v)) herkomst=v.slice(4);

@@ -16,7 +16,7 @@ const pad = Astro.url.pathname;
 ---
 <header class="kop">
   <div class="wrap kop-in">
-    <a class="merk" href={MENU.home}><img src="/img/logo.png" alt="" width="34" height="34"><span class="naam">Slim Geregeld<small>Administratie</small></span></a>
+    <a class="merk" href={MENU.home}><img src="/img/logo-136.png" alt="" width="34" height="34"><span class="naam">Slim Geregeld<small>Administratie</small></span></a>
     <nav class="hoofd" aria-label={taal === 'nl' ? 'Hoofdmenu' : 'Main menu'}>
       {MENU.items.map(([t, h]) => <a href={h} aria-current={pad === h ? 'page' : undefined}>{t}</a>)}
     </nav>
