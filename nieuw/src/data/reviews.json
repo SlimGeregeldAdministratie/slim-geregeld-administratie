@@ -213,71 +213,30 @@
    "branche": "consultant, bv"
   }
  ],
- "plaatsing": {
-  "/boekhouder-amsterdam/": [
-   "Benthe Lokhorst",
-   "Mirte Groen",
-   "Dany Cramer",
-   "Daan van der Mark"
-  ],
-  "/boekhouder-zaanstreek/": [
-   "Dany Cramer",
-   "Mirte Groen",
-   "Daan van der Mark",
-   "Christel Pronk"
-  ],
-  "/daft/renewal/": [
-   "Anoniem",
-   "Barry Sims",
-   "Orlando Guerra"
-  ],
-  "/djtt/": [
-   "Anoniem",
-   "Barry Sims",
-   "Orlando Guerra"
-  ],
-  "/djtt/ja/": [
-   "Anoniem",
-   "Barry Sims",
-   "Orlando Guerra"
-  ],
-  "/en/": [
-   "Anoniem",
-   "Barry Sims",
-   "Orlando Guerra",
-   "Jozsa-Fetzer Huba"
-  ],
-  "/en/about/": [
-   "Anoniem",
-   "Jozsa-Fetzer Huba",
-   "Barry Sims",
-   "Orlando Guerra"
-  ],
-  "/en/bookkeeping/": [
-   "Anoniem",
-   "Jozsa-Fetzer Huba",
-   "Mirte Groen",
-   "Daan van der Mark"
-  ],
-  "/over/": [
-   "Dany Cramer",
-   "Benthe Lokhorst",
-   "Umesh ten Kate",
-   "Nosh van Campenhout",
-   "Mirte Groen"
-  ],
-  "/tarieven/": [
-   "Mirte Groen",
-   "Benthe Lokhorst",
-   "Daan van der Mark",
-   "Christel Pronk",
-   "Edwin Postma"
-  ]
- },
+ "plaatsing": {},
  "zelfde_persoon": [
   [
    "Benthe Lokhorst",
    "Benthe Bomans"
   ]
+ ],
+ "beoordeeld": [
+  "Andries Min|",
+  "Anoniem|2026-11-17",
+  "Barry Sims|",
+  "Benthe Bomans|2026-11-02",
+  "Benthe Lokhorst|2026-10-15",
+  "Burak Sahin|",
+  "Christel Pronk|",
+  "Daan van der Mark|",
+  "Dany Cramer|2026-07-29",
+  "Edwin Postma|2026-10-30",
+  "Jeremy Gomes|",
+  "Jozsa-Fetzer Huba|",
+  "Mirte Groen|",
+  "Nosh van Campenhout|",
+  "Orlando Guerra|",
+  "Rafaël Bossto|",
+  "Umesh ten Kate|"
  ]
 }
