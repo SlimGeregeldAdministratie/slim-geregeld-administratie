@@ -1,5 +1,39 @@
 [
   {
+    "id": "urn:li:ugcPost:7533470014969016320",
+    "datum": "2026-12-01",
+    "kanaal": "profiel",
+    "titel": "Voorlopige aanslag 2026 gewijzigd na 15 oktober? Check dan je aanslag 2027",
+    "tekst": "Een wijziging na 15 oktober 2026 in je voorlopige aanslag 2026 staat waarschijnlijk nog niet in je aanslag 2027.\n\nDit geldt als je voor 2026 al een voorlopige aanslag inkomstenbelasting hebt. De Belastingdienst waarschuwt hiervoor.\n\nHeb je als ondernemer met een eenmanszaak je verwachte winst aangepast? Controleer dan ook de nieuwe aanslag zodra die binnenkomt.\n\nBij mij krijgen ondernemers elk kwartaal een tussenstand van hun inkomstenbelasting, gebaseerd op hun eigen boekhouding. Daarmee kunnen ze hun verwachte belasting naast hun voorlopige aanslag leggen.\n\nVoor deze controle zet ik de momenten even naast elkaar.\n\nMoment\tWat je controleert\nNa 15 oktober 2026\tHeb je je voorlopige aanslag 2026 gewijzigd?\nVanaf 1 december 2026\tIs het wijzigingsformulier voor 2027 beschikbaar?\nTweede helft december 2026\tKomt je wijziging terug in de aanslag 2027?\n\nOntbreekt je aanpassing? Dan kun je de voorlopige aanslag 2027 wijzigen in Mijn Belastingdienst. Het formulier heet 'Verzoek of wijziging voorlopige aanslag 2027'.\n\nJe aanpassing over 2026 kan dus ontbreken in de nieuwe aanslag. De eerste voorlopige aanslagen over 2027 worden in de tweede helft van december 2026 verstuurd.",
+    "afbeelding": "/nieuws/media/7533470014969016320/1.png",
+    "urlProfiel": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533470014969016320/",
+    "urlPagina": null,
+    "taal": "nl",
+    "blogSlug": null,
+    "cluster": "ib-aangifte",
+    "toon": true,
+    "media": {
+      "type": "carrousel",
+      "pdf": "/nieuws/media/7533470014969016320/carrousel.pdf",
+      "paginas": [
+        "/nieuws/media/7533470014969016320/1.png",
+        "/nieuws/media/7533470014969016320/2.png",
+        "/nieuws/media/7533470014969016320/3.png",
+        "/nieuws/media/7533470014969016320/4.png",
+        "/nieuws/media/7533470014969016320/5.png",
+        "/nieuws/media/7533470014969016320/6.png"
+      ],
+      "tekstPerPagina": [
+        "Voorlopige aanslag\nJe wijziging ontbreekt mogelijk\nControleer je aanslag 2027.",
+        "Stap 1\nPak je wijziging erbij\nHeb je na 15 oktober 2026 iets aangepast?",
+        "Stap 2\nVergelijk de aanslag\nDe eerste aanslagen komen in de tweede helft van december.",
+        "Stap 3\nControleer je verwachte winst\nLeg je eigen boekhouding ernaast.",
+        "Stap 4\nOntbreekt de wijziging?\nWijzigen kan vanaf 1 december via Mijn Belastingdienst.",
+        "Even controleren\nLeg je wijziging naast je aanslag\nPas 2027 aan als je wijziging ontbreekt."
+      ]
+    }
+  },
+  {
     "id": "urn:li:share:7533107611466928128",
     "datum": "2026-11-30",
     "kanaal": "pagina",
