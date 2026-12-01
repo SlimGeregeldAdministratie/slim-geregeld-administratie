@@ -208,9 +208,9 @@
         </div>
         <div class="vervolg" data-als="vorige_bij_mij=nee">
           <div class="upload">
-            <label class="vraag" for="up_vorige">Upload je aangifte of aanslag over het jaar daarvoor
-              <span class="bij">Te vinden in Mijn Belastingdienst. Ik zie daarin bijvoorbeeld welke aftrek je al eerder hebt gebruikt.</span></label>
-            <input id="up_vorige" type="file" data-vak="aangifte_vorig_jaar" multiple accept=".pdf,.jpg,.jpeg,.png">
+            <label class="vraag" for="up_vorige">Upload je aangifte over het jaar daarvoor <span class="verplicht">*</span>
+              <span class="bij">In Mijn Belastingdienst: Inkomstenbelasting, kies het jaar en daarna Aangifte bekijken of printen. De aanslag is niet genoeg: daarin staat niet welke aftrek je gebruikte en welke omzet je opgaf.</span></label>
+            <input id="up_vorige" type="file" data-vak="aangifte_vorig_jaar" multiple accept=".pdf,.jpg,.jpeg,.png" required>
           </div>
         </div>
       </div>
@@ -558,6 +558,21 @@
           </div>
         </div>
         <div class="veld">
+          <span class="vraag">Reisde {wie} zakelijk met een eigen auto, motor of fiets, die niet van het bedrijf is? <span class="verplicht">*</span>
+            <span class="bij">Dan mag je € 0,23 per kilometer aftrekken. Ritten waarvan je het treinkaartje of de huurauto al als kosten opgeeft, tel je niet mee.</span></span>
+          <div class="opties">
+            <label class="keuze"><input type="radio" name="{p}km" value="ja" required><span class="titel">Ja</span></label>
+            <label class="keuze"><input type="radio" name="{p}km" value="nee"><span class="titel">Nee</span></label>
+          </div>
+          <div class="vervolg" data-als="{p}km=ja">
+            <div class="upload">
+              <label class="vraag">Kilometerlijst <span class="verplicht">*</span>
+                <span class="bij">Per rit de datum, van en naar, het doel, het aantal kilometers en waarmee: auto, motor of fiets.</span></label>
+              <input type="file" data-vak="{p}kilometers" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv" required>
+            </div>
+          </div>
+        </div>
+        <div class="veld">
           <span class="vraag">Speelde een van deze dingen?</span>
           <div class="lijst">
             <label class="keuze"><input type="checkbox" name="{p}bijzonder" value="investering"><span class="titel">Spullen voor het bedrijf gekocht van € 450 of meer per stuk
@@ -648,8 +663,8 @@
     'Dan doen we een migratie-aangifte. Ik stel je over je inkomen en bezit in het andere land een paar vragen per mail.': 'Then we file a migration return (M form). I will ask you a few questions by email about your income and assets in the other country.',
     'Heb ik je aangifte over het jaar daarvoor ook gedaan?': 'Did I also do your tax return for the year before?',
     'Dit is mijn eerste aangifte in Nederland': 'This is my first tax return in the Netherlands',
-    'Upload je aangifte of aanslag over het jaar daarvoor': 'Upload your tax return or assessment for the year before',
-    'Te vinden in Mijn Belastingdienst. Ik zie daarin bijvoorbeeld welke aftrek je al eerder hebt gebruikt.': 'You can find it in Mijn Belastingdienst. It shows me, for example, which deductions you already used.',
+    'Upload je aangifte over het jaar daarvoor': 'Upload your tax return for the year before',
+    'In Mijn Belastingdienst: Inkomstenbelasting, kies het jaar en daarna Aangifte bekijken of printen. De aanslag is niet genoeg: daarin staat niet welke aftrek je gebruikte en welke omzet je opgaf.': 'In Mijn Belastingdienst: Inkomstenbelasting, choose the year, then view or print the return. The assessment is not enough: it does not show which deductions you used or what turnover you reported.',
     '2. Partner en kinderen': '2. Partner and children',
     'Had je in': 'Did you have, in', 'een fiscale partner?': 'a tax partner?',
     'Dat is zo als je getrouwd was of een geregistreerd partnerschap had. Of als je samenwoonde op hetzelfde adres en jullie samen een kind of een koophuis hadden, of een samenlevingscontract bij de notaris.': 'You do if you were married or in a registered partnership. Or if you lived at the same address and had a child or a home together, or a cohabitation agreement made by a notary.',
@@ -694,6 +709,10 @@
     'Per week of maand wat je deed is genoeg. Heb je het niet, dan help ik je het te maken.': 'What you did per week or month is enough. If you do not have one, I will help you make it.',
     'Is het bedrijf in de laatste 5 jaar gestart?': 'Did the business start in the last 5 years?', 'Sinds wanneer, ongeveer?': 'Since when, roughly?',
     'Speelde een van deze dingen?': 'Did any of these apply?',
+    'Reisde {wie} zakelijk met een eigen auto, motor of fiets, die niet van het bedrijf is?': 'Did {wie} travel for business with a private car, motorbike or bicycle, not owned by the business?',
+    'Dan mag je € 0,23 per kilometer aftrekken. Ritten waarvan je het treinkaartje of de huurauto al als kosten opgeeft, tel je niet mee.': 'Then you may deduct € 0.23 per kilometre. Leave out trips for which you already claim the train ticket or the rental car as a cost.',
+    'Kilometerlijst': 'Mileage log',
+    'Per rit de datum, van en naar, het doel, het aantal kilometers en waarmee: auto, motor of fiets.': 'For each trip the date, from and to, the purpose, the kilometres and how: car, motorbike or bicycle.',
     'Spullen voor het bedrijf gekocht van € 450 of meer per stuk': 'Bought things for the business of € 450 or more each',
     'Bijvoorbeeld een laptop, camera of bus.': 'For example a laptop, camera or van.',
     'Een auto op naam van het bedrijf': 'A car in the name of the business',
