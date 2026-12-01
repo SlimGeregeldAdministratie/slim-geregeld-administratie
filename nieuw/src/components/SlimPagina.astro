@@ -186,7 +186,8 @@ const golf = [4,9,6,12,8,14,7,11,5,13,9,6,10,4,8,12,6,9];
         <input type="hidden" name="taal" value={taal}>
         <input type="hidden" name="telefoon" id="slim-telefoon">
         <p style="display:none"><label>Laat dit leeg: <input name="bot-field"></label></p>
-        <label>{T.voornaam}<input name="voornaam" type="text" required autocomplete="given-name"></label>
+        <div class="rij"><label>{T.voornaam}<input name="voornaam" type="text" required autocomplete="given-name"></label>
+          <label>{T.achternaam}<input name="achternaam" type="text" required autocomplete="family-name"></label></div>
         <label>{T.email}<input name="email" type="email" required autocomplete="email" placeholder={T.emailPh}></label>
         <div class="tel-veld"><label for="slim-nummer">{T.tel}</label>
         <div class="tel-rij">
