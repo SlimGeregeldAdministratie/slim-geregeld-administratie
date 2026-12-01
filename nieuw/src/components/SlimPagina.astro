@@ -53,7 +53,7 @@ const T = en ? {
   aanSub: 'Fill in your basic details. In step 2 you choose what your invoices look like. Within 24 hours you get a WhatsApp message to get started.',
   aanVink: ['First six months free, then €9.95 per month', 'Also without Moneybird', 'No strings attached'],
   voornaam: 'First name', achternaam: 'Last name', bedrijf: 'Business name', email: 'Email address', emailPh: 'you@email.com',
-  tel: 'Mobile number with WhatsApp', telPh: '6 12345678', telUitleg: 'This is the number Slim connects to.', land: 'Country code',
+  tel: 'Mobile number with WhatsApp', telPh: '6 12345678', telUitleg: 'This is the number Slim connects to.', land: 'Country code', mb: 'Do you already use Moneybird?', mbJa: 'Yes, Slim can book straight into it', mbNee: 'No, Slim makes my invoices', mbUitleg: 'With Moneybird you connect your account in step 2. Without it, you set up your invoices in step 2.',
   verder: 'Continue to step 2', wacht: 'One moment...',
   fout: 'That didn\'t work. Please try again or send a WhatsApp to +31 6 21311043.',
   stap2: '/en/slim/settings/',
@@ -102,7 +102,7 @@ const T = en ? {
   aanSub: 'Vul je basisgegevens in. In stap 2 kies je hoe je facturen eruitzien. Binnen 24 uur krijg je een WhatsApp-bericht om te starten.',
   aanVink: ['Eerste halfjaar gratis, daarna €9,95 per maand', 'Ook zonder Moneybird', 'Je zit nergens aan vast'],
   voornaam: 'Voornaam', achternaam: 'Achternaam', bedrijf: 'Bedrijfsnaam', email: 'E-mailadres', emailPh: 'je@email.nl',
-  tel: 'Mobiel nummer met WhatsApp', telPh: '6 12345678', telUitleg: 'Hierop koppelen we Slim.', land: 'Landcode',
+  tel: 'Mobiel nummer met WhatsApp', telPh: '6 12345678', telUitleg: 'Hierop koppelen we Slim.', land: 'Landcode', mb: 'Werk je al met Moneybird?', mbJa: 'Ja, Slim mag er direct in boeken', mbNee: 'Nee, Slim maakt mijn facturen', mbUitleg: 'Met Moneybird koppel je in stap 2 je account. Zonder Moneybird stel je in stap 2 je facturen in.',
   verder: 'Naar stap 2', wacht: 'Even geduld...',
   fout: 'Dat lukte niet. Probeer het opnieuw of stuur een WhatsApp naar 06 21311043.',
   stap2: '/slim-chatbot-instellingen/',
@@ -192,10 +192,15 @@ const golf = [4,9,6,12,8,14,7,11,5,13,9,6,10,4,8,12,6,9];
         <label>{T.email}<input name="email" type="email" required autocomplete="email" placeholder={T.emailPh}></label>
         <div class="tel-veld"><label for="slim-nummer">{T.tel}</label>
         <div class="tel-rij">
-          <select id="slim-landcode" aria-label={T.land} autocomplete="tel-country-code">{LANDEN.map(([c, n, e]) => <option value={c} selected={c === '+31'}>{en ? e : n} ({c})</option>)}</select>
+          <select id="slim-landcode" aria-label={T.land} autocomplete="tel-country-code">{LANDEN.map(([c, n, e]) => <option value={c} selected={c === '+31'}>{c} {en ? e : n}</option>)}</select>
           <input id="slim-nummer" type="tel" required autocomplete="tel-national" inputmode="tel" placeholder={T.telPh}>
         </div>
         <small class="tel-uitleg">{T.telUitleg}</small></div>
+        <fieldset class="mb-keuze"><legend>{T.mb}</legend>
+          <label><input type="radio" name="moneybird" value="ja" required> {T.mbJa}</label>
+          <label><input type="radio" name="moneybird" value="nee"> {T.mbNee}</label>
+          <small>{T.mbUitleg}</small>
+        </fieldset>
         <button class="knop vol" type="submit">{T.verder}</button>
         <p class="fout" id="slim-fout" hidden>{T.fout}</p>
       </form>
@@ -223,7 +228,7 @@ const golf = [4,9,6,12,8,14,7,11,5,13,9,6,10,4,8,12,6,9];
       var knop = f.querySelector('button'); knop.disabled = true; knop.textContent = f.dataset.wacht;
       // Stap 2 stuurt e-mail en telefoon mee, zodat n8n (slim-instellingen) de
       // factuurinstellingen aan deze aanmelding koppelt (zelfde fix als PR #44).
-      try { sessionStorage.setItem('slim-aanmelding', JSON.stringify({ email: f.email.value.trim(), telefoon: tel.value, bedrijfsnaam: f.bedrijfsnaam.value.trim() })); } catch (x) {}
+      try { sessionStorage.setItem('slim-aanmelding', JSON.stringify({ email: f.email.value.trim(), telefoon: tel.value, bedrijfsnaam: f.bedrijfsnaam.value.trim(), moneybird: (f.querySelector('input[name=moneybird]:checked') || {}).value || '' })); } catch (x) {}
       function klaar(){ (window.dataLayer = window.dataLayer || []).push({ event: 'formulier_verstuurd', formulier: 'slim-stap1' }); location.href = f.dataset.stap2; }
       // Op de lokale preview bestaat Netlify Forms niet: daar alleen doorklikken.
       if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { console.info('Lokale preview: formulier niet verstuurd'); klaar(); return; }
@@ -254,6 +259,12 @@ const golf = [4,9,6,12,8,14,7,11,5,13,9,6,10,4,8,12,6,9];
 .twee.onder .vinkjes{margin-bottom:0}
 .tel-rij{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .tel-rij select{min-width:0}
+.mb-keuze{border:0;padding:0;margin:4px 0 0;display:grid;gap:8px}
+.mb-keuze legend{font-weight:650;font-size:.92rem;margin-bottom:6px;padding:0}
+.mb-keuze label{display:flex;align-items:center;gap:10px;font-weight:500;border:1px solid var(--lijn);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}
+.mb-keuze label:has(input:checked){border-color:var(--blauw);background:var(--blauw-t)}
+.mb-keuze input{width:auto;margin:0}
+.mb-keuze small{color:var(--grijs);font-size:.84rem}
 .tel-veld .tel-rij{margin-top:6px}
 .tel-uitleg{display:block;margin-top:4px;font-weight:400;color:var(--grijs);font-size:.84rem}
 .keus{display:grid;gap:14px;margin-top:22px}

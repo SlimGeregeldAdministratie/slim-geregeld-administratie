@@ -15,14 +15,14 @@ import { SJABLONEN } from '../lib/factuur.mjs';
 interface Props { taal?: 'nl' | 'en' }
 const { taal = 'nl' } = Astro.props;
 const en = taal === 'en';
-const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats: "City", eigen: "Your own texts", stap: "Step 2 of 2", kop: "Your invoice settings", sub: "These details go on your invoices and quotes. On the right you see straight away what that looks like. You can change everything later through Slim.", hBedrijf: "Your business", web: "Business website", kvk: "KvK number", btw: "VAT number", btwUitleg: "Leave empty if you use the small business scheme (KOR) or don't charge VAT.", tnv: "Account holder name", tnvPh: "Your business name", adresPh: "Street name 123", hAfspraken: "Terms on your invoices", termijn: "Payment term", geldig: "Quotes valid for", prijzen: "Your prices are", excl: "Excluding VAT (usual for business clients)", incl: "Including VAT (usual for consumers)", hOpmaak: "Layout", opmaakLabel: "Layout of your invoices", bekijk: "See the preview", uitleg1: "Leave these empty and Slim uses the standard text you see in the preview now. Want something else? Type it here and the preview updates straight away. Use", uitleg2: "for your client's name.", voorw: "Payment terms on your invoice", voorwPh: "Please transfer the amount within 14 days to your IBAN in the name of your business, quoting the invoice number.", boven: "Text above your quote", bovenPh: "Dear {name}, please find below our quote for the work described.", onder: "Text below your quote", onderPh: "We trust this is clear and look forward to your approval.", extra: "Anything else you want to tell me?", extraPh: "Special wishes for your invoices, questions about Slim, anything.", extraUitleg: "This doesn't go on your invoice, it's for me.", opslaan: "Save and activate", fout: "That didn't work. Please try again or send a WhatsApp to +31 6 21311043.", klaarKop: "Thanks, your settings are saved", klaarSub: "Within 24 hours you get a WhatsApp message from Slim to get started.", terug: "Back to Slim", vbLabel: "Preview of your invoice", fac: "Invoice", off: "Quote", noot: "Example with a made-up client and lines. This is what your PDF looks like.", dagen: "days", titel: "Set up Slim, step 2 | Slim Geregeld", omschrijving: "Invoice settings for Slim, the WhatsApp assistant of Slim Geregeld." } : { opt: "optioneel", adres: "Adres", postcode: "Postcode", plaats: "Plaats", eigen: "Eigen teksten", stap: "Stap 2 van 2", kop: "Je factuurinstellingen", sub: "Deze gegevens komen op je facturen en offertes. Rechts zie je meteen hoe dat eruitziet. Alles is later nog aan te passen via Slim.", hBedrijf: "Je bedrijf", web: "Zakelijke website", kvk: "KVK-nummer", btw: "Btw-nummer", btwUitleg: "Leeg laten als je in de KOR zit of geen btw rekent.", tnv: "Rekening op naam van", tnvPh: "Jouw bedrijfsnaam", adresPh: "Straatnaam 123", hAfspraken: "Afspraken op je facturen", termijn: "Betalingstermijn", geldig: "Geldigheid offertes", prijzen: "Je prijzen zijn", excl: "Exclusief btw (meestal bij zakelijke klanten)", incl: "Inclusief btw (meestal bij particulieren)", hOpmaak: "Opmaak", opmaakLabel: "Opmaak van je facturen", bekijk: "Bekijk het voorbeeld", uitleg1: "Laat je deze leeg, dan zet Slim er de standaardtekst op die je nu in het voorbeeld ziet. Wil je iets anders, typ het dan hier; het voorbeeld past zich meteen aan. Gebruik", uitleg2: "voor de naam van je klant.", voorw: "Betalingsvoorwaarden op je factuur", voorwPh: "Wij verzoeken u vriendelijk het bedrag binnen 14 dagen over te maken op je IBAN ten name van je bedrijf, onder vermelding van het factuurnummer.", boven: "Tekst boven je offerte", bovenPh: "Geachte {naam}, hierbij ontvangt u de prijsopgave voor de onderstaande werkzaamheden.", onder: "Tekst onder je offerte", onderPh: "We hopen u hiermee voldoende te hebben geïnformeerd en horen graag of u akkoord gaat.", extra: "Nog iets wat je kwijt wilt?", extraPh: "Bijzondere wensen voor je facturen, vragen over Slim, alles.", extraUitleg: "Dit komt niet op je factuur, het is voor mij.", opslaan: "Opslaan en activeren", fout: "Dat lukte niet. Probeer het opnieuw of stuur een WhatsApp naar 06 21311043.", klaarKop: "Dank je, je instellingen zijn opgeslagen", klaarSub: "Binnen 24 uur krijg je een WhatsApp-bericht van Slim om te starten.", terug: "Terug naar Slim", vbLabel: "Voorbeeld van je factuur", fac: "Factuur", off: "Offerte", noot: "Voorbeeld met een verzonnen klant en regels. Zo ziet je pdf eruit.", dagen: "dagen", titel: "Slim instellen, stap 2 | Slim Geregeld Administratie", omschrijving: "Factuurinstellingen voor Slim, de WhatsApp-assistent van Slim Geregeld." };
+const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats: "City", eigen: "Your own texts", stap: "Step 2 of 2", kop: "Your invoice settings", sub: "These details go on your invoices and quotes. On the right you see straight away what that looks like. You can change everything later through Slim.", hBedrijf: "Your business", web: "Business website", kvk: "KvK number", btw: "VAT number", btwUitleg: "Leave empty if you use the small business scheme (KOR) or don't charge VAT.", tnv: "Account holder name", tnvPh: "Your business name", adresPh: "Street name 123", hAfspraken: "Terms on your invoices", termijn: "Payment term", geldig: "Quotes valid for", prijzen: "Your prices are", excl: "Excluding VAT (usual for business clients)", incl: "Including VAT (usual for consumers)", hOpmaak: "Layout", opmaakLabel: "Layout of your invoices", bekijk: "See the preview", uitleg1: "Leave these empty and Slim uses the standard text you see in the preview now. Want something else? Type it here and the preview updates straight away. Use", uitleg2: "for your client's name.", voorw: "Payment terms on your invoice", voorwPh: "Please transfer the amount within 14 days to your IBAN in the name of your business, quoting the invoice number.", boven: "Text above your quote", bovenPh: "Dear {name}, please find below our quote for the work described.", onder: "Text below your quote", onderPh: "We trust this is clear and look forward to your approval.", extra: "Anything else you want to tell me?", extraPh: "Special wishes for your invoices, questions about Slim, anything.", extraUitleg: "This doesn't go on your invoice, it's for me.", opslaan: "Save and activate", fout: "That didn't work. Please try again or send a WhatsApp to +31 6 21311043.", klaarKop: "Thanks, your settings are saved", klaarSub: "Within 24 hours you get a WhatsApp message from Slim to get started.", terug: "Back to Slim", vbLabel: "Preview of your invoice", fac: "Invoice", off: "Quote", noot: "Example with a made-up client and lines. This is what your PDF looks like.", dagen: "days", titel: "Set up Slim, step 2 | Slim Geregeld", omschrijving: "Invoice settings for Slim, the WhatsApp assistant of Slim Geregeld.", kvkZoek: "Fill in your KvK number first. We look up your business name and address.", kvkBezig: "Looking up...", kvkGevonden: "Found:", kvkNiet: "Not found. Fill in your details below.", logo: "Logo", logoUitleg: "PNG, JPG or SVG, max 2 MB. It goes at the top of your invoice.", logoTeGroot: "That file is larger than 2 MB.", mbKop: "Connect your Moneybird", mbSub: "Slim books straight into your Moneybird and uses your house style, clients and settings from there. So you don't need to set up invoices here.", mbStap1: "Open", mbStap1b: "and choose your administration. You land on Settings > Connections. Under External applications, click Create API token.", mbStap2: "Name it Slim, choose Read and write and tick Sales invoices, Estimates, Incoming documents and Settings. Click Save.", mbStap3: "You see the token only once. Copy it and paste it below.", mbTel: "Works on your phone too, in the browser.", mbToken: "Your API token", mbTokenPh: "Paste your token here", mbVeilig: "You can revoke the token in Moneybird at any time.", mbGeen: "No Moneybird after all? Set up your invoices here", mbWel: "Do you use Moneybird? Connect it instead", mbOpslaan: "Connect and activate", mbH1: "Connect your Moneybird", mbH1Sub: "One last step: give Slim access to your Moneybird. Takes about two minutes." } : { opt: "optioneel", adres: "Adres", postcode: "Postcode", plaats: "Plaats", eigen: "Eigen teksten", stap: "Stap 2 van 2", kop: "Je factuurinstellingen", sub: "Deze gegevens komen op je facturen en offertes. Rechts zie je meteen hoe dat eruitziet. Alles is later nog aan te passen via Slim.", hBedrijf: "Je bedrijf", web: "Zakelijke website", kvk: "KVK-nummer", btw: "Btw-nummer", btwUitleg: "Leeg laten als je in de KOR zit of geen btw rekent.", tnv: "Rekening op naam van", tnvPh: "Jouw bedrijfsnaam", adresPh: "Straatnaam 123", hAfspraken: "Afspraken op je facturen", termijn: "Betalingstermijn", geldig: "Geldigheid offertes", prijzen: "Je prijzen zijn", excl: "Exclusief btw (meestal bij zakelijke klanten)", incl: "Inclusief btw (meestal bij particulieren)", hOpmaak: "Opmaak", opmaakLabel: "Opmaak van je facturen", bekijk: "Bekijk het voorbeeld", uitleg1: "Laat je deze leeg, dan zet Slim er de standaardtekst op die je nu in het voorbeeld ziet. Wil je iets anders, typ het dan hier; het voorbeeld past zich meteen aan. Gebruik", uitleg2: "voor de naam van je klant.", voorw: "Betalingsvoorwaarden op je factuur", voorwPh: "Wij verzoeken u vriendelijk het bedrag binnen 14 dagen over te maken op je IBAN ten name van je bedrijf, onder vermelding van het factuurnummer.", boven: "Tekst boven je offerte", bovenPh: "Geachte {naam}, hierbij ontvangt u de prijsopgave voor de onderstaande werkzaamheden.", onder: "Tekst onder je offerte", onderPh: "We hopen u hiermee voldoende te hebben geïnformeerd en horen graag of u akkoord gaat.", extra: "Nog iets wat je kwijt wilt?", extraPh: "Bijzondere wensen voor je facturen, vragen over Slim, alles.", extraUitleg: "Dit komt niet op je factuur, het is voor mij.", opslaan: "Opslaan en activeren", fout: "Dat lukte niet. Probeer het opnieuw of stuur een WhatsApp naar 06 21311043.", klaarKop: "Dank je, je instellingen zijn opgeslagen", klaarSub: "Binnen 24 uur krijg je een WhatsApp-bericht van Slim om te starten.", terug: "Terug naar Slim", vbLabel: "Voorbeeld van je factuur", fac: "Factuur", off: "Offerte", noot: "Voorbeeld met een verzonnen klant en regels. Zo ziet je pdf eruit.", dagen: "dagen", titel: "Slim instellen, stap 2 | Slim Geregeld Administratie", omschrijving: "Factuurinstellingen voor Slim, de WhatsApp-assistent van Slim Geregeld.", kvkZoek: "Vul eerst je KVK-nummer in. We zoeken je bedrijfsnaam en adres er zelf bij.", kvkBezig: "Even zoeken...", kvkGevonden: "Gevonden:", kvkNiet: "Niet gevonden. Vul je gegevens hieronder zelf in.", logo: "Logo", logoUitleg: "PNG, JPG of SVG, maximaal 2 MB. Komt bovenaan op je factuur.", logoTeGroot: "Dat bestand is groter dan 2 MB.", mbKop: "Koppel je Moneybird", mbSub: "Slim boekt direct in je Moneybird en gebruikt daar je huisstijl, klanten en instellingen. Je facturen hoef je hier dus niet in te stellen.", mbStap1: "Open", mbStap1b: "en kies je administratie. Je komt dan bij Instellingen > Koppelingen. Klik onder Externe applicaties op API token aanmaken.", mbStap2: "Noem hem Slim, kies Lezen en schrijven en vink Verkoopfacturen, Offertes, Inkomende documenten en Instellingen aan. Klik op Opslaan.", mbStap3: "Je ziet de token maar één keer. Kopieer hem en plak hem hieronder.", mbTel: "Dit kan ook op je telefoon, in de browser.", mbToken: "Je API-token", mbTokenPh: "Plak hier je token", mbVeilig: "Je kunt de token altijd intrekken in Moneybird.", mbGeen: "Toch geen Moneybird? Stel je facturen hier in", mbWel: "Werk je met Moneybird? Koppel die dan", mbOpslaan: "Koppelen en activeren", mbH1: "Koppel je Moneybird", mbH1Sub: "Nog één stap: geef Slim toegang tot je Moneybird. Dat kost je een paar minuten." };
 ---
 <Basis titel={T.titel} omschrijving={T.omschrijving} robots="noindex, nofollow" taal={taal} alternatief={{ nl: '/slim-chatbot-instellingen/', en: '/en/slim/settings/' }} cta={en ? '/en/slim/#aanmelden' : '/slim#aanmelden'}>
   <section class="si-kop">
     <div class="wrap">
       <span class="tag">{T.stap}</span>
-      <h1>{T.kop}</h1>
-      <p class="sub">{T.sub}</p>
+      <h1 id="si-h1" data-mb={T.mbH1}>{T.kop}</h1>
+      <p class="sub" id="si-sub" data-mb={T.mbH1Sub}>{T.sub}</p>
     </div>
   </section>
   <section style="padding-top:0">
@@ -36,20 +36,35 @@ const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats
           <p style="display:none"><label>Laat dit leeg: <input name="bot-field"></label></p>
           <p class="bij" id="si-wie" hidden></p>
 
-          <h3>{T.hBedrijf}</h3>
-          <label>{T.web} <span class="opt">{T.opt}</span><input name="website" type="text" placeholder="jouwbedrijf.nl"></label>
-          <div class="rij">
-            <label>{T.kvk}<input name="kvkNummer" type="text" inputmode="numeric" required placeholder="12345678"></label>
-            <label>{T.btw} <span class="opt">{T.opt}</span><input name="btwNummer" type="text" placeholder="NL123456789B01"><small>{T.btwUitleg}</small></label>
+          <div id="si-mb" class="si-mb" hidden>
+            <p class="uitleg-tekst">{T.mbSub}</p>
+            <ol class="mb-stappen">
+              <li>{T.mbStap1} <a href="https://moneybird.com/select_administration/api_users" target="_blank" rel="noopener">Moneybird</a> {T.mbStap1b}</li>
+              <li>{T.mbStap2}</li>
+              <li>{T.mbStap3}</li>
+            </ol>
+            <p class="uitleg-tekst">{T.mbTel}</p>
+            <label>{T.mbToken}<input name="moneybirdToken" type="password" autocomplete="off" spellcheck="false" placeholder={T.mbTokenPh} data-mb required><small>{T.mbVeilig}</small></label>
+            <button class="knop vol" type="submit">{T.mbOpslaan}</button>
+            <button class="wissel-link" type="button" data-route="light">{T.mbGeen}</button>
           </div>
+
+          <div id="si-light">
+
+          <h3>{T.hBedrijf}</h3>
+          <label>{T.kvk}<input name="kvkNummer" id="si-kvk" type="text" inputmode="numeric" maxlength="8" required placeholder="12345678"><small id="si-kvk-status">{T.kvkZoek}</small></label>
           <div class="rij">
-            <label>IBAN<input name="iban" type="text" required autocomplete="off" placeholder="NL91 ABNA 0417 1643 00"></label>
-            <label>{T.tnv}<input name="rekeningTnv" type="text" required placeholder={T.tnvPh}></label>
+            <label>{T.btw} <span class="opt">{T.opt}</span><input name="btwNummer" type="text" placeholder="NL123456789B01"><small>{T.btwUitleg}</small></label>
+            <label>{T.web} <span class="opt">{T.opt}</span><input name="website" type="text" placeholder="jouwbedrijf.nl"></label>
           </div>
           <label>{T.adres}<input name="adres" type="text" required autocomplete="street-address" placeholder={T.adresPh}></label>
           <div class="rij">
             <label>{T.postcode}<input name="postcode" type="text" required autocomplete="postal-code" placeholder="1234 AB"></label>
             <label>{T.plaats}<input name="plaats" type="text" required autocomplete="address-level2" placeholder="Amsterdam"></label>
+          </div>
+          <div class="rij">
+            <label>IBAN<input name="iban" type="text" required autocomplete="off" placeholder="NL91 ABNA 0417 1643 00"></label>
+            <label>{T.tnv}<input name="rekeningTnv" type="text" required placeholder={T.tnvPh}></label>
           </div>
 
           <h3>{T.hAfspraken}</h3>
@@ -66,6 +81,7 @@ const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats
             ))}
           </div>
 
+          <label>{T.logo} <span class="opt">{T.opt}</span><input name="logo" id="si-logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"><small id="si-logo-status">{T.logoUitleg}</small></label>
           <a class="naar-voorbeeld" href="#si-voorbeeld">{T.bekijk}</a>
           <h3>{T.eigen} <span class="opt">{T.opt}</span></h3>
           <p class="uitleg-tekst">{T.uitleg1} <code>{en ? '{name}' : '{naam}'}</code> {T.uitleg2}</p>
@@ -75,6 +91,8 @@ const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats
           <label>{T.extra} <span class="opt">{T.opt}</span><textarea name="extraOpmerkingen" placeholder={T.extraPh}></textarea><small>{T.extraUitleg}</small></label>
 
           <button class="knop vol" type="submit">{T.opslaan}</button>
+          <button class="wissel-link" type="button" data-route="mb">{T.mbWel}</button>
+          </div>
           <p class="fout" id="si-fout" hidden>{T.fout}</p>
         </form>
         <div class="si-klaar" id="si-klaar" hidden>
@@ -111,6 +129,56 @@ try { a = JSON.parse(sessionStorage.getItem('slim-aanmelding') || '{}') || {}; }
 (document.getElementById('si-telefoon') as HTMLInputElement).value = a.telefoon || '';
 if (a.email) { const w = document.getElementById('si-wie')!; w.textContent = (EN ? 'For ' : 'Voor ') + a.email + (a.telefoon ? ', ' + a.telefoon : '') + '.'; w.hidden = false; }
 
+// Route: met Moneybird alleen het token, anders de factuurinstellingen (Light).
+// Komt uit stap 1 (sessionStorage) of uit ?moneybird=ja.
+let logoData = '';
+const mbBlok = document.getElementById('si-mb')!, lightBlok = document.getElementById('si-light')!, voorbeeld = document.getElementById('si-voorbeeld')!;
+function zetRoute(r: string) {
+  const mb = r === 'mb';
+  mbBlok.hidden = !mb; lightBlok.hidden = mb; voorbeeld.hidden = mb;
+  document.querySelector('.si-raster')!.classList.toggle('alleen-form', mb);
+  for (const id of ['si-h1', 'si-sub']) { const el = document.getElementById(id)!; if (!el.dataset.light) el.dataset.light = el.textContent || ''; el.textContent = mb ? el.dataset.mb! : el.dataset.light; }
+  // Verborgen velden mogen het versturen niet blokkeren.
+  lightBlok.querySelectorAll<HTMLInputElement>('[required],[data-req]').forEach((i) => { if (mb) { i.dataset.req = '1'; i.required = false; } else if (i.dataset.req) i.required = true; });
+  mbBlok.querySelectorAll<HTMLInputElement>('[data-mb]').forEach((i) => { i.required = mb; i.disabled = !mb; });
+}
+document.querySelectorAll<HTMLButtonElement>('.wissel-link').forEach((b) => b.addEventListener('click', () => { zetRoute(b.dataset.route!); window.scrollTo({ top: 0 }); }));
+const viaUrl = new URLSearchParams(location.search).get('moneybird');
+zetRoute((viaUrl || a.moneybird) === 'ja' ? 'mb' : 'light');
+
+// KVK eerst: bij 8 cijfers zoeken we naam en adres op en vullen lege velden.
+// De opzoeking loopt via n8n (de KVK-sleutel mag niet in de browser).
+const KVK_URL = 'https://n8n.slim-geregeld.nl/webhook/slim-kvk';
+const kvkVeld = document.getElementById('si-kvk') as HTMLInputElement, kvkStatus = document.getElementById('si-kvk-status')!;
+const T_KVK = EN ? { zoek: 'Looking up...', gev: 'Found:', niet: 'Not found. Fill in your details below.' } : { zoek: 'Even zoeken...', gev: 'Gevonden:', niet: 'Niet gevonden. Vul je gegevens hieronder zelf in.' };
+let laatsteKvk = '';
+async function zoekKvk() {
+  const nr = kvkVeld.value.replace(/\D/g, '');
+  if (nr.length !== 8 || nr === laatsteKvk) return;
+  laatsteKvk = nr; kvkStatus.textContent = T_KVK.zoek;
+  let r: any = null;
+  try {
+    if (import.meta.env.DEV) { await new Promise((ok) => setTimeout(ok, 500)); r = { naam: 'Voorbeeldbedrijf B.V.', adres: 'Johan Huizingalaan 763 A', postcode: '1066 VH', plaats: 'Amsterdam' }; }
+    else { const res = await fetch(KVK_URL + '?kvk=' + nr); if (res.ok) r = await res.json(); }
+  } catch (e) {}
+  if (!r || !r.naam) { kvkStatus.textContent = T_KVK.niet; return; }
+  kvkStatus.textContent = T_KVK.gev + ' ' + r.naam + (r.plaats ? ', ' + r.plaats : '');
+  const zet = (n: string, w: string) => { const i = f.elements.namedItem(n) as HTMLInputElement; if (i && w && (!i.value || i.dataset.auto)) { i.value = w; i.dataset.auto = '1'; } };
+  zet('adres', r.adres); zet('postcode', r.postcode); zet('plaats', r.plaats); zet('rekeningTnv', r.naam);
+  teken();
+}
+kvkVeld.addEventListener('input', zoekKvk);
+f.querySelectorAll<HTMLInputElement>('input').forEach((i) => i.addEventListener('input', () => { if (i !== kvkVeld) delete i.dataset.auto; }));
+
+// Logo: meteen in het voorbeeld, maximaal 2 MB.
+const logoVeld = document.getElementById('si-logo') as HTMLInputElement, logoStatus = document.getElementById('si-logo-status')!, logoTekst = logoStatus.textContent;
+logoVeld.addEventListener('change', () => {
+  const b = logoVeld.files && logoVeld.files[0];
+  if (!b) { logoData = ''; logoStatus.textContent = logoTekst; teken(); return; }
+  if (b.size > 2 * 1024 * 1024) { logoVeld.value = ''; logoData = ''; logoStatus.textContent = EN ? 'That file is larger than 2 MB.' : 'Dat bestand is groter dan 2 MB.'; teken(); return; }
+  const lezer = new FileReader(); lezer.onload = () => { logoData = String(lezer.result); logoStatus.textContent = logoTekst; teken(); }; lezer.readAsDataURL(b);
+});
+
 const v = (n: string) => ((f.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim();
 const plusDagen = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
@@ -122,7 +190,7 @@ function teken() {
     taal: EN ? 'en' : 'nl', soort, nummer: soort === 'offerte' ? 'OF-2026-001' : '2026-001', datum: plusDagen(0),
     verval: plusDagen(termijn), geldigTot: plusDagen(Number(v('geldigheidOffertes')) || 30), termijn,
     inclBtw: v('prijzenInclBtw') === 'incl',
-    van: { bedrijf, adres: v('adres') || (EN ? 'Street name 123' : 'Straatnaam 123'), postcode: v('postcode') || '1234 AB', plaats: v('plaats') || (EN ? 'City' : 'Plaats'), email: a.email || '', tel: a.telefoon || '', web: v('website'), kvk: v('kvkNummer') || '12345678', btw: v('btwNummer'), iban: v('iban') || 'NL00 BANK 0123 4567 89', tnv: v('rekeningTnv') || bedrijf },
+    van: { bedrijf, adres: v('adres') || (EN ? 'Street name 123' : 'Straatnaam 123'), postcode: v('postcode') || '1234 AB', plaats: v('plaats') || (EN ? 'City' : 'Plaats'), email: a.email || '', tel: a.telefoon || '', web: v('website'), kvk: v('kvkNummer') || '12345678', btw: v('btwNummer'), iban: v('iban') || 'NL00 BANK 0123 4567 89', tnv: v('rekeningTnv') || bedrijf, logo: logoData },
     aan: { bedrijf: EN ? 'Example Client B.V.' : 'Voorbeeldklant B.V.', naam: 'Sam de Vries', adres: 'Kerkstraat 1', postcode: '1011 AB', plaats: 'Amsterdam' },
     regels: [{ omschrijving: EN ? 'Work as agreed' : 'Werkzaamheden volgens afspraak', aantal: 8, prijs: 65, btw: v('btwNummer') ? 21 : 0 }, { omschrijving: EN ? 'Materials' : 'Materiaal', aantal: 1, prijs: 120, btw: v('btwNummer') ? 21 : 0 }],
     voorwaarden: v('betalingsvoorwaarden'), tekstBoven: v('offerteTekstBoven'), tekstOnder: v('offerteTekstOnder'),
@@ -152,18 +220,21 @@ new ResizeObserver(schaal).observe(papier); schaal();
 f.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!f.checkValidity()) return;
-  const knop = f.querySelector('button[type=submit]') as HTMLButtonElement; knop.disabled = true; knop.textContent = EN ? 'One moment...' : 'Even geduld...';
+  const knop = (mbBlok.hidden ? lightBlok : mbBlok).querySelector('button[type=submit]') as HTMLButtonElement; knop.disabled = true; knop.textContent = EN ? 'One moment...' : 'Even geduld...';
   const data = new FormData(f);
   // Op de lokale preview bestaat Netlify Forms niet: daar alleen het bedankblok tonen.
   const lokaal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  (lokaal ? Promise.resolve({ ok: true, status: 200 }) : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data as any).toString() }))
+  // Met een logo gaat het formulier als multipart (Netlify Forms bewaart het bestand).
+  const metBestand = !!(logoVeld.files && logoVeld.files[0]) && !lightBlok.hidden;
+  if (!metBestand) data.delete('logo');
+  (lokaal ? Promise.resolve({ ok: true, status: 200 }) : fetch('/', metBestand ? { method: 'POST', body: data } : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data as any).toString() }))
     .then((r) => {
       if (!r.ok) throw new Error('http ' + r.status);
       ((window as any).dataLayer = (window as any).dataLayer || []).push({ event: 'formulier_verstuurd', formulier: 'slim-stap2' });
       try { sessionStorage.removeItem('slim-aanmelding'); } catch (e) {}
       f.hidden = true; document.getElementById('si-klaar')!.hidden = false; window.scrollTo({ top: 0 });
     })
-    .catch(() => { knop.disabled = false; knop.textContent = EN ? 'Save and activate' : 'Opslaan en activeren'; document.getElementById('si-fout')!.hidden = false; });
+    .catch(() => { knop.disabled = false; knop.textContent = mbBlok.hidden ? (EN ? 'Save and activate' : 'Opslaan en activeren') : (EN ? 'Connect and activate' : 'Koppelen en activeren'); document.getElementById('si-fout')!.hidden = false; });
 });
 </script>
 
@@ -184,9 +255,23 @@ f.addEventListener('submit', (e) => {
 .uitleg-tekst{font-size:.9rem;color:var(--tekst);margin-top:-4px}
 .uitleg-tekst code{background:var(--zacht);border-radius:5px;padding:1px 5px;font-size:.88em}
 .si-ander{opacity:.55}
+.si-mb{display:grid;gap:12px}
+.si-voorbeeld[hidden]{display:none}
+@media (min-width:1000px){.si-raster.alleen-form{grid-template-columns:minmax(0,640px)}}
+.mb-stappen{padding-left:20px;display:grid;gap:6px;color:var(--tekst);font-size:.95rem}
+.mb-stappen a{color:var(--blauw);word-break:break-all}
+.wissel-link{font:inherit;font-size:.88rem;color:var(--blauw);background:none;border:0;padding:0;margin-top:12px;cursor:pointer;text-align:left;font-weight:650}
+#si-kvk-status{color:var(--grijs)}
 .naar-voorbeeld{font-size:.88rem;color:var(--blauw);font-weight:650;text-decoration:none}
 @media (max-width:999px){.si-voorbeeld{order:-1;scroll-margin-top:80px}.si-papier{max-width:420px}}
-@media (min-width:1000px){.naar-voorbeeld{display:none}}
+@media (min-width:1000px){.si-mb{display:grid;gap:12px}
+.si-voorbeeld[hidden]{display:none}
+@media (min-width:1000px){.si-raster.alleen-form{grid-template-columns:minmax(0,640px)}}
+.mb-stappen{padding-left:20px;display:grid;gap:6px;color:var(--tekst);font-size:.95rem}
+.mb-stappen a{color:var(--blauw);word-break:break-all}
+.wissel-link{font:inherit;font-size:.88rem;color:var(--blauw);background:none;border:0;padding:0;margin-top:12px;cursor:pointer;text-align:left;font-weight:650}
+#si-kvk-status{color:var(--grijs)}
+.naar-voorbeeld{display:none}}
 @media (min-width:1000px){
   .si-raster{grid-template-columns:minmax(0,1fr) 400px;gap:40px}
   .si-voorbeeld{position:sticky;top:96px}
