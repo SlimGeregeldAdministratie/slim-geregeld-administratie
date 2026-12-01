@@ -181,7 +181,7 @@ const golf = [4,9,6,12,8,14,7,11,5,13,9,6,10,4,8,12,6,9];
         <p class="sub">{T.aanSub}</p>
         <ul class="vinkjes">{T.aanVink.map((x) => <li>{x}</li>)}</ul>
       </div>
-      <form class="aanmeld-form" id="slim-stap1" name="slim-chatbot-basisgegevens" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-stap2={T.stap2} data-verder={T.verder} data-wacht={T.wacht}>
+      <form class="aanmeld-form" id="slim-stap1" novalidate name="slim-chatbot-basisgegevens" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" data-stap2={T.stap2} data-verder={T.verder} data-wacht={T.wacht}>
         <input type="hidden" name="form-name" value="slim-chatbot-basisgegevens">
         <input type="hidden" name="taal" value={taal}>
         <input type="hidden" name="telefoon" id="slim-telefoon">
@@ -218,13 +218,40 @@ const golf = [4,9,6,12,8,14,7,11,5,13,9,6,10,4,8,12,6,9];
   <script is:inline>
   (function(){
     var f = document.getElementById('slim-stap1'); if (!f) return;
+
+  // Eigen foutmeldingen in de huisstijl (het formulier heeft novalidate). Geeft true als alles klopt.
+  function controleer(scope, en) {
+    var eerste = null; var gehad = new Set();
+    scope.querySelectorAll('input,select,textarea').forEach(function (i) {
+      if (i.disabled || i.type === 'hidden' || i.closest('[hidden]')) return;
+      var radio = i.type === 'radio';
+      var vak = radio ? i.closest('fieldset') : (i.closest('label') || i.closest('.tel-veld') || i.parentElement);
+      if (!vak || (radio && gehad.has(vak))) return; if (radio) gehad.add(vak);
+      var m = vak.querySelector(':scope > .veld-foutmelding');
+      if (i.checkValidity()) { vak.classList.remove('veld-fout'); if (m) m.remove(); return; }
+      var v = i.validity;
+      var tekst = radio ? (en ? 'Please choose one.' : 'Kies een van beide.')
+        : v.valueMissing ? (en ? 'Please fill this in.' : 'Vul dit veld in.')
+        : v.typeMismatch && i.type === 'email' ? (en ? 'Please enter a valid email address.' : 'Vul een geldig e-mailadres in.')
+        : v.patternMismatch && /inkomend/.test(i.pattern) ? (en ? 'This address ends in @inkomend.moneybird.nl.' : 'Dit adres eindigt op @inkomend.moneybird.nl.')
+        : (en ? 'Please check this field.' : 'Controleer dit veld.');
+      vak.classList.add('veld-fout');
+      if (!m) { m = document.createElement('small'); m.className = 'veld-foutmelding'; m.setAttribute('role', 'alert'); if (!radio && i.parentElement === vak) i.after(m); else vak.appendChild(m); }
+      m.textContent = tekst; if (!eerste) eerste = i;
+    });
+    if (eerste) { eerste.focus({ preventScroll: true }); eerste.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    return !eerste;
+  }
+  function wisFout(e) { var i = e.target; if (!i || !i.checkValidity || !i.checkValidity()) return; var vak = i.type === 'radio' ? i.closest('fieldset') : (i.closest('label') || i.closest('.tel-veld')); if (vak) { vak.classList.remove('veld-fout'); var m = vak.querySelector(':scope > .veld-foutmelding'); if (m) m.remove(); } }
+
+    f.addEventListener('input', wisFout); f.addEventListener('change', wisFout);
     var land = document.getElementById('slim-landcode'), nr = document.getElementById('slim-nummer'), tel = document.getElementById('slim-telefoon');
     // Landcode plus nummer zonder voorloopnul: +31 en 06 12345678 wordt +31612345678.
     function zetTel(){ var n = nr.value.replace(/[^0-9]/g, '').replace(/^0+/, ''); tel.value = n ? land.value + n : ''; }
     land.addEventListener('change', zetTel); nr.addEventListener('input', zetTel);
     f.addEventListener('submit', function(e){
       e.preventDefault(); zetTel();
-      if (!f.checkValidity()) { f.reportValidity(); return; }
+      if (!controleer(f, f.querySelector('input[name=taal]').value === 'en')) return;
       var knop = f.querySelector('button'); knop.disabled = true; knop.textContent = f.dataset.wacht;
       // Stap 2 stuurt e-mail en telefoon mee, zodat n8n (slim-instellingen) de
       // factuurinstellingen aan deze aanmelding koppelt (zelfde fix als PR #44).
