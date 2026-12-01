@@ -117,6 +117,8 @@
   .klaarleggen{margin-top:1.2rem;padding:1rem 1.2rem;border:1px solid var(--lijn,#e3e6ea);border-radius:10px}
   .klaarleggen ul{margin:.4rem 0 .6rem 1.1rem;padding:0}
   .klaarleggen li{margin:.2rem 0;color:var(--body)}
+  a.mb-koppel{display:inline-block;padding:.6rem 1rem;border-radius:8px;background:var(--blauw);color:#fff;font-weight:600;text-decoration:none}
+  a.mb-koppel:hover{background:var(--blauw-donker)}
   .kindknoppen{display:flex;gap:1.2rem;margin-top:.3rem}
 </style>
 </head>
@@ -523,12 +525,17 @@
         </div>
         <div class="veld">
           <span class="vraag">Heb ik toegang tot je boekhouding in Moneybird? <span class="verplicht">*</span>
-            <span class="bij">Kies Ja als Slim Geregeld Administratie als boekhouder aan je Moneybird is gekoppeld. Werk je zelf in Moneybird zonder mij, kies dan Nee.</span></span>
-          <div class="opties">
-            <label class="keuze"><input type="radio" name="{p}moneybird" value="ja" required><span class="titel">Ja</span></label>
+            <span class="bij">Ja is als Slim Geregeld Administratie als boekhouder aan je Moneybird gekoppeld is.</span></span>
+          <div class="lijst">
+            <label class="keuze"><input type="radio" name="{p}moneybird" value="ja" required><span class="titel">Ja, je hebt toegang</span></label>
+            <label class="keuze mb-eigen"><input type="radio" name="{p}moneybird" value="eigen"><span class="titel">Nee, maar ik werk zelf in Moneybird</span></label>
             <label class="keuze"><input type="radio" name="{p}moneybird" value="nee"><span class="titel">Nee</span></label>
           </div>
           <div class="vervolg" data-als="{p}moneybird=ja"><p class="goed">Dan haal ik de cijfers daar zelf uit.</p></div>
+          <div class="vervolg" data-als="{p}moneybird=eigen">
+            <p class="goed">Koppel je Moneybird dan met één klik. Dan haal ik de cijfers er zelf uit en hoef je niets te uploaden.</p>
+            <p><a class="mb-koppel" href="#" target="_blank" rel="noopener">Moneybird koppelen</a></p>
+          </div>
           <div class="vervolg" data-als="{p}moneybird=nee">
             <div class="veld">
               <span class="vraag">Heb je een balans en winst-en-verliesrekening over het jaar? <span class="verplicht">*</span>
@@ -571,14 +578,13 @@
                   <input type="file" data-vak="{p}stukken_facturen" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv,.zip" required>
                 </div>
                 <div class="upload">
-                  <label class="vraag">Bonnetjes en inkoopfacturen<span class="opt">optioneel</span>
-                    <span class="bij">Had je geen kosten, laat dit dan leeg.</span></label>
-                  <input type="file" data-vak="{p}stukken_bonnen" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv,.zip">
+                  <label class="vraag">Bonnetjes en inkoopfacturen <span class="verplicht">*</span></label>
+                  <input type="file" data-vak="{p}stukken_bonnen" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv,.zip" required>
                 </div>
                 <div class="upload">
-                  <label class="vraag">Afschriften van je zakelijke rekening <span class="verplicht">*</span>
-                    <span class="bij">Van 1 januari tot en met 31 december. Een export uit je bankapp is ook goed.</span></label>
-                  <input type="file" data-vak="{p}stukken_bank" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv,.zip,.txt,.940,.sta" required>
+                  <label class="vraag">Afschriften van de rekening die je voor het bedrijf gebruikte<span class="opt">optioneel</span>
+                    <span class="bij">Zakelijk of privé, dat maakt niet uit. Ik gebruik ze om te controleren of alle facturen en bonnetjes er zijn. Een export uit je bankapp is ook goed.</span></label>
+                  <input type="file" data-vak="{p}stukken_bank" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv,.zip,.txt,.940,.sta">
                 </div>
               </div>
               </div>
@@ -666,7 +672,7 @@
         </div>
         <div class="veld">
           <label class="vraag">Wat was het, en hoeveel?</label>
-          <input name="{p}ander_inkomen_info" type="text" placeholder="bijvoorbeeld: alimentatie € 250 per maand, of een losse klus van € 400">
+          <input name="{p}ander_inkomen_info" type="text" class="ander-info">
         </div>
       </div>
     </div>
@@ -871,6 +877,12 @@
     'Elke bv op een eigen regel.': 'Each BV on its own line.',
     'PH:bijvoorbeeld: Jansen Holding B.V., 100%, dividend € 20.000': 'for example: Jansen Holding B.V., 100%, dividend € 20,000',
     'Dividendnota of jaarrekening van de bv': 'Dividend note or annual accounts of the BV',
+    'Ja is als Slim Geregeld Administratie als boekhouder aan je Moneybird gekoppeld is.': 'Yes means Slim Geregeld Administratie is linked to your Moneybird as your bookkeeper.',
+    'Ja, je hebt toegang': 'Yes, you have access', 'Nee, maar ik werk zelf in Moneybird': 'No, but I use Moneybird myself',
+    'Koppel je Moneybird dan met één klik. Dan haal ik de cijfers er zelf uit en hoef je niets te uploaden.': 'Then connect your Moneybird in one click. I will take the figures from there and you do not need to upload anything.',
+    'Moneybird koppelen': 'Connect Moneybird',
+    'Afschriften van de rekening die je voor het bedrijf gebruikte': 'Statements of the account you used for the business',
+    'Zakelijk of privé, dat maakt niet uit. Ik gebruik ze om te controleren of alle facturen en bonnetjes er zijn. Een export uit je bankapp is ook goed.': 'Business or private, either is fine. I use them to check that all invoices and receipts are there. An export from your banking app is fine too.',
     'Heb ik toegang tot je boekhouding in Moneybird?': 'Do I have access to your bookkeeping in Moneybird?',
     'Kies Ja als Slim Geregeld Administratie als boekhouder aan je Moneybird is gekoppeld. Werk je zelf in Moneybird zonder mij, kies dan Nee.': 'Choose Yes if Slim Geregeld Administratie is linked to your Moneybird as your bookkeeper. If you use Moneybird yourself without me, choose No.',
     'Zal ik de balans en winst-en-verliesrekening maken?': 'Shall I prepare the balance sheet and profit and loss account?',
@@ -1034,6 +1046,7 @@
             .replace(/\{wie\}/g, x.p === 'jij_' ? T('je','you') : nm).replace(/\{Wie\}/g, x.p === 'jij_' ? T('Je','You') : nm);
         }).join('');
         c.classList.toggle('met-partner', lijst.length > 1);
+        c.querySelectorAll('.persoon').forEach(function(kaart, i){ if (i > 0) kaart.querySelectorAll('.mb-eigen').forEach(function(e){ e.remove(); }); });
         herstel(c, w);
         c.querySelectorAll('input[type=file]').forEach(function(i){
           if (oudeBestanden[i.dataset.vak]) { try { i.files = oudeBestanden[i.dataset.vak]; } catch(e) {} }
@@ -1056,6 +1069,19 @@
     document.querySelectorAll('.met-partner-alleen').forEach(function(el){ el.classList.toggle('verborgen', !mp); });
     document.querySelectorAll('.zonder-partner-alleen').forEach(function(el){ el.classList.toggle('verborgen', mp); });
     kinderenTonen();
+    personen().forEach(function(x){
+      var veld = form.querySelector('[name="' + x.p + 'ander_inkomen_info"]'); if (!veld) return;
+      var vb = { uitkering: T('WW van UWV € 1.200 per maand', 'unemployment benefit from UWV € 1,200 a month'),
+        pensioen: T('pensioen van ABP', 'pension from ABP'), klussen: T('losse klus van € 400', 'one-off job of € 400'),
+        alimentatie: T('alimentatie van mijn ex € 250 per maand', 'alimony from my ex € 250 a month'),
+        buitenland: T('huur van een appartement in Spanje € 3.000', 'rent from a flat in Spain € 3,000') };
+      var g = gekozen(x.p + 'ander_inkomen').map(function(k){ return vb[k]; }).filter(Boolean);
+      veld.placeholder = g.length ? T('bijvoorbeeld: ', 'for example: ') + g.join(', ') : '';
+    });
+    form.querySelectorAll('a.mb-koppel').forEach(function(a){
+      a.href = 'https://n8n.slim-geregeld.nl/webhook/moneybird-start?doel=ib&taal=' + taal +
+        '&e=' + encodeURIComponent(String(form.elements.email.value || '').trim().toLowerCase()) + (testModus ? '&test=1' : '');
+    });
     document.querySelectorAll('[data-als]').forEach(function(el){
       var delen = el.dataset.als.split('=');
       var waarden = delen[1].split('|');
@@ -1327,6 +1353,9 @@
     antwoorden.postcode = antwoorden.postcode.replace(/\s/g,'').toUpperCase();
     antwoorden.taal = taal;
     // Samengevoegd zoals de controles in n8n ze lezen.
+    ['jij_', 'partner_'].forEach(function(P){
+      if (antwoorden[P + 'moneybird'] === 'eigen') { antwoorden[P + 'moneybird'] = 'nee'; antwoorden[P + 'eigen_mb'] = 'ja'; }
+    });
     if (antwoorden.p_periode_soort && antwoorden.p_periode_datum)
       antwoorden.p_periode = (antwoorden.p_periode_soort === 'vanaf' ? 'vanaf ' : 'tot ') + antwoorden.p_periode_datum.split('-').reverse().join('-');
     var kids = [];
