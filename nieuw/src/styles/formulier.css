@@ -36,7 +36,9 @@
 .aanmeld-form .logo-kies input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0}
 .logo-vb{flex:0 0 56px;height:56px;border-radius:10px;background:#fff;border:1px solid var(--lijn);display:grid;place-items:center;overflow:hidden;color:var(--blauw)}
 .logo-vb img{max-width:100%;max-height:100%;object-fit:contain}
+.logo-vb:has(img){background:repeating-conic-gradient(#eef1f6 0 25%,#fff 0 50%) 0 0/12px 12px;padding:4px}
 .logo-tekst{display:grid;gap:2px;font-weight:400}
 .logo-tekst b{color:var(--blauw);font-size:.95rem}
 .aanmeld-form .logo-tekst small{margin-top:0}
+.logo-acties{display:flex;gap:16px;flex-wrap:wrap}
 .logo-weg{justify-self:start;font:inherit;font-size:.86rem;color:var(--grijs);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
