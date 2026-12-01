@@ -8,7 +8,7 @@
 // (1 tot 3 zelfde nummers als in de mastersheet; 4 tot 6 sinds 24-11-2026, alleen via HTML).
 // data:
 //   taal 'nl'|'en', soort 'factuur'|'offerte', nummer, datum, verval (factuur) of geldigTot (offerte)
-//   van  { bedrijf, naam, adres, postcode, plaats, email, tel, web, kvk, btw, iban, tnv, logo }
+//   van  { bedrijf, naam, adres, postcode, plaats, email, tel, web, kvk, btw, iban, tnv, logo, logoLicht }
 //   aan  { bedrijf, naam, adres, postcode, plaats, email, kvk }
 //   regels [{ omschrijving, aantal, prijs, btw }]   prijs per stuk, btw in procenten (21, 9, 0)
 //   inclBtw: prijzen zijn inclusief btw
@@ -244,7 +244,12 @@ export function factuurHtml(data, sjabloon) {
     : [vul(d.voorwaarden || t.stdVoorwaarden)];
   const vanRegels = [van.adres, [van.postcode, van.plaats].filter(Boolean).join(' '), van.email, van.tel, van.web].filter((x) => String(x || '').trim());
   const aanRegels = [aan.bedrijf, aan.naam && aan.naam !== aan.bedrijf ? aan.naam : '', aan.adres, [aan.postcode, aan.plaats].filter(Boolean).join(' '), aan.kvk ? t.kvk + ' ' + aan.kvk : ''].filter((x) => String(x || '').trim());
-  const logo = van.logo && /^(https?:|data:image\/)/.test(van.logo) ? '<img class="logo" src="' + esc(van.logo) + '" alt="">' : '';
+  // Kleur (3) en Zijbalk (4) zetten het logo op een donkere of gekleurde balk. Is er een
+  // lichte versie (logoLicht), dan die zonder wit vlakje; anders het gewone logo op een wit vlakje.
+  const donker = nr === 3 || nr === 4;
+  const licht = donker && van.logoLicht && /^(https?:|data:image\/)/.test(van.logoLicht);
+  const logoSrc = licht ? van.logoLicht : van.logo;
+  const logo = logoSrc && /^(https?:|data:image\/)/.test(logoSrc) ? '<img class="logo"' + (licht ? ' style="background:none;padding:0"' : '') + ' src="' + esc(logoSrc) + '" alt="">' : '';
   const titel = offerte ? t.offerte : t.factuur;
   const merk = logo + '<div class="merk">' + esc(van.bedrijf || '') + '</div>';
   const metaItems = [[t.nummer, esc(d.nummer || '')], [t.datum, dag(d.datum)], [offerte ? t.geldig : t.verval, dag(offerte ? d.geldigTot : d.verval)]];
