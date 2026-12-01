@@ -120,8 +120,7 @@ const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats
             <label class="logo-kies" for="si-logo">
               <span class="logo-vb" id="si-logo-vb" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
               <span class="logo-tekst"><b id="si-logo-naam">{T.logoKies}</b><small id="si-logo-status">{T.logoUitleg}</small></span>
-              <input name="logo" id="si-logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
-              <input name="logoLicht" type="file" hidden tabindex="-1" aria-hidden="true">
+              <input id="si-logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp">
             </label>
             <div class="logo-acties"><button type="button" class="logo-weg" id="si-logo-orig" hidden>{T.logoOrig}</button><button type="button" class="logo-weg" id="si-logo-weg" hidden>{T.logoWeg}</button></div>
           </div>
@@ -220,8 +219,7 @@ async function zoekKvk() {
   laatsteKvk = nr; kvkStatus.textContent = T_KVK.zoek;
   let r: any = null;
   try {
-    if (import.meta.env.DEV) { await new Promise((ok) => setTimeout(ok, 500)); r = { naam: 'Voorbeeldbedrijf B.V.', rechtsvorm: 'Besloten Vennootschap', adres: 'Johan Huizingalaan 763 A', postcode: '1066 VH', plaats: 'Amsterdam' }; }
-    else { const res = await fetch(KVK_URL + '?kvk=' + nr); if (res.ok) r = await res.json(); }
+    const res = await fetch(KVK_URL + '?kvk=' + nr); if (res.ok) r = await res.json();
   } catch (e) {}
   if (!r || !r.naam) { kvkStatus.textContent = T_KVK.niet; return; }
   kvkStatus.textContent = T_KVK.gev + ' ' + r.naam + (r.plaats ? ', ' + r.plaats : '');
@@ -352,13 +350,14 @@ f.addEventListener('submit', (e) => {
   // Op de lokale preview bestaat Netlify Forms niet: daar alleen het bedankblok tonen.
   const lokaal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   // Met een logo gaat het formulier als multipart (Netlify Forms bewaart het bestand).
-  const metBestand = !!logoData && !lightBlok.hidden;
-  data.delete('logo'); data.delete('logoLicht');
-  const naarBlob = (u: string) => { const [kop, b64] = u.split(','); const bin = atob(b64); const arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); return new Blob([arr], { type: (kop.match(/data:([^;]+)/) || [])[1] || 'image/png' }); };
-  if (metBestand) { data.set('logo', naarBlob(logoData), 'logo.png'); if (logoLicht) data.set('logoLicht', naarBlob(logoLicht), 'logo-licht.png'); }
-  (lokaal ? Promise.resolve({ ok: true, status: 200 }) : fetch('/', metBestand ? { method: 'POST', body: data } : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data as any).toString() }))
+  // Bestanden gaan niet via Netlify: het logo (twee bewerkte versies) gaat na het opslaan naar n8n (slim-logo),
+  // dat ze in Drive zet en de links in Ondernemers (kolom R en X) schrijft.
+  const metLogo = !!logoData && !lightBlok.hidden;
+  const stuurLogo = () => (metLogo && !lokaal ? fetch('https://n8n.slim-geregeld.nl/webhook/slim-logo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: a.email || '', telefoon: a.telefoon || '', logo: logoData, logoLicht }) }).catch(() => {}) : Promise.resolve());
+  (lokaal ? Promise.resolve({ ok: true, status: 200 }) : fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data as any).toString() }))
     .then((r) => {
       if (!r.ok) throw new Error('http ' + r.status);
+      stuurLogo();
       ((window as any).dataLayer = (window as any).dataLayer || []).push({ event: 'formulier_verstuurd', formulier: 'slim-stap2' });
       try { sessionStorage.removeItem('slim-aanmelding'); } catch (e) {}
       f.hidden = true; document.getElementById('si-klaar')!.hidden = false; window.scrollTo({ top: 0 });
