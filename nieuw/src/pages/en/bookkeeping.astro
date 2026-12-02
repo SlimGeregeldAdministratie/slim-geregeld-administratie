@@ -1,81 +1,114 @@
 ---
-// Boekhouding in het Engels voor expats zonder verdragsvergunning (24-11-2026).
+// Bookkeeping in English: vertaling van de NL homepage, met expat-punten in tegels en FAQ (02-12-2026).
 import Basis from '../../layouts/Basis.astro';
-import Paginakop from '../../components/Paginakop.astro';
-import Faq from '../../components/Faq.astro';
-import GoogleReviews from '../../components/GoogleReviews.astro';
-import Contactblok from '../../components/Contactblok.astro';
 import SlimGesprek from '../../components/SlimGesprek.astro';
+import GoogleReviews from '../../components/GoogleReviews.astro';
+import Faq from '../../components/Faq.astro';
+import Prijskaarten from '../../components/Prijskaarten.astro';
+import Contactblok from '../../components/Contactblok.astro';
+import { G } from '../../data/iconen';
+import { google, moneybird } from '../../data/reviews';
+
+const WA = 'https://wa.me/31621311043?text=' + encodeURIComponent('Hi Kyle, I found you via the page "Bookkeeping in English" on slim-geregeld.nl. My question: ');
 
 const faq: [string, string][] = [
-  ['What does an English-speaking bookkeeper cost?', 'For an eenmanszaak or VOF €95 a month excluding VAT, the same as for Dutch clients. That includes your bookkeeping, the quarterly VAT returns and your annual figures. A BV gets a fixed price agreed upfront.'],
+  ['What does an English-speaking bookkeeper cost?', 'With me €95 a month excl. VAT for an eenmanszaak or VOF, including the VAT returns and your annual figures. Your income tax return is €245, with 15% off as a client. A BV gets a fixed price upfront.'],
   ['Is everything really in English?', 'Yes. Emails, WhatsApp, questions and explanations are in English. The Tax Administration itself only works in Dutch, so I translate what matters for you and handle the filing.'],
-  ['Is my income tax return included?', 'Your annual figures are included, the income tax return itself is separate: €245, or €395 together with your tax partner. As a year-round client you get 15% off.'],
-  ['Do I need Moneybird?', 'Your books run in Moneybird, in your own name, so you always keep access. It usually costs €15 to €35 a month depending on your bank transactions. Through my link the first 120 days are free.'],
-  ['I am on a DAFT or DJTT permit. Is this for me?', 'Then the Compliance Plan fits better: it includes the equity checks and the documents for your renewal.'],
+  ['I am just starting out. Can I already come to you?', 'Yes. I set up your books properly right away, so you are on track from your very first invoice.'],
   ['Can I switch in the middle of the year?', 'Yes. I take over your bookkeeping from the moment it suits you and put the rest of the year right.'],
+  ['What does Moneybird cost?', 'Moneybird is in your own name and usually costs €15 to €35 a month, depending on how many bank transactions you have. Through my link the first 120 days are free instead of 60.'],
+  ['Is my income tax return included?', 'Your annual figures are included, the return itself is separate: €245 excl. VAT, or €395 together with your tax partner. In the year you moved to the Netherlands that is the M form, same price. As a client you get 15% off.'],
+  ['I am on a DAFT or DJTT permit. Is this for me?', 'Then the Compliance Plan fits better: it includes your tax return, the quarterly equity check and your renewal statement for the IND.'],
+  ['I have a BV. Is that possible too?', 'Of course. For a BV I make a custom price, depending on what is involved.'],
+  ['Do I need to visit you?', 'No, almost everything goes by WhatsApp, email or phone. That is quicker for you and keeps the price low. Want to meet anyway? I work from Amsterdam and the Zaan region, so we can always arrange that.'],
+  ['Do I have to use Moneybird?', 'Yes, I only work in Moneybird. If you use something else now, I move your data over. You always keep access to your own books.'],
+  ['What does Slim cost?', 'Slim is included in the full service. If you only use Slim, the first six months are free and after that €9.95 a month. No commitment.'],
 ];
 ---
 <Basis
   titel="English-speaking bookkeeper in the Netherlands | Slim Geregeld"
-  omschrijving="Bookkeeping in English for expats with a Dutch eenmanszaak or VOF: your books in Moneybird, quarterly VAT returns and annual figures. €95 a month excl. VAT."
+  omschrijving="Bookkeeping in English for expats with a Dutch eenmanszaak, VOF or BV: Moneybird, quarterly VAT returns and annual figures, Slim on WhatsApp. €95 a month."
   taal="en"
 >
-  <Paginakop
-    taal="en"
-    kruimel="Bookkeeping in English"
-    tag="For expats and international freelancers"
-    titel="Your Dutch bookkeeping, explained in English"
-    sub="For expats with a Dutch eenmanszaak or VOF who are not on a treaty permit. I do your bookkeeping and VAT returns, and explain everything in plain English."
-    prijs={{ bedrag: '€95', per: 'a month, excl. VAT', uitleg: 'eenmanszaak or VOF · BV on a fixed quote' }}
-    knop={['Get in touch', '#contact']}
-  />
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <p class="verdrag-melding">On a DAFT or DJTT permit? Then the <a href="/en/compliance-plan/">Compliance Plan</a> fits better: it includes your tax return, the quarterly equity check and your renewal statement.</p>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Bookkeeper for expats and freelancers</span>
+        <h1>Your Dutch books in order. Every quarter, in English.</h1>
+        <p class="sub">VAT returns, annual figures and your income tax return, done by your own bookkeeper in Moneybird. Just send your receipts by WhatsApp.</p>
+        <p class="prijsregel"><b>€95</b><s>€125</s><span>a month, excl. VAT</span><span class="pr-uit">eenmanszaak or VOF, full service</span></p>
+        <div class="knoppen"><a class="knop vol" href="#contact">Get in touch</a><a class="knop leeg" href={WA} target="_blank" rel="noopener">Send a WhatsApp</a></div>
+        <div class="bewijs">
+          <a href={google.profiel} target="_blank" rel="noopener"><span set:html={G} /><b>{google.score}</b><span class="ster">★★★★★</span><span>({google.aantal})</span><span class="visually-hidden">Google reviews</span></a>
+          <a href={moneybird.profiel} target="_blank" rel="noopener"><img src="/img/moneybird.svg" alt="" width="16" height="16"><b>{moneybird.score}</b><span class="ster">★★★★★</span><span>({moneybird.aantal})</span><span class="visually-hidden">Moneybird reviews</span></a>
+          <span class="becon"><b>Becon</b> bookkeeper</span>
+        </div>
+      </div>
+      <figure class="herofoto">
+        <img src="/img/kyle-2.jpg" alt="Kyle Bouwmeester on the phone with a client" width="933" height="1400" fetchpriority="high">
+        <figcaption><img src="/img/kyle-profiel.jpg" alt="" width="40" height="40"><span><b>Kyle Bouwmeester</b>your own bookkeeper</span></figcaption>
+      </figure>
     </div>
   </section>
 
-  <section style="padding-top:0">
+  <section class="situatie" id="services">
     <div class="wrap">
-      <h2>What I take off your hands</h2>
-      <div class="grid3 vier">
-        <div class="blok"><h3>VAT returns</h3><p>Every quarter I prepare and file your VAT return. You see the amount before it goes in, and you know when to pay.</p></div>
-        <div class="blok"><h3>Your books in Moneybird</h3><p>Bank transactions, invoices and receipts, checked and booked. Send a receipt by WhatsApp and it is done.</p></div>
-        <div class="blok"><h3>Annual figures</h3><p>A clear overview of your year, ready for your income tax return. No surprises in spring.</p></div>
-        <div class="blok"><h3>Questions in between</h3><p>A letter from the Tax Administration you do not understand? Send a photo and I tell you what it means and what to do.</p></div>
+      <h2>What fits you?</h2>
+      <div class="tegels">
+        <a class="tegel" href="#tarieven">
+          <span class="t-prijs">€95 a month</span><h3>Eenmanszaak or VOF</h3>
+          <p>Bookkeeping, quarterly VAT returns and your annual figures, ready for your income tax return.</p>
+          <span class="meer">Full service →</span>
+        </a>
+        <a class="tegel" href="#contact">
+          <span class="t-prijs">Custom</span><h3>BV or holding</h3>
+          <p>Annual accounts, corporate income tax, director's salary and dividend. You get a fixed price upfront.</p>
+          <span class="meer">Ask for a quote →</span>
+        </a>
+        <a class="tegel" href="/en/income-tax-return/">
+          <span class="t-prijs">€245 per return</span><h3>Just your tax return</h3>
+          <p>Your Dutch income tax return in English, also with your tax partner (€395) or as an M form.</p>
+          <span class="meer">Get your return done →</span>
+        </a>
+        <a class="tegel en" href="/en/compliance-plan/">
+          <span class="t-prijs">DAFT or DJTT</span><h3>On a treaty permit</h3>
+          <p>Bookkeeping plus the equity check and the renewal statement the IND asks for.</p>
+          <span class="meer">Compliance Plan →</span>
+        </a>
       </div>
     </div>
   </section>
 
   <section class="zacht">
-    <div class="wrap"><GoogleReviews taal="en" eerst={['Barry Sims', 'Orlando Guerra', 'Jozsa-Fetzer Huba', 'Daan van der Mark']} /></div>
+    <div class="wrap">
+      <GoogleReviews taal="en" eerst={['Barry Sims', 'Orlando Guerra', 'Jozsa-Fetzer Huba', 'Daan van der Mark']} />
+    </div>
   </section>
 
   <section>
     <div class="wrap">
       <h2>How it works</h2>
       <div class="grid3">
-        <div class="blok"><div class="nr">1</div><h3>You get in touch</h3><p>Leave your details or send a WhatsApp. You hear from me within one to three working days. Switching in the middle of the year is fine.</p></div>
+        <div class="blok"><div class="nr">1</div><h3>You get in touch</h3><p>Leave your details. You hear from me within one to three working days. Switching in the middle of the year is fine.</p></div>
         <div class="blok"><div class="nr">2</div><h3>I set everything up</h3><p>I prepare Moneybird and Slim for you. You connect your bank in a few clicks, I tell you exactly where. Sorted within a week.</p></div>
-        <div class="blok"><div class="nr">3</div><h3>You send, I book</h3><p>I file your VAT returns and tell you beforehand what you pay the Tax Administration, in plain English.</p></div>
+        <div class="blok"><div class="nr">3</div><h3>You send, I book</h3><p>I file the returns and tell you beforehand what you need to pay the Tax Administration.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="zacht">
+  <section class="zacht slimblok">
     <div class="wrap slim-grid">
       <div>
         <span class="tag">Slim on WhatsApp</span>
         <h2>Receipt? Just send it.</h2>
-        <p class="sub">Slim is your bookkeeping assistant on WhatsApp, in English. Send a photo of a receipt, ask for an invoice or a quote, or ask about your numbers. Slim puts it in your books, and I keep an eye on it.</p>
+        <p class="sub">Slim is your assistant on WhatsApp, in English. Send a photo of a receipt, ask for an invoice or a quote, or ask about your numbers. Slim puts it in your books, and I keep an eye on it.</p>
         <ul class="vinkjes">
           <li>Invoices and quotes in a minute</li>
           <li>Receipts booked with a photo</li>
           <li>Just record a voice message</li>
           <li>Reminders for unpaid invoices</li>
-          <li>Included in your bookkeeping</li>
+          <li>Also on its own, first six months free</li>
         </ul>
         <a class="knop leeg" href="/en/slim/">More about Slim</a>
       </div>
@@ -83,29 +116,76 @@ const faq: [string, string][] = [
     </div>
   </section>
 
-  <section>
-    <div class="wrap twee">
-      <div>
-        <h2>Good to know as an expat</h2>
-        <p class="sub">The Dutch system has a few things that catch newcomers out. I keep an eye on them for you.</p>
-      </div>
-      <ul class="vinkjes">
-        <li>VAT on invoices to clients abroad, inside and outside the EU</li>
-        <li>The small business scheme (KOR), and when it does not pay off</li>
-        <li>The hours criterion for the self-employed deduction</li>
-        <li>Setting money aside for income tax, with a quarterly estimate</li>
-      </ul>
+  <section id="tarieven">
+    <div class="wrap">
+      <h2>Pricing</h2>
+      <p class="sub">Fixed prices, excluding VAT. The Moneybird subscription is in your own name.</p>
+      <Prijskaarten taal="en" />
+      <p class="slimregel">Only want Slim, without a bookkeeper? The first six months are free. <a href="/en/slim/">More about Slim →</a></p>
     </div>
   </section>
 
-  <section class="zacht">
-    <div class="wrap">
-      <h2>Also need your income tax return?</h2>
-      <p class="sub">I do your Dutch income tax return in English too, for €245, or €395 with your tax partner, including the M form for the year you moved here. <a href="/en/income-tax-return/">How the tax return works →</a></p>
+  <section id="over" class="zacht">
+    <div class="wrap kyle">
+      <figure class="kylefoto"><img src="/img/kyle-1.jpg" alt="Kyle Bouwmeester on the couch with his laptop" width="933" height="1400" loading="lazy"></figure>
+      <div>
+        <h2>You always talk to me</h2>
+        <p class="sub">I am Kyle Bouwmeester, Becon registered bookkeeper and Moneybird Expert. I work from Amsterdam and the Zaan region and help freelancers and small BVs across the Netherlands, including many who moved here from abroad.</p>
+        <p class="sub" style="margin-top:12px">The Dutch system has a few things that catch newcomers out: VAT on clients abroad, the small business scheme (KOR), the hours criterion. I keep an eye on them and explain them in plain English.</p>
+        <div class="feiten"><div><b>Becon</b><span>registered bookkeeper</span></div><div><b>Moneybird</b><span>Expert firm</span></div><div><b>Amsterdam</b><span>and the Zaan region</span></div><div><b>EN and NL</b><span>both languages</span></div></div>
+      </div>
     </div>
   </section>
 
   <Faq titel="Questions about bookkeeping in English" vragen={faq} />
-  <style>.verdrag-melding{border:1px solid var(--blauw-rand);background:var(--blauw-t);border-radius:12px;padding:12px 16px;font-size:.95rem;color:var(--tekst);margin:0}.verdrag-melding a{color:var(--blauw);font-weight:650}.slim-grid{display:grid;gap:32px;align-items:center}.slim-grid .vinkjes{margin:16px 0 20px}@media (min-width:900px){.slim-grid{grid-template-columns:1.1fr .9fr;gap:56px}}</style>
+
   <Contactblok taal="en" titel="Bookkeeping in English?" tekst="Tell me briefly what your business does and whether you have an eenmanszaak, VOF or BV. You hear from me within one to three working days." />
 </Basis>
+
+<style>
+.hero{padding:24px 0 40px;background:linear-gradient(180deg,var(--blauw-t),#fff 70%)}
+.hero-grid{display:grid;gap:28px}
+.hero .sub{margin:14px 0 0}
+.prijsregel{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:18px 0 18px;color:var(--grijs);font-size:.95rem}
+.prijsregel b{font-size:1.7rem;color:var(--inkt);letter-spacing:-.02em}
+.prijsregel s{color:#94a3b8}
+.pr-uit{flex-basis:100%;font-size:.85rem}
+.bewijs{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.hero .knoppen .knop{flex:1 1 220px}
+.bewijs>*{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--lijn);border-radius:999px;padding:5px 10px;font-size:.8rem;color:var(--grijs);text-decoration:none}
+.bewijs b{color:var(--inkt)}
+.bewijs .ster{color:#f5a524;letter-spacing:1px;font-size:.72rem}
+.herofoto{position:relative;border-radius:var(--r-groot);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--schaduw)}
+.herofoto>img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.herofoto figcaption{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:14px;padding:8px 14px 8px 8px;font-size:.8rem;color:var(--grijs)}
+.herofoto figcaption img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.herofoto figcaption b{display:block;color:var(--inkt);font-size:.9rem}
+.situatie{padding-top:8px}
+.tegels{display:grid;gap:12px;margin-top:20px}
+.tegel{display:flex;flex-direction:column;gap:6px;border:1px solid var(--lijn);border-radius:var(--r);padding:18px 20px;background:#fff;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.tegel:hover{border-color:var(--blauw-rand);box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.t-prijs{font-weight:700;color:var(--blauw);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.tegel p{color:var(--grijs);font-size:.95rem}
+.tegel .meer{color:var(--blauw);font-weight:650;font-size:.92rem;margin-top:auto;padding-top:4px}
+.tegel.en{background:var(--zacht)}
+.slim-grid{display:grid;gap:32px;align-items:center}
+.slimregel{margin-top:18px;color:var(--grijs)}
+.slimregel a{color:var(--blauw);font-weight:650;text-decoration:none}
+.kyle{display:grid;gap:28px;align-items:center}
+.kylefoto{border-radius:var(--r-groot);overflow:hidden;aspect-ratio:4/3}
+.kylefoto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.feiten{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.feiten div{background:#fff;border-radius:12px;padding:12px}
+.feiten b{display:block;font-size:1.05rem}
+.feiten span{font-size:.82rem;color:var(--grijs)}
+@media (min-width:760px){
+  .hero{padding:48px 0 60px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}
+  .herofoto{aspect-ratio:4/5;max-height:540px}
+  .tegels{grid-template-columns:repeat(2,1fr)}
+  .slim-grid{grid-template-columns:1.1fr .9fr;gap:56px}
+  .kyle{grid-template-columns:.8fr 1.2fr;gap:56px}
+  .kylefoto{aspect-ratio:4/5;max-height:520px}
+}
+@media (min-width:1100px){.tegels{grid-template-columns:repeat(4,1fr)}}
+</style>

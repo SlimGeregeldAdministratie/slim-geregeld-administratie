@@ -1,8 +1,19 @@
 ---
-/* De drie tariefkaarten. Eén bron voor homepage en tarievenpagina. */
-interface Props { knopVolledig?: string }
-const { knopVolledig = '#contact' } = Astro.props;
+/* De drie tariefkaarten. Eén bron voor homepage, tarievenpagina en /en/bookkeeping/. */
+interface Props { knopVolledig?: string; taal?: 'nl' | 'en' }
+const { knopVolledig = '#contact', taal = 'nl' } = Astro.props;
+const en = taal === 'en';
 ---
+{en ? (
+<div class="prijzen">
+  <div class="pk hl"><span class="badge">Most chosen</span><h3>Full service</h3><div class="bedrag">€95<s>€125</s></div><small>a month, eenmanszaak or VOF</small>
+    <ul><li>Bookkeeping in Moneybird</li><li>VAT return every quarter</li><li>Annual figures, ready for your tax return</li><li>Questions in between, by WhatsApp or email</li><li>Slim on WhatsApp</li></ul><a class="knop vol" href={knopVolledig}>Make the switch</a></div>
+  <div class="pk"><h3>Income tax return</h3><div class="bedrag">€245</div><small>€395 with your tax partner</small>
+    <ul><li>Full Dutch income tax return</li><li>Deductions checked</li><li>Draft first, for you to review</li><li>Filed by me</li><li>M form for the year you moved</li><li>Client? 15% off</li></ul><a class="knop leeg" href="/en/income-tax-return/">Get your return done</a></div>
+  <div class="pk"><h3>BV and holding</h3><div class="bedrag klein">Custom</div><small>fixed price upfront</small>
+    <ul><li>Bookkeeping and VAT returns</li><li>Annual accounts and filing</li><li>Corporate income tax return</li><li>Director's salary and dividend</li><li>Holding and operating company</li><li>Slim on WhatsApp</li></ul><a class="knop leeg" href="#contact">Ask for a quote</a></div>
+</div>
+) : (
 <div class="prijzen">
   <div class="pk hl"><span class="badge">Meest gekozen</span><h3>Volledige service</h3><div class="bedrag">€95<s>€125</s></div><small>per maand, eenmanszaak of vof</small>
     <ul><li>Boekhouding in Moneybird</li><li>Btw-aangifte elk kwartaal</li><li>Jaarcijfers, klaar voor je aangifte IB</li><li>Vragen tussendoor, via WhatsApp of mail</li><li>Slim op WhatsApp</li></ul><a class="knop vol" href={knopVolledig}>Plan je overstap</a></div>
@@ -11,6 +22,7 @@ const { knopVolledig = '#contact' } = Astro.props;
   <div class="pk"><h3>BV en holding</h3><div class="bedrag klein">Op maat</div><small>vaste prijs vooraf</small>
     <ul><li>Boekhouding en btw-aangifte</li><li>Jaarrekening en deponering</li><li>Aangifte Vpb</li><li>DGA-loon en dividend</li><li>Ook voor holding en werkmaatschappij</li><li>Slim op WhatsApp</li></ul><a class="knop leeg" href="/boekhouding-bv">Boekhouding bv</a></div>
 </div>
+)}
 
 <style>
 .prijzen{display:grid;gap:14px;margin-top:24px}
