@@ -276,7 +276,7 @@
           <div class="upload">
             <label class="vraag" for="up_migratie">Stukken rond de verhuizing<span class="opt">optioneel</span>
               <span class="bij">Een loonstrook van de maand van de verhuizing en saldo's van je rekeningen op de verhuisdatum. Staan ze niet bij de hand, dan vragen we ze later.</span></label>
-            <input id="up_migratie" type="file" data-vak="overig" multiple accept=".pdf,.jpg,.jpeg,.png">
+            <input id="up_migratie" type="file" data-vak="migratie" multiple accept=".pdf,.jpg,.jpeg,.png">
           </div>
         </div>
       </div>
@@ -344,6 +344,17 @@
                 <div><label class="vraag" for="p_periode_datum">Datum <span class="verplicht">*</span></label>
                   <input id="p_periode_datum" name="p_periode_datum" type="date" required></div>
               </div>
+            </div>
+          </div>
+          <div class="veld">
+            <span class="vraag">Woonde je partner in <span class="j">dit jaar</span> (een deel van het jaar) in het buitenland? <span class="verplicht">*</span></span>
+            <div class="opties">
+              <label class="keuze"><input type="radio" name="partner_buitenland" value="nee" required><span class="titel">Nee</span></label>
+              <label class="keuze"><input type="radio" name="partner_buitenland" value="ja"><span class="titel">Ja</span></label>
+            </div>
+            <div class="vervolg" data-als="partner_buitenland=ja">
+              <label class="vraag" for="partner_buitenland_info">In welk land, en van wanneer tot wanneer? <span class="verplicht">*</span></label>
+              <input id="partner_buitenland_info" name="partner_buitenland_info" type="text" placeholder="bijvoorbeeld: Verenigde Staten, tot 1 juli" required>
             </div>
           </div>
           <p class="goed">Vanaf hier vraag ik alles voor jullie allebei apart, met je naam en die van je partner erboven.</p>
@@ -830,6 +841,9 @@
     'Weet ik niet': 'I don\'t know',
     'Geen probleem. Vul dan hieronder toch de gegevens van je huisgenoot in, dan beoordeel ik het.': 'No problem. Fill in the details of the person you live with below, and I will assess it.',
     'Voornaam partner': 'Partner\'s first name', 'Achternaam partner': 'Partner\'s last name', 'Geboortedatum partner': 'Partner\'s date of birth', 'BSN partner': 'Partner\'s BSN',
+    'Woonde je partner in': 'Did your partner live abroad in', '(een deel van het jaar) in het buitenland?': '(for all or part of the year)?',
+    'In welk land, en van wanneer tot wanneer?': 'In which country, and from when until when?',
+    'PH:bijvoorbeeld: Verenigde Staten, tot 1 juli': 'for example: United States, until 1 July',
     'Waren jullie het hele jaar partner?': 'Were you partners for the whole year?', 'Nee, een deel van het jaar': 'No, part of the year', 'Vanaf of tot wanneer?': 'From or until when?',
     'Vanaf hier vraag ik alles voor jullie allebei apart, met je naam en die van je partner erboven.': 'From here on I ask everything for each of you separately, with your names above.',
     'Woonden er kinderen bij je die op 1 januari jonger waren dan 12?': 'Did children who were under 12 on 1 January live with you?',
