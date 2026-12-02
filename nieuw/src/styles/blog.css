@@ -228,3 +228,11 @@ a.blog-label:hover{background:#dfe8ff}
 .blog-taalknop input{width:16px;height:16px;accent-color:var(--blauw)}
 .blog-volgorde [hidden],.blog-filters [hidden]{display:none!important}
 .nieuws-post[hidden]{display:none!important}
+
+/* Carrousel als veegstrook: dia's naast elkaar in plaats van onder elkaar (02-12-2026). */
+.nieuws-post .carrousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin-top:14px;scrollbar-width:thin}
+.nieuws-post .carrousel figure{flex:0 0 min(300px,78%);scroll-snap-align:start;margin:0;position:relative;overflow:hidden}
+.nieuws-post .carrousel img{display:block;width:100%;height:auto;margin-top:0;border:1px solid var(--lijn)}
+.nieuws-post .carrousel figcaption{font-size:.8rem}
+.nieuws-post .carrousel-pdf{margin-top:4px;font-size:.92rem}
+.nieuws-post .carrousel-pdf a{color:var(--blauw);font-weight:650;text-decoration:none}
