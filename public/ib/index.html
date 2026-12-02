@@ -442,6 +442,16 @@
     <!-- 7. Afronden -->
     <fieldset>
       <legend>7. Afronden</legend>
+      <div class="veld" id="prijsblok">
+        <span class="vraag">Wanneer wil je het concept? <span class="verplicht">*</span>
+          <span class="bij">Te rekenen vanaf het moment dat alles compleet binnen is. Prijzen excl. btw.</span></span>
+        <div class="lijst">
+          <label class="keuze"><input type="radio" name="spoed" value="nee" required><span class="titel">Normaal: binnen 10 werkdagen<span class="uitleg" id="prijs_normaal"></span></span></label>
+          <label class="keuze"><input type="radio" name="spoed" value="ja"><span class="titel">Met spoed: binnen 2 werkdagen<span class="uitleg" id="prijs_spoed"></span></span></label>
+        </div>
+        <p class="goed verborgen" id="prijs_klant"></p>
+        <p class="hint" id="prijs_hint" style="margin-top:.5rem"></p>
+      </div>
       <div class="veld">
         <span class="vraag">Heb je van de Belastingdienst al een voorlopige aanslag of teruggave over dit jaar gekregen? <span class="verplicht">*</span>
           <span class="bij">Dat is een bedrag dat je elke maand betaalt of terugkrijgt.</span></span>
@@ -927,6 +937,9 @@
     'Wat was het, en hoeveel?': 'What was it, and how much?',
     'PH:bijvoorbeeld: alimentatie € 250 per maand, of een losse klus van € 400': 'for example: alimony € 250 a month, or a one-off job of € 400',
     'Giften aan een goed doel of kerk met ANBI-status': 'Donations to a charity or church with ANBI status',
+    'Wanneer wil je het concept?': 'When would you like the draft?',
+    'Te rekenen vanaf het moment dat alles compleet binnen is. Prijzen excl. btw.': 'Counted from the moment everything is complete. Prices excl. VAT.',
+    'Normaal: binnen 10 werkdagen': 'Standard: within 10 working days', 'Met spoed: binnen 2 werkdagen': 'Priority: within 2 working days',
     'Collectes, loten en sponsoring tellen niet. Had je een schenkingsovereenkomst voor minstens 5 jaar? Upload die dan ook.': 'Collections, lottery tickets and sponsoring do not count. Did you have a donation agreement for at least 5 years? Please upload it too.',
   };
   var taal = 'nl';
@@ -1119,6 +1132,51 @@
       i.disabled = !!i.closest('.verborgen');
     });
     bestandVelden(form);
+    toonPrijs();
+  }
+
+  // ---- Prijs in stap 7: zelfde regels als de factuur (n8n IB prijs), spoed altijd + 50 ----
+  var PRIJS_URL = 'https://n8n.slim-geregeld.nl/webhook/ib-prijs?e=';
+  var prijsInfo = { soort: 'standaard', een: 245, partners: 395, spoed: 50 }, prijsVoor = null;
+  function euro(n){
+    var heel = Math.round(n * 100) % 100 === 0;
+    var t = heel ? String(Math.round(n)) : n.toFixed(2).replace('.', T(',', '.'));
+    return '€ ' + t.replace(/\B(?=(\d{3})+(?!\d))/g, T('.', ','));
+  }
+  function haalPrijs(){
+    var e = String(form.elements.email.value || '').trim().toLowerCase();
+    if (e === prijsVoor) return;
+    prijsVoor = e;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { prijsInfo = { soort: 'standaard', een: 245, partners: 395, spoed: 50 }; toonPrijs(); return; }
+    fetch(PRIJS_URL + encodeURIComponent(e)).then(function(r){ return r.json(); })
+      .then(function(d){ if (d && d.soort && e === prijsVoor) { prijsInfo = d; toonPrijs(); } })
+      .catch(function(){});
+  }
+  function toonPrijs(){
+    var d = prijsInfo, partner = gekozen('partner')[0] === 'ja';
+    var basis = partner ? d.partners : d.een;
+    var n = document.getElementById('prijs_normaal'), sp = document.getElementById('prijs_spoed');
+    var klant = document.getElementById('prijs_klant'), hint = document.getElementById('prijs_hint');
+    if (!n) return;
+    var wie = partner ? T(' voor jullie samen', ' for the two of you') : '';
+    if (d.soort === 'inbegrepen') {
+      n.textContent = T('Zit in je Compliance Plan', 'Included in your Compliance Plan');
+      sp.textContent = euro(d.spoed) + T(' extra', ' extra');
+    } else if (d.soort === 'korting') {
+      var van = partner ? d.van.partners : d.van.een;
+      n.textContent = euro(basis) + wie + T(' (', ' (') + euro(van) + T(' min 15% korting)', ' minus 15% discount)');
+      sp.textContent = euro(basis + d.spoed) + wie + T(' (inclusief ', ' (including ') + euro(d.spoed) + T(' spoedtoeslag)', ' priority fee)');
+    } else {
+      n.textContent = euro(basis) + wie;
+      sp.textContent = euro(basis + d.spoed) + wie;
+    }
+    var tekst = { korting: T('Je bent klant bij Slim Geregeld, dus je krijgt 15% korting op de aangifte.', 'You are a Slim Geregeld client, so you get 15% off the tax return.'),
+      afgesproken: T('Voor jou geldt de prijs die we hebben afgesproken.', 'The price we agreed applies to you.'),
+      inbegrepen: T('De aangifte zit in je Compliance Plan. Alleen spoed kost extra.', 'The tax return is included in your Compliance Plan. Only priority costs extra.') }[d.soort];
+    klant.textContent = tekst || ''; klant.classList.toggle('verborgen', !tekst);
+    hint.textContent = tekst ? '' : T('Al klant bij Slim Geregeld? Vul in stap 1 het e-mailadres in dat ik van je ken, dan zie je hier je korting.',
+      'Already a Slim Geregeld client? Use the email address I know you by in step 1, and you will see your discount here.');
+    hint.classList.toggle('verborgen', !!tekst);
   }
 
   // ---- Uploadvakken in eigen stijl ----
@@ -1289,6 +1347,7 @@
     if (k < 0 || k >= stappen.length) return;
     nu = k;
     stappen.forEach(function(s, i){ s.classList.toggle('stap-weg', i !== k); });
+    if (k === stappen.length - 1) haalPrijs();
     naTaal();
     voortgang.scrollIntoView({ block: 'start', behavior: 'smooth' });
     opslaan();
