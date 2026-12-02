@@ -77,8 +77,10 @@ const graaf = [...metKyle(taal),
               <div class="nieuws-tekst"><h2>{kopVan(x)}</h2>
               {m?.type === 'carrousel' && (
                 <section aria-label="Carrousel" style="padding:0">
-                  {m.paginas.map((q: string, i: number) => <figure><img src={q} alt={m.tekstPerPagina[i]} loading="lazy" decoding="async"><figcaption>{L.dia(i + 1, m.paginas.length)}: {m.tekstPerPagina[i]}</figcaption></figure>)}
-                  <p><a href={m.pdf} download>{L.pdf}</a></p>
+                  <div class="carrousel" tabindex="0">
+                    {m.paginas.map((q: string, i: number) => <figure><img src={q} alt={m.tekstPerPagina[i]} loading="lazy" decoding="async"><figcaption>{L.dia(i + 1, m.paginas.length)}<span class="visually-hidden">: {m.tekstPerPagina[i]}</span></figcaption></figure>)}
+                  </div>
+                  <p class="carrousel-pdf"><a href={m.pdf} download>{L.pdf}</a></p>
                 </section>
               )}
               {m?.type === 'video' && (yt
