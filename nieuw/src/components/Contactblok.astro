@@ -67,12 +67,15 @@ const pagina = Astro.url.pathname;
           <p class="breed klein">{L.privacy} <a href={L.privhref}>{L.privlink}</a></p>
         </form>
         <script is:inline>
-          /* Een link met data-vraag (bijv. op tarieven) vult de vraag alvast in. */
+          /* Een link met data-vraag vult de vraag alvast in, data-type het type onderneming. */
           document.addEventListener('click', function (e) {
-            var a = e.target.closest && e.target.closest('a[data-vraag]');
+            var a = e.target.closest && e.target.closest('a[data-vraag], a[data-type]');
             if (!a) return;
             var t = document.querySelector('#contact textarea[name="situation"]');
-            if (t && (!t.value || t.dataset.ingevuld === '1')) { t.value = a.dataset.vraag; t.dataset.ingevuld = '1'; }
+            if (a.dataset.vraag && t && (!t.value || t.dataset.ingevuld === '1')) { t.value = a.dataset.vraag; t.dataset.ingevuld = '1'; }
+            /* data-type kiest alvast het type onderneming (bijv. bv). */
+            var s = document.querySelector('#contact select[name="businessType"]');
+            if (a.dataset.type && s) s.value = a.dataset.type;
           });
         </script>
       </div>
