@@ -5,6 +5,7 @@ import Paginakop from '../../components/Paginakop.astro';
 import Faq from '../../components/Faq.astro';
 import GoogleReviews from '../../components/GoogleReviews.astro';
 import Contactblok from '../../components/Contactblok.astro';
+import SlimGesprek from '../../components/SlimGesprek.astro';
 
 const faq: [string, string][] = [
   ['What does an English-speaking bookkeeper cost?', 'For an eenmanszaak or VOF €95 a month excluding VAT, the same as for Dutch clients. That includes your bookkeeping, the quarterly VAT returns and your annual figures. A BV gets a fixed price agreed upfront.'],
@@ -32,11 +33,7 @@ const faq: [string, string][] = [
 
   <section style="padding-top:0">
     <div class="wrap">
-      <div class="blok plan-wijs">
-        <h2>On a DAFT or DJTT permit? Choose the Compliance Plan</h2>
-        <p>This page is for expats who run a Dutch business without a treaty permit. With a treaty permit you need more than bookkeeping: your income tax return, a quarterly check of your €4,500 equity and the signed statement for your renewal. The Compliance Plan includes all of that for €79 or €149 a month, so you do not pay €245 for the tax return and €495 for the renewal statement on top.</p>
-        <a class="knop vol" href="/en/compliance-plan/">See the Compliance Plan</a>
-      </div>
+      <p class="verdrag-melding">On a DAFT or DJTT permit? Then the <a href="/en/compliance-plan/">Compliance Plan</a> fits better: it includes your tax return, the quarterly equity check and your renewal statement.</p>
     </div>
   </section>
 
@@ -53,6 +50,40 @@ const faq: [string, string][] = [
   </section>
 
   <section class="zacht">
+    <div class="wrap"><GoogleReviews taal="en" eerst={['Barry Sims', 'Orlando Guerra', 'Jozsa-Fetzer Huba', 'Daan van der Mark']} /></div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="grid3">
+        <div class="blok"><div class="nr">1</div><h3>You get in touch</h3><p>Leave your details or send a WhatsApp. You hear from me within one to three working days. Switching in the middle of the year is fine.</p></div>
+        <div class="blok"><div class="nr">2</div><h3>I set everything up</h3><p>I prepare Moneybird and Slim for you. You connect your bank in a few clicks, I tell you exactly where. Sorted within a week.</p></div>
+        <div class="blok"><div class="nr">3</div><h3>You send, I book</h3><p>I file your VAT returns and tell you beforehand what you pay the Tax Administration, in plain English.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zacht">
+    <div class="wrap slim-grid">
+      <div>
+        <span class="tag">Slim on WhatsApp</span>
+        <h2>Receipt? Just send it.</h2>
+        <p class="sub">Slim is your bookkeeping assistant on WhatsApp, in English. Send a photo of a receipt, ask for an invoice or a quote, or ask about your numbers. Slim puts it in your books, and I keep an eye on it.</p>
+        <ul class="vinkjes">
+          <li>Invoices and quotes in a minute</li>
+          <li>Receipts booked with a photo</li>
+          <li>Just record a voice message</li>
+          <li>Reminders for unpaid invoices</li>
+          <li>Included in your bookkeeping</li>
+        </ul>
+        <a class="knop leeg" href="/en/slim/">More about Slim</a>
+      </div>
+      <SlimGesprek taal="en" />
+    </div>
+  </section>
+
+  <section>
     <div class="wrap twee">
       <div>
         <h2>Good to know as an expat</h2>
@@ -67,18 +98,14 @@ const faq: [string, string][] = [
     </div>
   </section>
 
-  <section>
+  <section class="zacht">
     <div class="wrap">
       <h2>Also need your income tax return?</h2>
-      <p class="sub">I do your Dutch income tax return in English too, for €245, or €395 with your tax partner. <a href="/en/income-tax-return/">How the tax return works →</a></p>
+      <p class="sub">I do your Dutch income tax return in English too, for €245, or €395 with your tax partner, including the M form for the year you moved here. <a href="/en/income-tax-return/">How the tax return works →</a></p>
     </div>
   </section>
 
-  <section class="zacht">
-    <div class="wrap"><GoogleReviews taal="en" /></div>
-  </section>
-
   <Faq titel="Questions about bookkeeping in English" vragen={faq} />
-  <style>.plan-wijs{border-color:var(--blauw-rand);background:var(--blauw-t);margin-bottom:8px}.plan-wijs h2{font-size:1.3rem}.plan-wijs p{color:var(--tekst);margin:8px 0 14px;max-width:48rem}</style>
+  <style>.verdrag-melding{border:1px solid var(--blauw-rand);background:var(--blauw-t);border-radius:12px;padding:12px 16px;font-size:.95rem;color:var(--tekst);margin:0}.verdrag-melding a{color:var(--blauw);font-weight:650}.slim-grid{display:grid;gap:32px;align-items:center}.slim-grid .vinkjes{margin:16px 0 20px}@media (min-width:900px){.slim-grid{grid-template-columns:1.1fr .9fr;gap:56px}}</style>
   <Contactblok taal="en" titel="Bookkeeping in English?" tekst="Tell me briefly what your business does and whether you have an eenmanszaak, VOF or BV. You hear from me within one to three working days." />
 </Basis>
