@@ -123,6 +123,7 @@
   .klaarleggen ul{font-size:.9rem}
   a.mb-koppel{display:inline-block;padding:.6rem 1rem;border-radius:8px;background:var(--blauw);color:#fff;font-weight:600;text-decoration:none}
   a.mb-koppel:hover{background:var(--blauw-donker)}
+  .doorgestreept{color:#b91c1c;text-decoration:line-through;margin-right:.4rem}
   .kindknoppen{display:flex;gap:1.2rem;margin-top:.3rem}
 </style>
 </head>
@@ -443,11 +444,11 @@
     <fieldset>
       <legend>7. Afronden</legend>
       <div class="veld" id="prijsblok">
-        <span class="vraag">Wanneer wil je het concept? <span class="verplicht">*</span>
+        <span class="vraag">Wanneer wil je de concept-aangifte ontvangen? <span class="verplicht">*</span>
           <span class="bij">Te rekenen vanaf het moment dat alles compleet binnen is. Prijzen excl. btw.</span></span>
         <div class="lijst">
-          <label class="keuze"><input type="radio" name="spoed" value="nee" required><span class="titel">Normaal: binnen 10 werkdagen<span class="uitleg" id="prijs_normaal"></span></span></label>
-          <label class="keuze"><input type="radio" name="spoed" value="ja"><span class="titel">Met spoed: binnen 2 werkdagen<span class="uitleg" id="prijs_spoed"></span></span></label>
+          <label class="keuze"><input type="radio" name="spoed" value="nee" required><span class="titel">Normaal: binnen 5 tot 10 werkdagen<span class="uitleg" id="prijs_normaal"></span></span></label>
+          <label class="keuze"><input type="radio" name="spoed" value="ja"><span class="titel">Met spoed: binnen 1 tot 2 werkdagen<span class="uitleg" id="prijs_spoed"></span></span></label>
         </div>
         <p class="goed verborgen" id="prijs_klant"></p>
         <p class="hint" id="prijs_hint" style="margin-top:.5rem"></p>
@@ -937,9 +938,9 @@
     'Wat was het, en hoeveel?': 'What was it, and how much?',
     'PH:bijvoorbeeld: alimentatie € 250 per maand, of een losse klus van € 400': 'for example: alimony € 250 a month, or a one-off job of € 400',
     'Giften aan een goed doel of kerk met ANBI-status': 'Donations to a charity or church with ANBI status',
-    'Wanneer wil je het concept?': 'When would you like the draft?',
+    'Wanneer wil je de concept-aangifte ontvangen?': 'When would you like to receive the draft return?',
     'Te rekenen vanaf het moment dat alles compleet binnen is. Prijzen excl. btw.': 'Counted from the moment everything is complete. Prices excl. VAT.',
-    'Normaal: binnen 10 werkdagen': 'Standard: within 10 working days', 'Met spoed: binnen 2 werkdagen': 'Priority: within 2 working days',
+    'Normaal: binnen 5 tot 10 werkdagen': 'Standard: within 5 to 10 working days', 'Met spoed: binnen 1 tot 2 werkdagen': 'Priority: within 1 to 2 working days',
     'Collectes, loten en sponsoring tellen niet. Had je een schenkingsovereenkomst voor minstens 5 jaar? Upload die dan ook.': 'Collections, lottery tickets and sponsoring do not count. Did you have a donation agreement for at least 5 years? Please upload it too.',
   };
   var taal = 'nl';
@@ -1164,8 +1165,9 @@
       sp.textContent = euro(d.spoed) + T(' extra', ' extra');
     } else if (d.soort === 'korting') {
       var van = partner ? d.van.partners : d.van.een;
-      n.textContent = euro(basis) + wie + T(' (', ' (') + euro(van) + T(' min 15% korting)', ' minus 15% discount)');
-      sp.textContent = euro(basis + d.spoed) + wie + T(' (inclusief ', ' (including ') + euro(d.spoed) + T(' spoedtoeslag)', ' priority fee)');
+      var k = T(' (15% korting)', ' (15% discount)');
+      n.innerHTML = '<span class="doorgestreept">' + euro(van) + '</span>' + euro(basis) + wie + k;
+      sp.innerHTML = '<span class="doorgestreept">' + euro(van + d.spoed) + '</span>' + euro(basis + d.spoed) + wie + k;
     } else {
       n.textContent = euro(basis) + wie;
       sp.textContent = euro(basis + d.spoed) + wie;
@@ -1174,8 +1176,8 @@
       afgesproken: T('Voor jou geldt de prijs die we hebben afgesproken.', 'The price we agreed applies to you.'),
       inbegrepen: T('De aangifte zit in je Compliance Plan. Alleen spoed kost extra.', 'The tax return is included in your Compliance Plan. Only priority costs extra.') }[d.soort];
     klant.textContent = tekst || ''; klant.classList.toggle('verborgen', !tekst);
-    hint.textContent = tekst ? '' : T('Al klant bij Slim Geregeld? Vul in stap 1 het e-mailadres in dat ik van je ken, dan zie je hier je korting.',
-      'Already a Slim Geregeld client? Use the email address I know you by in step 1, and you will see your discount here.');
+    hint.textContent = tekst ? '' : T('Vaste boekhoudklanten van Slim Geregeld Administratie krijgen 15% korting.',
+      'Regular bookkeeping clients of Slim Geregeld Administratie get 15% off.');
     hint.classList.toggle('verborgen', !!tekst);
   }
 
