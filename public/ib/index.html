@@ -231,7 +231,53 @@
             <div><label class="vraag" for="ander_land">Uit of naar welk land? <span class="verplicht">*</span></label>
               <input id="ander_land" name="ander_land" type="text" required></div>
           </div>
-          <p class="let-op">Dan doen we een migratie-aangifte. Ik stel je over je inkomen en bezit in het andere land een paar vragen per mail.</p>
+          <p class="let-op">Dan doen we een migratie-aangifte (M-formulier). Daarvoor zijn de vragen hieronder nodig.</p>
+          <div class="veld">
+            <label class="vraag" for="nationaliteit">Wat is je nationaliteit? <span class="verplicht">*</span></label>
+            <input id="nationaliteit" name="nationaliteit" type="text" placeholder="bijvoorbeeld: Amerikaans" required>
+          </div>
+          <div class="veld">
+            <span class="vraag">Had je in de periode dat je niet in Nederland woonde inkomen uit Nederland of bezit in Nederland? <span class="verplicht">*</span>
+              <span class="bij">Bijvoorbeeld loon van een Nederlandse werkgever, een woning in Nederland of spaargeld bij een Nederlandse bank.</span></span>
+            <div class="opties">
+              <label class="keuze"><input type="radio" name="m_nl_inkomen" value="ja" required><span class="titel">Ja</span></label>
+              <label class="keuze"><input type="radio" name="m_nl_inkomen" value="nee"><span class="titel">Nee</span></label>
+              <label class="keuze"><input type="radio" name="m_nl_inkomen" value="weet_niet"><span class="titel">Weet ik niet</span></label>
+            </div>
+            <div class="vervolg" data-als="m_nl_inkomen=ja|weet_niet">
+              <label class="vraag" for="m_nl_info">Wat was het, en hoeveel ongeveer? <span class="verplicht">*</span></label>
+              <textarea id="m_nl_info" name="m_nl_info" placeholder="bijvoorbeeld: loon Nederlandse werkgever tot 31 maart, spaarrekening ING" required></textarea>
+              <label class="vraag" for="m_wereldinkomen">Hoeveel verdiende je in die periode in totaal, in Nederland en daarbuiten samen? <span class="verplicht">*</span>
+                <span class="bij">Dit bepaalt of je over die periode recht hebt op aftrekposten en kortingen. Een schatting is genoeg.</span></label>
+              <input id="m_wereldinkomen" name="m_wereldinkomen" type="text" placeholder="bijvoorbeeld: € 30.000" required>
+            </div>
+          </div>
+          <div class="veld">
+            <span class="vraag">Had je in de periode dat je in Nederland woonde ook inkomen of bezit in het buitenland? <span class="verplicht">*</span>
+              <span class="bij">Over die periode telt alles mee, ook loon, huur, een bankrekening of beleggingen in een ander land.</span></span>
+            <div class="opties">
+              <label class="keuze"><input type="radio" name="m_buitenland" value="ja" required><span class="titel">Ja</span></label>
+              <label class="keuze"><input type="radio" name="m_buitenland" value="nee"><span class="titel">Nee</span></label>
+            </div>
+            <div class="vervolg" data-als="m_buitenland=ja">
+              <label class="vraag" for="m_buitenland_info">Wat was het, en betaalde je er in dat land belasting over? <span class="verplicht">*</span></label>
+              <textarea id="m_buitenland_info" name="m_buitenland_info" placeholder="bijvoorbeeld: Amerikaanse bankrekening, rente $ 200, daar belast" required></textarea>
+            </div>
+          </div>
+          <div class="veld">
+            <span class="vraag">Was je in de periode buiten Nederland toch in Nederland verzekerd voor de AOW en de zorgverzekering? <span class="verplicht">*</span>
+              <span class="bij">Dat kan als je voor een Nederlandse werkgever bleef werken of een A1-verklaring had. Meestal is het antwoord nee.</span></span>
+            <div class="opties">
+              <label class="keuze"><input type="radio" name="m_verzekerd" value="nee" required><span class="titel">Nee</span></label>
+              <label class="keuze"><input type="radio" name="m_verzekerd" value="ja"><span class="titel">Ja</span></label>
+              <label class="keuze"><input type="radio" name="m_verzekerd" value="weet_niet"><span class="titel">Weet ik niet</span></label>
+            </div>
+          </div>
+          <div class="upload">
+            <label class="vraag" for="up_migratie">Stukken rond de verhuizing<span class="opt">optioneel</span>
+              <span class="bij">Een loonstrook van de maand van de verhuizing en saldo's van je rekeningen op de verhuisdatum. Staan ze niet bij de hand, dan vragen we ze later.</span></label>
+            <input id="up_migratie" type="file" data-vak="overig" multiple accept=".pdf,.jpg,.jpeg,.png">
+          </div>
         </div>
       </div>
 
@@ -757,7 +803,23 @@
     'Ben je in': 'Did you, in', 'in Nederland komen wonen, of uit Nederland vertrokken?': 'move to the Netherlands or leave it?',
     'Nee': 'No', 'Ja': 'Yes', 'Ja, gekomen': 'Yes, I moved here', 'Ja, vertrokken': 'Yes, I left',
     'Op welke datum?': 'On what date?', 'Uit of naar welk land?': 'From or to which country?',
-    'Dan doen we een migratie-aangifte. Ik stel je over je inkomen en bezit in het andere land een paar vragen per mail.': 'Then we file a migration return (M form). I will ask you a few questions by email about your income and assets in the other country.',
+    'Dan doen we een migratie-aangifte (M-formulier). Daarvoor zijn de vragen hieronder nodig.': 'Then we file a migration return (M form). The questions below are needed for it.',
+    'Wat is je nationaliteit?': 'What is your nationality?', 'PH:bijvoorbeeld: Amerikaans': 'for example: American',
+    'Had je in de periode dat je niet in Nederland woonde inkomen uit Nederland of bezit in Nederland?': 'During the period you did not live in the Netherlands, did you have Dutch income or assets in the Netherlands?',
+    'Bijvoorbeeld loon van een Nederlandse werkgever, een woning in Nederland of spaargeld bij een Nederlandse bank.': 'For example salary from a Dutch employer, a home in the Netherlands or savings at a Dutch bank.',
+    'Wat was het, en hoeveel ongeveer?': 'What was it, and roughly how much?',
+    'PH:bijvoorbeeld: loon Nederlandse werkgever tot 31 maart, spaarrekening ING': 'for example: salary Dutch employer until 31 March, ING savings account',
+    'Hoeveel verdiende je in die periode in totaal, in Nederland en daarbuiten samen?': 'How much did you earn in total in that period, in the Netherlands and abroad combined?',
+    'Dit bepaalt of je over die periode recht hebt op aftrekposten en kortingen. Een schatting is genoeg.': 'This decides whether you are entitled to deductions and tax credits for that period. An estimate is fine.',
+    'PH:bijvoorbeeld: € 30.000': 'for example: € 30,000',
+    'Had je in de periode dat je in Nederland woonde ook inkomen of bezit in het buitenland?': 'During the period you lived in the Netherlands, did you also have income or assets abroad?',
+    'Over die periode telt alles mee, ook loon, huur, een bankrekening of beleggingen in een ander land.': 'For that period everything counts, including salary, rent, a bank account or investments in another country.',
+    'Wat was het, en betaalde je er in dat land belasting over?': 'What was it, and did you pay tax on it in that country?',
+    'PH:bijvoorbeeld: Amerikaanse bankrekening, rente $ 200, daar belast': 'for example: US bank account, interest $ 200, taxed there',
+    'Was je in de periode buiten Nederland toch in Nederland verzekerd voor de AOW en de zorgverzekering?': 'During the period outside the Netherlands, were you still insured in the Netherlands for state pension (AOW) and health care?',
+    'Dat kan als je voor een Nederlandse werkgever bleef werken of een A1-verklaring had. Meestal is het antwoord nee.': 'This can happen if you kept working for a Dutch employer or had an A1 certificate. Usually the answer is no.',
+    'Stukken rond de verhuizing': 'Documents about the move',
+    "Een loonstrook van de maand van de verhuizing en saldo's van je rekeningen op de verhuisdatum. Staan ze niet bij de hand, dan vragen we ze later.": 'A payslip for the month of the move and your account balances on the moving date. If you do not have them at hand, we will ask for them later.',
     'Heb ik je aangifte over het jaar daarvoor ook gedaan?': 'Did I also do your tax return for the year before?',
     'Dit is mijn eerste aangifte in Nederland': 'This is my first tax return in the Netherlands',
     'Upload je aangifte over het jaar daarvoor': 'Upload your tax return for the year before',
