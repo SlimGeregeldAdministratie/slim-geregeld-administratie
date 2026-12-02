@@ -117,6 +117,10 @@
   .klaarleggen{margin-top:1.2rem;padding:1rem 1.2rem;border:1px solid var(--lijn,#e3e6ea);border-radius:10px}
   .klaarleggen ul{margin:.4rem 0 .6rem 1.1rem;padding:0}
   .klaarleggen li{margin:.2rem 0;color:var(--body)}
+  .klaar-groepen{display:grid;grid-template-columns:1fr 1.4fr;gap:.4rem 1.6rem;margin-top:.3rem}
+  @media (max-width:560px){.klaar-groepen{grid-template-columns:1fr}}
+  .klaar-kop{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+  .klaarleggen ul{font-size:.9rem}
   a.mb-koppel{display:inline-block;padding:.6rem 1rem;border-radius:8px;background:var(--blauw);color:#fff;font-weight:600;text-decoration:none}
   a.mb-koppel:hover{background:var(--blauw-donker)}
   .kindknoppen{display:flex;gap:1.2rem;margin-top:.3rem}
@@ -133,20 +137,30 @@
   <h1 id="kop">Je aangifte inkomstenbelasting</h1>
   <p class="lead">Met deze vragen weet ik in één keer wat ik nodig heb. Je ziet alleen de vragen die
   voor jou gelden. Twijfel je ergens? Kies dan "Weet ik niet": dan kijk ik het na en kom ik er in mijn
-  mail op terug. Reken op ongeveer 15 minuten als je de stukken hieronder bij de hand hebt.</p>
+  mail op terug. Het invullen duurt ongeveer 10 tot 30 minuten, afhankelijk van hoeveel er voor jou speelt.</p>
   <div class="klaarleggen verborgen" id="klaarleggen">
     <p class="vraag">Leg dit alvast klaar</p>
-    <ul>
-      <li>Je BSN, en dat van je partner als je die hebt</li>
-      <li>Je aangifte van vorig jaar, uit Mijn Belastingdienst</li>
-      <li>Jaaropgaven van je werkgever, uitkering of pensioen</li>
-      <li>Bij een koophuis: het jaaroverzicht van je hypotheek en de WOZ-beschikking</li>
-      <li>Jaaroverzichten van je bank, spaarrekeningen en beleggingen</li>
-      <li>Bij een eigen bedrijf: je facturen, bonnetjes en bankafschriften, of je balans en winst-en-verliesrekening. En je urenoverzicht en kilometerlijst als je die hebt</li>
-      <li>Rekeningen van zorgkosten en bewijs van giften</li>
-      <li>De brief van een voorlopige aanslag of teruggave</li>
-    </ul>
-    <p class="hint" style="margin:0">Heb je iets niet? Ga gewoon door. Bij elke vraag zie je of het nodig is, en wat ontbreekt vraag ik later.</p>
+    <div class="klaar-groepen">
+      <div>
+        <p class="klaar-kop">Altijd</p>
+        <ul>
+          <li>Je BSN, en dat van je partner</li>
+          <li>Je aangifte van vorig jaar, uit Mijn Belastingdienst</li>
+          <li>Jaaropgaven van werk, uitkering of pensioen</li>
+        </ul>
+      </div>
+      <div>
+        <p class="klaar-kop">Als het voor jou geldt</p>
+        <ul>
+          <li><b>Koophuis:</b> hypotheekoverzicht en WOZ-beschikking</li>
+          <li><b>Sparen en beleggen:</b> jaaroverzichten</li>
+          <li><b>Eigen bedrijf:</b> facturen en bonnetjes of je jaarcijfers, uren en kilometers</li>
+          <li><b>Zorgkosten en giften:</b> rekeningen en bewijs</li>
+          <li><b>Voorlopige aanslag:</b> de brief</li>
+        </ul>
+      </div>
+    </div>
+    <p class="hint" style="margin:0">Heb je iets niet bij de hand? Ga gewoon door. Bij elke vraag zie je of het verplicht is.</p>
   </div>
 
   <form id="f" novalidate>
@@ -211,9 +225,9 @@
         </div>
         <div class="vervolg" data-als="verhuisd=gekomen|vertrokken">
           <div class="twee veld">
-            <div><label class="vraag" for="verhuisdatum">Op welke datum?</label>
+            <div><label class="vraag" for="verhuisdatum">Op welke datum? <span class="verplicht">*</span></label>
               <input id="verhuisdatum" name="verhuisdatum" type="date" required></div>
-            <div><label class="vraag" for="ander_land">Uit of naar welk land?</label>
+            <div><label class="vraag" for="ander_land">Uit of naar welk land? <span class="verplicht">*</span></label>
               <input id="ander_land" name="ander_land" type="text" required></div>
           </div>
           <p class="let-op">Dan doen we een migratie-aangifte. Ik stel je over je inkomen en bezit in het andere land een paar vragen per mail.</p>
@@ -221,7 +235,7 @@
       </div>
 
       <div class="veld">
-        <span class="vraag">Deed ik ook je aangifte over <span class="jv">het jaar daarvoor</span>? <span class="verplicht">*</span></span>
+        <span class="vraag">Deed Slim Geregeld Administratie ook je aangifte over <span class="jv">het jaar daarvoor</span>? <span class="verplicht">*</span></span>
         <div class="opties">
           <label class="keuze"><input type="radio" name="vorige_bij_mij" value="ja" required><span class="titel">Ja</span></label>
           <label class="keuze"><input type="radio" name="vorige_bij_mij" value="nee"><span class="titel">Nee</span></label>
@@ -229,10 +243,10 @@
         </div>
         <div class="vervolg" data-als="vorige_bij_mij=nee">
           <div class="upload">
-            <label class="vraag" for="up_vorige">Upload je aangifte over <span class="jv">het jaar daarvoor</span><span class="opt">optioneel</span>
+            <label class="vraag" for="up_vorige">Upload je aangifte over <span class="jv">het jaar daarvoor</span> <span class="verplicht">*</span>
               <span class="bij">In Mijn Belastingdienst: Inkomstenbelasting, kies het jaar en daarna Aangifte bekijken of printen. De aanslag is niet genoeg: daarin staat niet welke aftrek je gebruikte en welke omzet je opgaf.</span>
-              <span class="bij">Kun je hem niet vinden? Laat dit dan leeg, dan vraag ik er later naar.</span></label>
-            <input id="up_vorige" type="file" data-vak="aangifte_vorig_jaar" multiple accept=".pdf,.jpg,.jpeg,.png">
+</label>
+            <input id="up_vorige" type="file" data-vak="aangifte_vorig_jaar" multiple accept=".pdf,.jpg,.jpeg,.png" required>
           </div>
         </div>
       </div>
@@ -273,14 +287,14 @@
               <label class="keuze"><input type="radio" name="p_heel_jaar" value="nee"><span class="titel">Nee, een deel van het jaar</span></label>
             </div>
             <div class="vervolg" data-als="p_heel_jaar=nee">
-              <span class="vraag">Vanaf of tot wanneer waren jullie fiscaal partner?
+              <span class="vraag">Vanaf of tot wanneer waren jullie fiscaal partner? <span class="verplicht">*</span>
                 <span class="bij">Bijvoorbeeld de datum van jullie huwelijk, partnerschap of samenlevingscontract, of de datum waarop dat eindigde.</span></span>
               <div class="twee veld">
                 <div class="opties">
                   <label class="keuze"><input type="radio" name="p_periode_soort" value="vanaf" required><span class="titel">Vanaf</span></label>
                   <label class="keuze"><input type="radio" name="p_periode_soort" value="tot"><span class="titel">Tot</span></label>
                 </div>
-                <div><label class="vraag" for="p_periode_datum">Datum</label>
+                <div><label class="vraag" for="p_periode_datum">Datum <span class="verplicht">*</span></label>
                   <input id="p_periode_datum" name="p_periode_datum" type="date" required></div>
               </div>
             </div>
@@ -333,7 +347,7 @@
             <input id="up_woz" type="file" data-vak="woz" multiple accept=".pdf,.jpg,.jpeg,.png">
           </div>
           <div class="veld met-partner-alleen">
-            <span class="vraag">Van wie is het huis?</span>
+            <span class="vraag">Van wie is het huis? <span class="verplicht">*</span></span>
             <div class="opties">
               <label class="keuze"><input type="radio" name="huis_van" value="samen" required><span class="titel">Van ons samen</span></label>
               <label class="keuze"><input type="radio" name="huis_van" value="ik"><span class="titel naam-jij">Van mij</span></label>
@@ -387,14 +401,14 @@
             <input id="up_bezit" type="file" data-vak="box3" multiple accept=".pdf,.jpg,.jpeg,.png">
           </div>
           <div class="veld">
-            <span class="vraag">Had je toen ook schulden, buiten je hypotheek en studieschuld?
+            <span class="vraag">Had je toen ook schulden, buiten je hypotheek en studieschuld? <span class="verplicht">*</span>
               <span class="bij">Bijvoorbeeld een persoonlijke lening, rood staan of een lening bij familie.</span></span>
             <div class="opties">
               <label class="keuze"><input type="radio" name="schulden" value="ja" required><span class="titel">Ja</span></label>
               <label class="keuze"><input type="radio" name="schulden" value="nee"><span class="titel">Nee</span></label>
             </div>
             <div class="vervolg" data-als="schulden=ja">
-              <label class="vraag" for="schulden_info">Wat voor schuld, en hoeveel stond er open op 1 januari?</label>
+              <label class="vraag" for="schulden_info">Wat voor schuld, en hoeveel stond er open op 1 januari? <span class="verplicht">*</span></label>
               <input id="schulden_info" name="schulden_info" type="text" placeholder="bijvoorbeeld: lening ouders € 8.000" required>
             </div>
           </div>
@@ -454,7 +468,7 @@
       </div>
       <div class="veld">
         <label class="keuze"><input type="checkbox" name="akkoord" value="ja" required>
-          <span class="titel">Ik heb alles naar waarheid ingevuld
+          <span class="titel">Ik heb alles naar waarheid ingevuld <span class="verplicht">*</span>
           <span class="uitleg">Je krijgt eerst een concept. Ik dien pas in als jij akkoord geeft.</span></span></label>
       </div>
       <button type="submit" id="knop">Versturen</button>
@@ -484,21 +498,21 @@
           <input type="file" data-vak="{p}jaaropgave" multiple accept=".pdf,.jpg,.jpeg,.png" required>
         </div>
         <div class="veld">
-          <span class="vraag">Reisde {wie} met het ov naar het werk, zonder vergoeding van de werkgever?</span>
+          <span class="vraag">Reisde {wie} met het ov naar het werk, zonder vergoeding van de werkgever? <span class="verplicht">*</span></span>
           <div class="opties">
             <label class="keuze"><input type="radio" name="{p}ov" value="ja" required><span class="titel">Ja</span></label>
             <label class="keuze"><input type="radio" name="{p}ov" value="nee"><span class="titel">Nee</span></label>
           </div>
         </div>
         <div class="veld">
-          <span class="vraag">Werkte {wie} een deel van het jaar vanuit het buitenland?</span>
+          <span class="vraag">Werkte {wie} een deel van het jaar vanuit het buitenland? <span class="verplicht">*</span></span>
           <div class="opties">
             <label class="keuze"><input type="radio" name="{p}werk_buitenland" value="ja" required><span class="titel">Ja</span></label>
             <label class="keuze"><input type="radio" name="{p}werk_buitenland" value="nee"><span class="titel">Nee</span></label>
           </div>
         </div>
         <div class="veld">
-          <span class="vraag">Gold de 30%-regeling?
+          <span class="vraag">Gold de 30%-regeling? <span class="verplicht">*</span>
             <span class="bij">Een belastingvoordeel voor werknemers die uit het buitenland zijn aangenomen. Staat in je arbeidscontract of op je loonstrook.</span></span>
           <div class="opties">
             <label class="keuze"><input type="radio" name="{p}regeling30" value="ja" required><span class="titel">Ja</span></label>
@@ -524,17 +538,17 @@
             <input name="{p}kvk" type="text" inputmode="numeric" maxlength="8"></div>
         </div>
         <div class="veld">
-          <span class="vraag">Heb ik toegang tot je boekhouding in Moneybird? <span class="verplicht">*</span>
-            <span class="bij">Ja is als Slim Geregeld Administratie als boekhouder aan je Moneybird gekoppeld is.</span></span>
+          <span class="vraag">Heeft Slim Geregeld Administratie toegang tot je boekhouding in Moneybird? <span class="verplicht">*</span>
+            <span class="bij">Kies Ja als Slim Geregeld Administratie als boekhouder aan je Moneybird gekoppeld is.</span></span>
           <div class="lijst">
-            <label class="keuze"><input type="radio" name="{p}moneybird" value="ja" required><span class="titel">Ja, je hebt toegang</span></label>
+            <label class="keuze"><input type="radio" name="{p}moneybird" value="ja" required><span class="titel">Ja, Slim Geregeld heeft toegang</span></label>
             <label class="keuze mb-eigen"><input type="radio" name="{p}moneybird" value="eigen"><span class="titel">Nee, maar ik werk zelf in Moneybird</span></label>
-            <label class="keuze"><input type="radio" name="{p}moneybird" value="nee"><span class="titel">Nee</span></label>
+            <label class="keuze"><input type="radio" name="{p}moneybird" value="nee"><span class="titel">Nee, ik werk niet in Moneybird</span></label>
           </div>
           <div class="vervolg" data-als="{p}moneybird=ja"><p class="goed">Dan haal ik de cijfers daar zelf uit.</p></div>
           <div class="vervolg" data-als="{p}moneybird=eigen">
-            <p class="goed">Koppel je Moneybird dan met één klik. Dan haal ik de cijfers er zelf uit en hoef je niets te uploaden.</p>
-            <p><a class="mb-koppel" href="#" target="_blank" rel="noopener">Moneybird koppelen</a></p>
+            <p class="goed">Koppel je Moneybird dan met één klik. Dan haal ik de cijfers er zelf uit en hoef je geen facturen of bonnetjes te uploaden. Zorg wel dat het hele jaar erin staat.</p>
+            <p style="margin-top:.8rem"><a class="mb-koppel" href="#" target="_blank" rel="noopener">Moneybird koppelen</a></p>
           </div>
           <div class="vervolg" data-als="{p}moneybird=nee">
             <div class="veld">
@@ -559,7 +573,7 @@
                   <label class="keuze"><input type="radio" name="{p}wv_wie" value="ik" required><span class="titel">Ja, graag</span></label>
                   <label class="keuze"><input type="radio" name="{p}wv_wie" value="zelf"><span class="titel">Nee, die maak ik zelf</span></label>
                 </div>
-                <div class="vervolg" data-als="{p}wv_wie=zelf"><p class="let-op">Stuur ze dan na zodra ze klaar zijn. Ik maak de aangifte af als ik ze heb.</p></div>
+                <div class="vervolg" data-als="{p}wv_wie=zelf"><p class="let-op">Mail ze dan naar kyle@slim-geregeld.nl zodra ze klaar zijn. Ik maak de aangifte af als ik ze heb.</p></div>
               </div>
               <div class="vervolg" data-als="{p}wv_wie=ik">
               <div class="veld">
@@ -602,7 +616,7 @@
           <div class="vervolg" data-als="{p}uren=ja|weet_niet">
             <div class="upload">
               <label class="vraag">Urenoverzicht<span class="opt">optioneel</span>
-                <span class="bij">Per week of maand wat je deed is genoeg. Heb je het niet, dan help ik je het te maken.</span></label>
+                <span class="bij">Per week of maand wat je deed is genoeg. Geen overzicht? Je agenda, offertes en facturen laten de uren ook zien.</span></label>
               <input type="file" data-vak="{p}uren" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv">
             </div>
           </div>
@@ -614,10 +628,10 @@
             <label class="keuze"><input type="radio" name="{p}starter" value="nee"><span class="titel">Nee</span></label>
           </div>
           <div class="vervolg" data-als="{p}starter=ja">
-            <label class="vraag">Sinds wanneer, ongeveer?</label>
+            <label class="vraag">Sinds wanneer, ongeveer? <span class="verplicht">*</span></label>
             <input name="{p}start" type="text" placeholder="bijvoorbeeld: oktober 2024" required>
             <div class="veld">
-              <span class="vraag">In de 5 jaar daarvoor ook al ondernemer geweest?
+              <span class="vraag">In de 5 jaar daarvoor ook al ondernemer geweest? <span class="verplicht">*</span>
                 <span class="bij">Met een ander bedrijf, of als zzp'er. Dat bepaalt welke starterskorting je krijgt.</span></span>
               <div class="opties">
                 <label class="keuze"><input type="radio" name="{p}eerder_ondernemer" value="ja" required><span class="titel">Ja</span></label>
@@ -682,6 +696,7 @@
 <template id="t-aftrek">
   <div class="persoon">
     <h3>{Naam}</h3>
+    <span class="vraag">Had {wie} een van deze kosten? <span class="verplicht">*</span></span>
     <div class="lijst">
       <label class="keuze"><input type="checkbox" name="{p}aftrek" value="zorg"><span class="titel">Zorgkosten die niet vergoed zijn
         <span class="uitleg">Bijvoorbeeld tandarts, fysio, hulpmiddelen of reiskosten naar het ziekenhuis. Je eigen risico telt niet mee.</span></span></label>
@@ -777,7 +792,7 @@
     'Werkte {wie} 1.225 uur of meer aan het bedrijf?':'Did {wie} work 1,225 hours or more on the business?',
     'Gemiddeld 24 uur per week. Reistijd, acquisitie en administratie tellen mee. Uren in loondienst niet.': 'About 24 hours a week. Travel, finding clients and admin count. Hours as an employee do not.',
     'Urenoverzicht, als je dat hebt': 'Hours overview, if you have one',
-    'Per week of maand wat je deed is genoeg. Heb je het niet, dan help ik je het te maken.': 'What you did per week or month is enough. If you do not have one, I will help you make it.',
+    'Per week of maand wat je deed is genoeg. Geen overzicht? Je agenda, offertes en facturen laten de uren ook zien.': 'What you did per week or month is enough. No overview? Your calendar, quotes and invoices can show the hours too.',
     'Is het bedrijf in de laatste 5 jaar gestart?': 'Did the business start in the last 5 years?', 'Sinds wanneer, ongeveer?': 'Since when, roughly?',
     'Speelde een van deze dingen?': 'Did any of these apply?',
     'Reisde {wie} zakelijk met een eigen auto, motor of fiets, die niet van het bedrijf is?': 'Did {wie} travel for business with a private car, motorbike or bicycle, not owned by the business?',
@@ -844,7 +859,7 @@
     'PH:bijvoorbeeld: klus fotografie € 400': 'for example: photography job € 400',
     'PH:bijvoorbeeld: lening ouders € 8.000': 'for example: loan from parents € 8,000',
     'PH:bijvoorbeeld: tandarts € 420, Rode Kruis € 15 per maand': 'for example: dentist € 420, Red Cross € 15 a month',
-    'Met deze vragen weet ik in één keer wat ik nodig heb. Je ziet alleen de vragen die voor jou gelden. Twijfel je ergens? Kies dan "Weet ik niet": dan kijk ik het na en kom ik er in mijn mail op terug. Reken op ongeveer 15 minuten als je de stukken hieronder bij de hand hebt.': 'These questions tell me in one go what I need. You only see the questions that apply to you. Not sure about something? Choose "I don\'t know" and I will look into it and come back to it in my email. It takes about 15 minutes if you have the documents below at hand.',
+    'Met deze vragen weet ik in één keer wat ik nodig heb. Je ziet alleen de vragen die voor jou gelden. Twijfel je ergens? Kies dan "Weet ik niet": dan kijk ik het na en kom ik er in mijn mail op terug. Het invullen duurt ongeveer 10 tot 30 minuten, afhankelijk van hoeveel er voor jou speelt.': 'These questions tell me in one go what I need. You only see the questions that apply to you. Not sure about something? Choose "I don\'t know" and I will look into it and come back to it in my email. Filling it in takes about 10 to 30 minutes, depending on how much applies to you.',
     'Leg dit alvast klaar': 'Have these ready',
     'Je BSN, en dat van je partner als je die hebt': 'Your BSN, and your partner\'s if you have one',
     'Je aangifte van vorig jaar, uit Mijn Belastingdienst': 'Your tax return for the previous year, from Mijn Belastingdienst',
@@ -855,7 +870,7 @@
     'Rekeningen van zorgkosten en bewijs van giften': 'Bills for healthcare costs and proof of donations',
     'De brief van een voorlopige aanslag of teruggave': 'The letter about a provisional assessment or refund',
     'Heb je iets niet? Ga gewoon door. Bij elke vraag zie je of het nodig is, en wat ontbreekt vraag ik later.': 'Missing something? Just carry on. Each question shows whether it is needed, and I will ask for anything missing later.',
-    'Deed ik ook je aangifte over': 'Did I also do your tax return for',
+    'Deed Slim Geregeld Administratie ook je aangifte over': 'Did Slim Geregeld Administratie also do your tax return for',
     'het jaar daarvoor': 'the year before',
     'Upload je aangifte over': 'Upload your tax return for',
     'optioneel': 'optional',
@@ -878,17 +893,29 @@
     'PH:bijvoorbeeld: Jansen Holding B.V., 100%, dividend € 20.000': 'for example: Jansen Holding B.V., 100%, dividend € 20,000',
     'Dividendnota of jaarrekening van de bv': 'Dividend note or annual accounts of the BV',
     'Ja is als Slim Geregeld Administratie als boekhouder aan je Moneybird gekoppeld is.': 'Yes means Slim Geregeld Administratie is linked to your Moneybird as your bookkeeper.',
-    'Ja, je hebt toegang': 'Yes, you have access', 'Nee, maar ik werk zelf in Moneybird': 'No, but I use Moneybird myself',
-    'Koppel je Moneybird dan met één klik. Dan haal ik de cijfers er zelf uit en hoef je niets te uploaden.': 'Then connect your Moneybird in one click. I will take the figures from there and you do not need to upload anything.',
+    'Ja, Slim Geregeld heeft toegang': 'Yes, Slim Geregeld has access', 'Nee, maar ik werk zelf in Moneybird': 'No, but I use Moneybird myself',
+    'Koppel je Moneybird dan met één klik. Dan haal ik de cijfers er zelf uit en hoef je geen facturen of bonnetjes te uploaden. Zorg wel dat het hele jaar erin staat.': 'Then connect your Moneybird in one click. I will take the figures from there and you do not need to upload invoices or receipts. Do make sure the whole year is in it.',
     'Moneybird koppelen': 'Connect Moneybird',
     'Afschriften van de rekening die je voor het bedrijf gebruikte': 'Statements of the account you used for the business',
     'Zakelijk of privé, dat maakt niet uit. Ik gebruik ze om te controleren of alle facturen en bonnetjes er zijn. Niet bij de hand? Dan vraag ik ze later.': 'Business or private, either is fine. I use them to check that all invoices and receipts are there. Not at hand? I will ask for them later.',
-    'Heb ik toegang tot je boekhouding in Moneybird?': 'Do I have access to your bookkeeping in Moneybird?',
+    'Heeft Slim Geregeld Administratie toegang tot je boekhouding in Moneybird?': 'Does Slim Geregeld Administratie have access to your bookkeeping in Moneybird?',
+    'Kies Ja als Slim Geregeld Administratie als boekhouder aan je Moneybird gekoppeld is.': 'Choose Yes if Slim Geregeld Administratie is linked to your Moneybird as your bookkeeper.',
+    'Nee, ik werk niet in Moneybird': 'No, I do not use Moneybird',
+    'Had {wie} een van deze kosten?': 'Did {wie} have any of these costs?',
+    'Altijd': 'Always', 'Als het voor jou geldt': 'If it applies to you',
+    'Je BSN, en dat van je partner': 'Your BSN, and your partner\'s',
+    'Jaaropgaven van werk, uitkering of pensioen': 'Annual statements from work, benefits or pension',
+    'Koophuis:': 'Own home:', 'hypotheekoverzicht en WOZ-beschikking': 'mortgage statement and WOZ assessment',
+    'Sparen en beleggen:': 'Savings and investments:', 'jaaroverzichten': 'annual statements',
+    'Eigen bedrijf:': 'Own business:', 'facturen en bonnetjes of je jaarcijfers, uren en kilometers': 'invoices and receipts or your annual accounts, hours and mileage',
+    'Zorgkosten en giften:': 'Medical costs and donations:', 'rekeningen en bewijs': 'bills and proof',
+    'Voorlopige aanslag:': 'Provisional assessment:', 'de brief': 'the letter',
+    'Heb je iets niet bij de hand? Ga gewoon door. Bij elke vraag zie je of het verplicht is.': 'Missing something? Just carry on. Each question shows whether it is required.',
     'Kies Ja als Slim Geregeld Administratie als boekhouder aan je Moneybird is gekoppeld. Werk je zelf in Moneybird zonder mij, kies dan Nee.': 'Choose Yes if Slim Geregeld Administratie is linked to your Moneybird as your bookkeeper. If you use Moneybird yourself without me, choose No.',
     'Zal ik de balans en winst-en-verliesrekening maken?': 'Shall I prepare the balance sheet and profit and loss account?',
     'Dat heet een financieel jaaroverzicht. Het kost extra, afhankelijk van het aantal facturen en bonnetjes.': 'This is called an annual financial overview. It costs extra, depending on the number of invoices and receipts.',
     'Ja, graag': 'Yes, please', 'Nee, die maak ik zelf': 'No, I will make them myself',
-    'Stuur ze dan na zodra ze klaar zijn. Ik maak de aangifte af als ik ze heb.': 'Then send them once they are ready. I will finish the return when I have them.',
+    'Mail ze dan naar kyle@slim-geregeld.nl zodra ze klaar zijn. Ik maak de aangifte af als ik ze heb.': 'Then email them to kyle@slim-geregeld.nl once they are ready. I will finish the return when I have them.',
     'Hoeveel facturen en bonnetjes had je ongeveer?': 'Roughly how many invoices and receipts did you have?',
     'Een export uit je boekhoudprogramma of een zip-bestand is overal goed.': 'An export from your accounting software or a zip file is fine everywhere.',
     'Verstuurde facturen van het jaar': 'Invoices you sent during the year',
