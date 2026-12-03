@@ -1,0 +1,74 @@
+# Schermopnames van slim-geregeld.nl voor LinkedIn (mp4, gif en png, 1080x1350).
+# Start handmatig of via de GitHub API (workflow_dispatch). De bestanden komen op de aparte
+# branch opnames-uitvoer, zodat main en dus de Netlify-deploy niet geraakt worden:
+#   https://raw.githubusercontent.com/SlimGeregeldAdministratie/slim-geregeld-administratie/opnames-uitvoer/opnames/<scenario>/<scenario>.mp4
+# Gratis: publieke repo, dus geen kosten voor Actions-minuten. Geen AI, geen tokens.
+name: Opname
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Scenario (bestandsnaam in opnames/scenarios zonder .mjs), meerdere met komma's, of alle"
+        required: true
+        default: alle
+  # Wekelijks opnieuw opnemen, zodat de beelden de actuele site tonen. Staat uit; haal de # weg om aan te zetten.
+  # schedule:
+  #   - cron: "0 5 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opname
+  cancel-in-progress: false
+
+jobs:
+  opname:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Playwright
+        working-directory: opnames
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Opnemen
+        run: node opnames/run.mjs "${{ inputs.scenario || 'alle' }}" "$RUNNER_TEMP/uitvoer"
+
+      - name: Naar branch opnames-uitvoer
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          DOEL="$RUNNER_TEMP/doel"
+          if git ls-remote --exit-code --heads origin opnames-uitvoer >/dev/null; then
+            git clone --quiet --depth 1 --branch opnames-uitvoer "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$DOEL"
+          else
+            mkdir -p "$DOEL" && cd "$DOEL" && git init -q -b opnames-uitvoer && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd -
+          fi
+          mkdir -p "$DOEL/opnames"
+          cp -R "$RUNNER_TEMP/uitvoer/." "$DOEL/opnames/"
+          cd "$DOEL"
+          git add -A
+          if git diff --cached --quiet; then echo "Niets nieuws"; exit 0; fi
+          git commit -q -m "Opname ${{ inputs.scenario || 'alle' }} ($(date -u +%Y-%m-%d))"
+          git push -q origin opnames-uitvoer
+
+      - name: Overzicht
+        run: |
+          echo "### Opnames" >> "$GITHUB_STEP_SUMMARY"
+          for d in "$RUNNER_TEMP"/uitvoer/*/; do
+            s=$(basename "$d")
+            echo "- $s: https://raw.githubusercontent.com/${{ github.repository }}/opnames-uitvoer/opnames/$s/$s.mp4" >> "$GITHUB_STEP_SUMMARY"
+          done
