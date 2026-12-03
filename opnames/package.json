@@ -1,0 +1,9 @@
+{
+  "name": "slim-geregeld-opnames",
+  "private": true,
+  "type": "module",
+  "description": "Schermopnames (mp4, gif, png) van slim-geregeld.nl voor LinkedIn, gemaakt met Playwright in GitHub Actions.",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}
