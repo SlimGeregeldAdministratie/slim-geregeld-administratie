@@ -226,7 +226,7 @@ const L = {
             <div>
               <div><a href={artikel.a.url[taal]}><b>{artikel.a.naam}</b></a>, {artikel.a.functie[taal]}</div>
               <div><time datetime={artikel.s.date}>{datumMooi(artikel.s.date, taal)}</time>
-                {artikel.bijgewerkt && <> · {t.bijgewerkt} <time datetime={artikel.bijgewerkt}>{datumMooi(artikel.bijgewerkt, taal)}</time></>}
+                {artikel.bijgewerkt && <>{' · '}{t.bijgewerkt}{' '}<time datetime={artikel.bijgewerkt}>{datumMooi(artikel.bijgewerkt, taal)}</time></>}
                 {' · '}{artikel.minuten} {L.lezen}</div>
             </div>
           </div>
