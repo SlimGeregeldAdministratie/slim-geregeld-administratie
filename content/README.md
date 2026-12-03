@@ -284,13 +284,15 @@ Carrousel (LinkedIn-document):
   "type": "carrousel",
   "pdf": "/nieuws/media/7523435029557923840/carrousel.pdf",
   "paginas": ["/nieuws/media/7523435029557923840/1.png", "/nieuws/media/7523435029557923840/2.png"],
-  "tekstPerPagina": ["Tekst van dia 1", "Tekst van dia 2"]
+  "tekstPerPagina": ["Tekst van dia 1", "Tekst van dia 2"],
+  "download": true
 }
 ```
 
 - `paginas`: één PNG of JPEG per dia (bijvoorbeeld 1080 x 1350), in volgorde. Breedte en hoogte leest de build zelf uit.
 - `tekstPerPagina`: per dia de tekst die erop staat, even lang als `paginas`. Wordt de alt-tekst en staat in de statische HTML als zichtbare tekst onder elke dia, zodat crawlers de inhoud lezen.
-- De site toont een diaweergave (vorige/volgende) met de tekst van de dia en een downloadlink naar de pdf.
+- `download` (optioneel, true/false): alleen bij `true` toont de site onder de carrousel de link "Download de carrousel (pdf)". Zet het op `true` als de carrousel iets is wat iemand wil bewaren (stappenplan, checklist, rekensom). Ontbreekt het veld, dan staat er geen downloadlink; de pdf blijft wel op zijn plek staan.
+- De site toont een diaweergave (vorige/volgende) met de tekst van de dia.
 
 Video:
 
