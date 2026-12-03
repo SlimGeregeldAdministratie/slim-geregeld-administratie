@@ -2,7 +2,7 @@
  "_uitleg": "Downloadpagina's met formulier (scripts/blog.mjs, bouwDownloads). De pdf's staan in public/downloads/. Het formulier post naar de n8n-webhook; die antwoordt met de downloadlink. Contract: ~/slim-geregeld-documenten/tools/content-engine/downloads-contract.md.",
  "webhook": "https://n8n.slim-geregeld.nl/webhook/download-aanvraag",
  "antwoordVeld": "url",
- "gewijzigd": "2026-11-26",
+ "gewijzigd": "2026-12-03",
  "downloads": [
   {
    "sleutel": "daft-start-checklist",
@@ -138,6 +138,52 @@
     "kader": [
      "Download the calculation",
      "Free calculation to decide whether the Dutch small business scheme pays off for you, as a PDF."
+    ]
+   }
+  },
+  {
+   "sleutel": "jaareinde-checklist",
+   "clusters": [
+    "jaarwerk"
+   ],
+   "nl": {
+    "pad": "/downloads/jaareinde-checklist/",
+    "pdf": "/downloads/jaareinde-checklist-nl.pdf",
+    "titel": "Jaareinde-checklist 2026 voor zzp'ers (pdf) | Slim Geregeld",
+    "omschrijving": "Gratis checklist voor je eenmanszaak of bv: wat je vóór 31 december regelt, van 1.225 uur en de KIA tot dividend en DGA-loon, en wat ik in januari nodig heb.",
+    "h1": "Jaareinde-checklist 2026",
+    "intro": "Op 1 januari 2027 gaat de zelfstandigenaftrek naar € 900 en verdwijnt de startersaftrek bijna helemaal. Deze checklist zet per rechtsvorm op een rij wat je vóór 31 december nog regelt en wat je in januari aanlevert.",
+    "inhoud": [
+     "Wat er per 1 januari 2027 verandert voor zzp'ers en bv's",
+     "Eenmanszaak: uren, privé betaalde kosten, omzet indelen, KIA en voorraad",
+     "Bv: dividend in januari, toeslagen, DGA-loon en rekening-courant",
+     "Wat ik in januari van je nodig heb voor de jaarafsluiting",
+     "De data voor je agenda tot en met 1 mei 2027"
+    ],
+    "voorWie": "Voor zzp'ers met een eenmanszaak of bv die hun jaarafsluiting over 2026 willen voorbereiden.",
+    "kader": [
+     "Download de checklist",
+     "Gratis jaareinde-checklist voor je eenmanszaak of bv, als pdf."
+    ]
+   },
+   "en": {
+    "pad": "/en/downloads/year-end-checklist/",
+    "pdf": "/downloads/jaareinde-checklist-en.pdf",
+    "titel": "Year-end checklist 2026 for freelancers (PDF) | Slim Geregeld",
+    "omschrijving": "Free checklist for your Dutch sole proprietorship or BV: what to sort out before 31 December, from 1,225 hours to dividend, and what I need in January.",
+    "h1": "Year-end checklist 2026",
+    "intro": "On 1 January 2027 the Dutch self-employed deduction drops to €900 and the starter deduction almost disappears. This checklist lists per legal form what to sort out before 31 December and what to send in January.",
+    "inhoud": [
+     "What changes on 1 January 2027 for freelancers and BVs",
+     "Sole proprietorship: hours, costs paid privately, revenue categories, KIA and stock",
+     "BV: dividend in January, allowances, director's salary and current account",
+     "What I need from you in January for the year-end",
+     "The dates for your calendar up to 1 May 2027"
+    ],
+    "voorWie": "For self-employed people in the Netherlands with a sole proprietorship or BV who want to prepare their 2026 year-end.",
+    "kader": [
+     "Download the checklist",
+     "Free year-end checklist for your sole proprietorship or BV, as a PDF."
     ]
    }
   }
