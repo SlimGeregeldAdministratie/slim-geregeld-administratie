@@ -237,7 +237,8 @@ export function factuurHtml(data, sjabloon) {
   const geld = (n) => new Intl.NumberFormat(t.geldLoc, { style: 'currency', currency: 'EUR' }).format(n || 0);
   const dag = (s) => { const x = /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? new Date(s + 'T12:00:00') : null; return x ? x.toLocaleDateString(t.datumLoc, { day: 'numeric', month: 'long', year: 'numeric' }) : esc(s || ''); };
   const offerte = d.soort === 'offerte';
-  const korRegel = !String(van.btw || '').trim() && tot.btw === 0 && tot.regels.length > 0;
+  // d.kor (true/false) gaat voor; zonder keuze: geen btw-nummer en geen btw betekent KOR (zelfde regel als Slim in n8n)
+  const korRegel = (d.kor != null ? d.kor === true : !String(van.btw || '').trim()) && tot.btw === 0 && tot.regels.length > 0;
   const vul = (s) => String(s || '').replace(/\{betalingstermijn\}/g, d.termijn || '14').replace(/\{iban\}/g, van.iban || '').replace(/\{tnv\}/g, van.tnv || van.bedrijf || '').replace(/\{naam\}|\{name\}|\{recipient\.name\}/g, aan.naam || aan.bedrijf || t.klantStd);
   const teksten = offerte
     ? [vul(d.tekstBoven || t.stdBoven), vul(d.tekstOnder || t.stdOnder)]
