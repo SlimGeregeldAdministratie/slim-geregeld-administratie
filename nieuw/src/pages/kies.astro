@@ -1,0 +1,102 @@
+---
+/* Keuzepagina voor de link in de Instagram- en Facebook-bio.
+   De korte links slim-geregeld.nl/ig en /fb sturen hierheen met utm_source,
+   zodat bron.js en GA4 weten waar de bezoeker vandaan komt. Zelfde indeling
+   als "Wat past bij jou?" op de homepage, maar mobiel eerst en met de prijs
+   bovenaan elke keuze. Geen eigen zoekpagina: noindex. Elke keuze stuurt een
+   dataLayer-event keuze_klik (keuze, bron) voor GA4. */
+import Basis from '../layouts/Basis.astro';
+import { G } from '../data/iconen';
+import { google, moneybird } from '../data/reviews';
+
+const WA = 'https://wa.me/31621311043';
+
+const keuzes = [
+  { id: 'eenmanszaak', prijs: '€95 per maand', kop: 'Eenmanszaak of vof', tekst: 'Je boekhouding, de btw-aangifte per kwartaal en je jaarcijfers in Moneybird.', meer: 'Volledige service', href: '/boekhouding-eenmanszaak/' },
+  { id: 'ib', prijs: '€245 per aangifte', kop: 'Alleen je aangifte inkomstenbelasting', tekst: '€395 samen met je fiscale partner. Ben je klant, dan krijg je 15% korting.', meer: 'Aangifte laten doen', href: '/aangifte-inkomstenbelasting/' },
+  { id: 'slim', prijs: '€0 het eerste halfjaar', kop: 'Alleen Slim', tekst: 'Facturen, offertes en bonnetjes regelen in WhatsApp. Daarna €9,95 per maand, maandelijks opzegbaar.', meer: 'Probeer Slim', href: '/slim/' },
+  { id: 'bv', prijs: 'Op maat', kop: 'BV of holding', tekst: 'Jaarrekening, Vpb, DGA-loon en dividend. Je krijgt vooraf een vaste prijs.', meer: 'Boekhouding bv', href: '/boekhouding-bv/' },
+  { id: 'expats', prijs: 'Expats', kop: 'English, DAFT or DJTT', tekst: 'Bookkeeping in English and opening balance sheets for the US and Japanese treaty.', meer: 'English site', href: '/en/', en: true },
+];
+---
+<Basis
+  titel="Wat past bij jou? | Slim Geregeld"
+  omschrijving="Kies wat je zoekt: boekhouding voor je eenmanszaak of vof, alleen je aangifte inkomstenbelasting, alleen Slim, je bv of bookkeeping in English."
+  robots="noindex, follow"
+  cta="/#contact"
+>
+  <section class="kies">
+    <div class="wrap smal">
+      <div class="wie">
+        <img src="/img/kyle-profiel.jpg" alt="Kyle Bouwmeester" width="72" height="72">
+        <div>
+          <b>Kyle Bouwmeester</b>
+          <span>Boekhouder voor zzp'ers en kleine&nbsp;bv's</span>
+        </div>
+      </div>
+      <div class="bewijs">
+        <a href={google.profiel} target="_blank" rel="noopener"><span set:html={G} /><b>{google.score}</b><span class="ster">★★★★★</span><span>({google.aantal})</span><span class="visually-hidden">Google-reviews</span></a>
+        <a href={moneybird.profiel} target="_blank" rel="noopener"><img src="/img/moneybird.svg" alt="" width="16" height="16"><b>{moneybird.score}</b><span class="ster">★★★★★</span><span>({moneybird.aantal})</span><span class="visually-hidden">Moneybird-reviews</span></a>
+        <span class="becon"><b>Becon</b> boekhouder</span>
+      </div>
+
+      <a class="knop vol wa" href={WA} target="_blank" rel="noopener" data-keuze="whatsapp">
+        <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.7 11-10.7s11 4.8 11 10.7-4.9 10.9-10.9 10.9zm6-8c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6-.1-.2-.8-1.8-1-2.5-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>
+        Stuur een WhatsApp
+      </a>
+      <p class="wa-uitleg">Je spreekt mij direct, meestal nog dezelfde&nbsp;dag.</p>
+
+      <h1>Wat past bij jou?</h1>
+      <div class="lijst">
+        {keuzes.map((k) => (
+          <a class:list={['keuze', { en: k.en }]} href={k.href} data-keuze={k.id} lang={k.en ? 'en' : undefined}>
+            <span class="k-prijs">{k.prijs}</span>
+            <h2>{k.kop}</h2>
+            <p>{k.tekst}</p>
+            <span class="meer">{k.meer} →</span>
+          </a>
+        ))}
+      </div>
+
+      <p class="verder"><a href="/tarieven/" data-keuze="tarieven">Alle tarieven</a><span aria-hidden="true">·</span><a href="/over/" data-keuze="over">Over mij</a><span aria-hidden="true">·</span><a href="/#contact" data-keuze="kennismaken">Kennismaken</a></p>
+    </div>
+  </section>
+</Basis>
+
+<script is:inline>
+document.querySelectorAll('[data-keuze]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    var b = (window.sgBron && window.sgBron()) || {};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'keuze_klik', keuze: a.getAttribute('data-keuze'), bron: b.via || 'onbekend' });
+  });
+});
+</script>
+
+<style>
+.kies{padding:20px 0 48px;background:linear-gradient(180deg,var(--blauw-t),#fff 340px)}
+.smal{max-width:560px}
+.wie{display:flex;align-items:center;gap:14px}
+.wie img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(15,23,42,.12)}
+.wie b{display:block;font-size:1.2rem;letter-spacing:-.01em}
+.wie span{color:var(--grijs);font-size:.95rem}
+.bewijs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.bewijs>*{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--lijn);border-radius:999px;padding:5px 10px;font-size:.8rem;color:var(--grijs);text-decoration:none}
+.bewijs b{color:var(--inkt)}
+.bewijs .ster{color:#f5a524;letter-spacing:1px;font-size:.72rem}
+.wa{width:100%;margin-top:20px;min-height:54px;font-size:1.05rem}
+.wa-uitleg{margin-top:8px;text-align:center;color:var(--grijs);font-size:.85rem}
+h1{font-size:1.6rem;letter-spacing:-.025em;margin:32px 0 14px}
+.lijst{display:grid;gap:10px}
+.keuze{display:flex;flex-direction:column;gap:4px;border:1px solid var(--lijn);border-radius:var(--r);padding:16px 18px;background:#fff;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.keuze:hover{border-color:var(--blauw-rand);box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.k-prijs{font-weight:700;color:var(--blauw);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.keuze h2{font-size:1.1rem;font-weight:700;letter-spacing:-.01em;margin:0}
+.keuze p{color:var(--grijs);font-size:.93rem;line-height:1.5}
+.keuze .meer{color:var(--blauw);font-weight:650;font-size:.92rem;padding-top:2px}
+.keuze.en{background:var(--zacht)}
+.verder{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:22px;font-size:.9rem;color:var(--grijs)}
+.verder a{color:var(--blauw);font-weight:600;text-decoration:none}
+/* De vaste WhatsApp-knop rechtsonder dubbelt hier met de grote knop en valt over de laatste keuze. */
+:global(body .wa-knop){display:none !important}
+</style>
