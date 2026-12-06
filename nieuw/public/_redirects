@@ -31,6 +31,11 @@ http://slim-geregeld.nl/*       https://slim-geregeld.nl/:splat   301!
 
 # Oude routes van de React-site (overstap naar de Astro-site, deel 5, 24-11-2026).
 # Elke oude URL krijgt een vaste doorverwijzing naar de pagina die hem vervangt.
+# Korte link voor de Instagram-bio. Toont netjes slim-geregeld.nl/ig en geeft
+# de bron mee aan GA4 (instagram / profiel), net als de LinkedIn-profielknop.
+/ig                        /tarieven/?utm_source=instagram&utm_medium=profiel   302
+/ig/                       /tarieven/?utm_source=instagram&utm_medium=profiel   302
+
 /pakketten                 /tarieven                  301
 /pakketten/*               /tarieven                  301
 /bouw                      /boekhouding-bouw          301
