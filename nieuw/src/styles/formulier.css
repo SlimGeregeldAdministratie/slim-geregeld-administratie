@@ -12,6 +12,8 @@
 .aanmeld-form .rij{display:grid;gap:20px 18px;align-items:start}
 .aanmeld-form .knop{width:100%;margin-top:4px}
 .aanmeld-form .fout{color:#b91c1c;font-size:.9rem}
+.aanmeld-form .akkoord{font-size:.85rem;color:var(--grijs);margin:0}
+.aanmeld-form .akkoord a{color:inherit;text-decoration:underline}
 .aanmeld-form h3{font-size:1.1rem;margin-top:14px;padding-top:22px;border-top:1px solid var(--lijn)}
 .aanmeld-form > h3:first-of-type,.aanmeld-form #si-light > h3:first-child{margin-top:0;padding-top:0;border-top:0}
 .aanmeld-form #si-light{display:grid;gap:20px}
