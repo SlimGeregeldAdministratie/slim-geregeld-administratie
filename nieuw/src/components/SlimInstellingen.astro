@@ -324,6 +324,8 @@ logoWeg.addEventListener('click', () => { logoVeld.value = ''; bewerkt = null; l
       let m = vak.querySelector(':scope > .veld-foutmelding');
       if (i.checkValidity()) { vak.classList.remove('veld-fout'); if (m) m.remove(); return; }
       const v = i.validity;
+      // IBAN heeft een eigen statusregel (si-iban-status): alleen markeren, geen tweede melding
+      if (i.id === 'si-iban' && v.customError) { vak.classList.add('veld-fout'); if (m) m.remove(); if (!eerste) eerste = i; return; }
       const tekst = radio ? (en ? 'Please choose an option.' : 'Kies een van de opties.')
         : v.customError && i.validationMessage ? i.validationMessage
         : v.valueMissing ? (en ? 'Please fill this in.' : 'Vul dit veld in.')
