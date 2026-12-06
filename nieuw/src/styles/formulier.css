@@ -42,3 +42,10 @@
 .aanmeld-form .logo-tekst small{margin-top:0}
 .logo-acties{display:flex;gap:16px;flex-wrap:wrap}
 .logo-weg{justify-self:start;font:inherit;font-size:.86rem;color:var(--grijs);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+
+/* Eigen foutmeldingen (formulieren met novalidate) */
+.aanmeld-form .veld-fout input,.aanmeld-form .veld-fout select,.aanmeld-form .veld-fout textarea{border-color:#dc2626;background:#fffafa}
+.aanmeld-form .veld-fout input:focus{outline-color:#fecaca}
+.aanmeld-form .veld-foutmelding{display:flex;align-items:center;gap:6px;color:#b91c1c;font-size:.84rem;font-weight:500;margin-top:6px}
+.aanmeld-form .veld-foutmelding::before{content:"!";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#dc2626;color:#fff;font-size:.7rem;font-weight:700;flex:0 0 16px}
+.aanmeld-form fieldset.veld-fout .mb-knoppen span{border-color:#dc2626}

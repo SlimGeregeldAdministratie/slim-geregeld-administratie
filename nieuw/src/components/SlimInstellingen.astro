@@ -15,7 +15,7 @@ import { SJABLONEN } from '../lib/factuur.mjs';
 interface Props { taal?: 'nl' | 'en' }
 const { taal = 'nl' } = Astro.props;
 const en = taal === 'en';
-const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats: "City", eigen: "Your own texts", stap: "Step 2 of 2", kop: "Your invoice settings", sub: "These details go on your invoices and quotes. On the right you see straight away what that looks like. You can change everything later through Slim.", hBedrijf: "Your business", web: "Business website", kvk: "KvK number", btw: "VAT number", btwUitleg: "Leave empty if you use the small business scheme (KOR) or don't charge VAT.", tnv: "Account holder name", tnvPh: "Your business name", adresPh: "Street name 123", hAfspraken: "Terms on your invoices", termijn: "Payment term", geldig: "Quotes valid for", prijzen: "Your prices are", excl: "Excluding VAT (usual for business clients)", incl: "Including VAT (usual for consumers)", hOpmaak: "Layout", opmaakLabel: "Layout of your invoices", bekijk: "See the preview", uitleg1: "Leave these empty and Slim uses the standard text you see in the preview now. Want something else? Type it here and the preview updates straight away. Use", uitleg2: "for your client's name.", voorw: "Payment terms on your invoice", voorwPh: "Please transfer the amount within 14 days to your IBAN in the name of your business, quoting the invoice number.", boven: "Text above your quote", bovenPh: "Dear {name}, please find below our quote for the work described.", onder: "Text below your quote", onderPh: "We trust this is clear and look forward to your approval.", extra: "Anything else you want to tell me?", extraPh: "Special wishes for your invoices, questions about Slim, anything.", extraUitleg: "This doesn't go on your invoice, it's for me.", opslaan: "Save and activate", fout: "That didn't work. Please try again or send a WhatsApp to +31 6 21311043.", klaarKop: "Thanks, your settings are saved", klaarSub: "Within 24 hours you get a WhatsApp message from Slim to get started.", terug: "Back to Slim", vbLabel: "Preview of your invoice", fac: "Invoice", off: "Quote", noot: "Example with a made-up client and lines. This is what your PDF looks like.", dagen: "days", titel: "Set up Slim, step 2 | Slim Geregeld", omschrijving: "Invoice settings for Slim, the WhatsApp assistant of Slim Geregeld.", kvkZoek: "Fill in your KvK number first. We look up your business name and address.", kvkBezig: "Looking up...", kvkGevonden: "Found:", kvkNiet: "Not found. Fill in your details below.", logo: "Logo", logoUitleg: "PNG, JPG or SVG, max 2 MB. It goes at the top of your invoice.", logoTeGroot: "That file is larger than 2 MB.", mbKop: "Connect your Moneybird", mbSub: "Slim books straight into your Moneybird and uses your house style, clients and settings from there. So you don't need to set up invoices here.", mbStap1: "Open", mbStap1b: "and choose your administration. You land on Settings > Connections. Under External applications, click Create API token.", mbStap2: "Name it Slim, choose Read and write and tick Sales invoices, Estimates, Incoming documents and Settings. Click Save.", mbStap3: "You see the token only once. Copy it and paste it below.", mbTel: "Works on your phone too, in the browser.", mbToken: "Your API token", mbTokenPh: "Paste your token here", mbVeilig: "You can revoke the token in Moneybird at any time.", mbGeen: "No Moneybird after all? Set up your invoices here", mbWel: "Do you use Moneybird? Connect it instead", mbOpslaan: "Connect and activate", mbKnopKop: "Connect Slim to Moneybird", mbKnopUitleg: "You log in to Moneybird, choose your administration and click Allow. You come back here automatically.", mbKnop: "Connect with Moneybird", mbTokenRoute: "Connection not working? Use an API token", logoKies: "Choose your logo", logoWeg: "Remove logo", logoOrig: "Use the original instead", mbMobiel: "On your phone? Open the links in your browser (Safari or Chrome). Does the Moneybird app open? Press and hold the link and choose Open in browser.", mbK1: "Open the connections in Moneybird", mbK1a: "Click", mbK1link: "this link", mbK1b: "and choose your administration. You end up here:", mbInst: "Settings", mbKopp: "Connections", mbExt: "External applications", mbAanmaken: "Create API token", mbK2: "Create the token", mbK2a: "Name it Slim and set it up like this. Then click Save.", mbRw: "Read and write", mbV1: "Sales invoices", mbV2: "Estimates", mbV3: "Incoming documents", mbV4: "Settings", mbV5: "Bank", mbV6: "Time entries", mbK3: "Copy the token", mbK3a: "Moneybird shows it only once. It looks roughly like this:", mbVb: "example", mbK4: "Your email address for receipts", mbK4a: "Slim sends your receipts here, so they are ready in Moneybird.", mbInkomend: "Incoming", mbInkKnop: "incoming email address", mbInk: "Your Moneybird purchase address", mbInkUitleg: "Ends in @inkomend.moneybird.nl", mbInkLink: "Open Incoming in Moneybird", mbTokenKort: "This looks too short for a token. Did you copy the whole string?", bedrijfsnaam: "Business name", mbH1: "Connect your Moneybird", mbH1Sub: "One last step: give Slim access to your Moneybird. Takes about two minutes.", korVraag: "Do you charge VAT?", korNee: "Yes, I charge VAT", korJa: "No, I use the small business scheme (KOR)", korVrij: "No, my work is exempt from VAT (for example care or teaching)", korBtwNodig: "Fill in your VAT number, or choose KOR or exempt above.", ibanFout: "This IBAN is not correct. Check the letters and numbers." } : { opt: "optioneel", adres: "Adres", postcode: "Postcode", plaats: "Plaats", eigen: "Eigen teksten", stap: "Stap 2 van 2", kop: "Je factuurinstellingen", sub: "Deze gegevens komen op je facturen en offertes. Rechts zie je meteen hoe dat eruitziet. Alles is later nog aan te passen via Slim.", hBedrijf: "Je bedrijf", web: "Zakelijke website", kvk: "KVK-nummer", btw: "Btw-nummer", btwUitleg: "Leeg laten als je in de KOR zit of geen btw rekent.", tnv: "Rekening op naam van", tnvPh: "Jouw bedrijfsnaam", adresPh: "Straatnaam 123", hAfspraken: "Afspraken op je facturen", termijn: "Betalingstermijn", geldig: "Geldigheid offertes", prijzen: "Je prijzen zijn", excl: "Exclusief btw (meestal bij zakelijke klanten)", incl: "Inclusief btw (meestal bij particulieren)", hOpmaak: "Opmaak", opmaakLabel: "Opmaak van je facturen", bekijk: "Bekijk het voorbeeld", uitleg1: "Laat je deze leeg, dan zet Slim er de standaardtekst op die je nu in het voorbeeld ziet. Wil je iets anders, typ het dan hier; het voorbeeld past zich meteen aan. Gebruik", uitleg2: "voor de naam van je klant.", voorw: "Betalingsvoorwaarden op je factuur", voorwPh: "Wij verzoeken u vriendelijk het bedrag binnen 14 dagen over te maken op je IBAN ten name van je bedrijf, onder vermelding van het factuurnummer.", boven: "Tekst boven je offerte", bovenPh: "Geachte {naam}, hierbij ontvangt u de prijsopgave voor de onderstaande werkzaamheden.", onder: "Tekst onder je offerte", onderPh: "We hopen u hiermee voldoende te hebben geïnformeerd en horen graag of u akkoord gaat.", extra: "Nog iets wat je kwijt wilt?", extraPh: "Bijzondere wensen voor je facturen, vragen over Slim, alles.", extraUitleg: "Dit komt niet op je factuur, het is voor mij.", opslaan: "Opslaan en activeren", fout: "Dat lukte niet. Probeer het opnieuw of stuur een WhatsApp naar 06 21311043.", klaarKop: "Dank je, je instellingen zijn opgeslagen", klaarSub: "Binnen 24 uur krijg je een WhatsApp-bericht van Slim om te starten.", terug: "Terug naar Slim", vbLabel: "Voorbeeld van je factuur", fac: "Factuur", off: "Offerte", noot: "Voorbeeld met een verzonnen klant en regels. Zo ziet je pdf eruit.", dagen: "dagen", titel: "Slim instellen, stap 2 | Slim Geregeld Administratie", omschrijving: "Factuurinstellingen voor Slim, de WhatsApp-assistent van Slim Geregeld.", kvkZoek: "Vul eerst je KVK-nummer in. We zoeken je bedrijfsnaam en adres er zelf bij.", kvkBezig: "Even zoeken...", kvkGevonden: "Gevonden:", kvkNiet: "Niet gevonden. Vul je gegevens hieronder zelf in.", logo: "Logo", logoUitleg: "PNG, JPG of SVG, maximaal 2 MB. Komt bovenaan op je factuur.", logoTeGroot: "Dat bestand is groter dan 2 MB.", mbKop: "Koppel je Moneybird", mbSub: "Slim boekt direct in je Moneybird en gebruikt daar je huisstijl, klanten en instellingen. Je facturen hoef je hier dus niet in te stellen.", mbStap1: "Open", mbStap1b: "en kies je administratie. Je komt dan bij Instellingen > Koppelingen. Klik onder Externe applicaties op API token aanmaken.", mbStap2: "Noem hem Slim, kies Lezen en schrijven en vink Verkoopfacturen, Offertes, Inkomende documenten en Instellingen aan. Klik op Opslaan.", mbStap3: "Je ziet de token maar één keer. Kopieer hem en plak hem hieronder.", mbTel: "Dit kan ook op je telefoon, in de browser.", mbToken: "Je API-token", mbTokenPh: "Plak hier je token", mbVeilig: "Je kunt de token altijd intrekken in Moneybird.", mbGeen: "Toch geen Moneybird? Stel je facturen hier in", mbWel: "Werk je met Moneybird? Koppel die dan", mbOpslaan: "Koppelen en activeren", mbKnopKop: "Koppel Slim aan Moneybird", mbKnopUitleg: "Je logt in bij Moneybird, kiest je administratie en klikt op Toestaan. Daarna kom je vanzelf terug.", mbKnop: "Koppel met Moneybird", mbTokenRoute: "Lukt de koppeling niet? Gebruik een API-token", logoKies: "Kies je logo", logoWeg: "Logo weghalen", logoOrig: "Gebruik toch het origineel", mbMobiel: "Op je telefoon? Open de links in je browser (Safari of Chrome). Opent de Moneybird-app? Houd de link ingedrukt en kies Openen in browser.", mbK1: "Open de koppelingen in Moneybird", mbK1a: "Klik op", mbK1link: "deze link", mbK1b: "en kies je administratie. Je komt dan hier:", mbInst: "Instellingen", mbKopp: "Koppelingen", mbExt: "Externe applicaties", mbAanmaken: "API token aanmaken", mbK2: "Maak de token aan", mbK2a: "Noem hem Slim en zet het zo neer. Klik daarna op Opslaan.", mbRw: "Lezen en schrijven", mbV1: "Verkoopfacturen", mbV2: "Offertes", mbV3: "Inkomende documenten", mbV4: "Instellingen", mbV5: "Bank", mbV6: "Uren", mbK3: "Kopieer de token", mbK3a: "Moneybird laat hem maar één keer zien. Hij ziet er ongeveer zo uit:", mbVb: "voorbeeld", mbK4: "Je mailadres voor bonnetjes", mbK4a: "Hierheen stuurt Slim je bonnetjes, zodat ze in Moneybird klaarstaan.", mbInkomend: "Inkomend", mbInkKnop: "inkomend e-mailadres", mbInk: "Je Moneybird-inkoopadres", mbInkUitleg: "Eindigt op @inkomend.moneybird.nl", mbInkLink: "Open Inkomend in Moneybird", mbTokenKort: "Dit lijkt te kort voor een token. Kopieer je de hele reeks?", bedrijfsnaam: "Bedrijfsnaam", mbH1: "Koppel je Moneybird", mbH1Sub: "Nog één stap: geef Slim toegang tot je Moneybird. Dat kost je een paar minuten.", korVraag: "Reken je btw?", korNee: "Ja, ik reken btw", korJa: "Nee, ik zit in de kleineondernemersregeling (KOR)", korVrij: "Nee, mijn werk is vrijgesteld van btw (bijvoorbeeld zorg of les)", korBtwNodig: "Vul je btw-nummer in, of kies hierboven KOR of vrijgesteld.", ibanFout: "Dit IBAN klopt niet. Controleer de letters en cijfers." };
+const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats: "City", eigen: "Your own texts", stap: "Step 2 of 2", kop: "Your invoice settings", sub: "These details go on your invoices and quotes. On the right you see straight away what that looks like. You can change everything later through Slim.", hBedrijf: "Your business", web: "Business website", kvk: "KvK number", btw: "VAT number", btwUitleg: "Leave empty if you use the small business scheme (KOR) or don't charge VAT.", tnv: "Account holder name", tnvPh: "Your business name", adresPh: "Street name 123", hAfspraken: "Terms on your invoices", termijn: "Payment term", geldig: "Quotes valid for", prijzen: "Your prices are", excl: "Excluding VAT (usual for business clients)", incl: "Including VAT (usual for consumers)", hOpmaak: "Layout", opmaakLabel: "Layout of your invoices", bekijk: "See the preview", uitleg1: "Leave these empty and Slim uses the standard text you see in the preview now. Want something else? Type it here and the preview updates straight away. Use", uitleg2: "for your client's name.", voorw: "Payment terms on your invoice", voorwPh: "Please transfer the amount within 14 days to your IBAN in the name of your business, quoting the invoice number.", boven: "Text above your quote", bovenPh: "Dear {name}, please find below our quote for the work described.", onder: "Text below your quote", onderPh: "We trust this is clear and look forward to your approval.", extra: "Anything else you want to tell me?", extraPh: "Special wishes for your invoices, questions about Slim, anything.", extraUitleg: "This doesn't go on your invoice, it's for me.", opslaan: "Save and activate", fout: "That didn't work. Please try again or send a WhatsApp to +31 6 21311043.", klaarKop: "Thanks, your settings are saved", klaarSub: "Within 24 hours you get a WhatsApp message from Slim to get started.", terug: "Back to Slim", vbLabel: "Preview of your invoice", fac: "Invoice", off: "Quote", noot: "Example with a made-up client and lines. This is what your PDF looks like.", dagen: "days", titel: "Set up Slim, step 2 | Slim Geregeld", omschrijving: "Invoice settings for Slim, the WhatsApp assistant of Slim Geregeld.", kvkZoek: "Fill in your KvK number first. We look up your business name and address.", kvkBezig: "Looking up...", kvkGevonden: "Found:", kvkNiet: "Not found. Fill in your details below.", logo: "Logo", logoUitleg: "PNG, JPG or SVG, max 2 MB. It goes at the top of your invoice.", logoTeGroot: "That file is larger than 2 MB.", mbKop: "Connect your Moneybird", mbSub: "Slim books straight into your Moneybird and uses your house style, clients and settings from there. So you don't need to set up invoices here.", mbStap1: "Open", mbStap1b: "and choose your administration. You land on Settings > Connections. Under External applications, click Create API token.", mbStap2: "Name it Slim, choose Read and write and tick Sales invoices, Estimates, Incoming documents and Settings. Click Save.", mbStap3: "You see the token only once. Copy it and paste it below.", mbTel: "Works on your phone too, in the browser.", mbToken: "Your API token", mbTokenPh: "Paste your token here", mbVeilig: "You can revoke the token in Moneybird at any time.", mbGeen: "No Moneybird after all? Set up your invoices here", mbWel: "Do you use Moneybird? Connect it instead", mbOpslaan: "Connect and activate", mbKnopKop: "Connect Slim to Moneybird", mbKnopUitleg: "You log in to Moneybird, choose your administration and click Allow.", mbKnop: "Connect with Moneybird", mbTokenRoute: "Prefer an API token?", logoKies: "Choose your logo", logoWeg: "Remove logo", logoOrig: "Use the original instead", mbMobiel: "On your phone? Open the links in your browser (Safari or Chrome). Does the Moneybird app open? Press and hold the link and choose Open in browser.", mbK1: "Open the connections in Moneybird", mbK1a: "Click", mbK1link: "this link", mbK1b: "and choose your administration. You end up here:", mbInst: "Settings", mbKopp: "Connections", mbExt: "External applications", mbAanmaken: "Create API token", mbK2: "Create the token", mbK2a: "Name it Slim and set it up like this. Then click Save.", mbRw: "Read and write", mbV1: "Sales invoices", mbV2: "Estimates", mbV3: "Incoming documents", mbV4: "Settings", mbV5: "Bank", mbV6: "Time entries", mbK3: "Copy the token", mbK3a: "Moneybird shows it only once. It looks roughly like this:", mbVb: "example", mbK4: "Your email address for receipts", mbK4a: "Slim sends your receipts here, so they are ready in Moneybird.", mbInkomend: "Incoming", mbInkKnop: "incoming email address", mbInk: "Your Moneybird purchase address", mbInkUitleg: "Ends in @inkomend.moneybird.nl", mbInkLink: "Open Moneybird", mbInkHulp: "Slim puts your receipts in Moneybird itself. Fill in this address and Slim can mention it when you ask where to email your invoices. You find it in Moneybird under Incoming, behind the @ button at the top right.", mbInkToon: "Show me where", mbInkOnder: "Copy the address under Email documents. Do not click Generate new email address.", mbInkAlt: "Moneybird, Incoming page: the @ button at the top right opens Email documents with your purchase address", mbWacht: "Moneybird is open in a new tab. Click Allow there and you will see Connected.", mbTokenKort: "This looks too short for a token. Did you copy the whole string?", bedrijfsnaam: "Business name", mbH1: "Connect your Moneybird", mbH1Sub: "One last step: give Slim access to your Moneybird. Takes about two minutes.", korVraag: "Do you charge VAT?", korNee: "Yes, I charge VAT", korJa: "No, I use the small business scheme (KOR)", korVrij: "No, my work is exempt from VAT (for example care or teaching)", korBtwNodig: "Fill in your VAT number, or choose KOR or exempt above.", ibanFout: "This IBAN is not correct. Check the letters and numbers." } : { opt: "optioneel", adres: "Adres", postcode: "Postcode", plaats: "Plaats", eigen: "Eigen teksten", stap: "Stap 2 van 2", kop: "Je factuurinstellingen", sub: "Deze gegevens komen op je facturen en offertes. Rechts zie je meteen hoe dat eruitziet. Alles is later nog aan te passen via Slim.", hBedrijf: "Je bedrijf", web: "Zakelijke website", kvk: "KVK-nummer", btw: "Btw-nummer", btwUitleg: "Leeg laten als je in de KOR zit of geen btw rekent.", tnv: "Rekening op naam van", tnvPh: "Jouw bedrijfsnaam", adresPh: "Straatnaam 123", hAfspraken: "Afspraken op je facturen", termijn: "Betalingstermijn", geldig: "Geldigheid offertes", prijzen: "Je prijzen zijn", excl: "Exclusief btw (meestal bij zakelijke klanten)", incl: "Inclusief btw (meestal bij particulieren)", hOpmaak: "Opmaak", opmaakLabel: "Opmaak van je facturen", bekijk: "Bekijk het voorbeeld", uitleg1: "Laat je deze leeg, dan zet Slim er de standaardtekst op die je nu in het voorbeeld ziet. Wil je iets anders, typ het dan hier; het voorbeeld past zich meteen aan. Gebruik", uitleg2: "voor de naam van je klant.", voorw: "Betalingsvoorwaarden op je factuur", voorwPh: "Wij verzoeken u vriendelijk het bedrag binnen 14 dagen over te maken op je IBAN ten name van je bedrijf, onder vermelding van het factuurnummer.", boven: "Tekst boven je offerte", bovenPh: "Geachte {naam}, hierbij ontvangt u de prijsopgave voor de onderstaande werkzaamheden.", onder: "Tekst onder je offerte", onderPh: "We hopen u hiermee voldoende te hebben geïnformeerd en horen graag of u akkoord gaat.", extra: "Nog iets wat je kwijt wilt?", extraPh: "Bijzondere wensen voor je facturen, vragen over Slim, alles.", extraUitleg: "Dit komt niet op je factuur, het is voor mij.", opslaan: "Opslaan en activeren", fout: "Dat lukte niet. Probeer het opnieuw of stuur een WhatsApp naar 06 21311043.", klaarKop: "Dank je, je instellingen zijn opgeslagen", klaarSub: "Binnen 24 uur krijg je een WhatsApp-bericht van Slim om te starten.", terug: "Terug naar Slim", vbLabel: "Voorbeeld van je factuur", fac: "Factuur", off: "Offerte", noot: "Voorbeeld met een verzonnen klant en regels. Zo ziet je pdf eruit.", dagen: "dagen", titel: "Slim instellen, stap 2 | Slim Geregeld Administratie", omschrijving: "Factuurinstellingen voor Slim, de WhatsApp-assistent van Slim Geregeld.", kvkZoek: "Vul eerst je KVK-nummer in. We zoeken je bedrijfsnaam en adres er zelf bij.", kvkBezig: "Even zoeken...", kvkGevonden: "Gevonden:", kvkNiet: "Niet gevonden. Vul je gegevens hieronder zelf in.", logo: "Logo", logoUitleg: "PNG, JPG of SVG, maximaal 2 MB. Komt bovenaan op je factuur.", logoTeGroot: "Dat bestand is groter dan 2 MB.", mbKop: "Koppel je Moneybird", mbSub: "Slim boekt direct in je Moneybird en gebruikt daar je huisstijl, klanten en instellingen. Je facturen hoef je hier dus niet in te stellen.", mbStap1: "Open", mbStap1b: "en kies je administratie. Je komt dan bij Instellingen > Koppelingen. Klik onder Externe applicaties op API token aanmaken.", mbStap2: "Noem hem Slim, kies Lezen en schrijven en vink Verkoopfacturen, Offertes, Inkomende documenten en Instellingen aan. Klik op Opslaan.", mbStap3: "Je ziet de token maar één keer. Kopieer hem en plak hem hieronder.", mbTel: "Dit kan ook op je telefoon, in de browser.", mbToken: "Je API-token", mbTokenPh: "Plak hier je token", mbVeilig: "Je kunt de token altijd intrekken in Moneybird.", mbGeen: "Toch geen Moneybird? Stel je facturen hier in", mbWel: "Werk je met Moneybird? Koppel die dan", mbOpslaan: "Koppelen en activeren", mbKnopKop: "Koppel Slim aan Moneybird", mbKnopUitleg: "Je logt in bij Moneybird, kiest je administratie en klikt op Toestaan.", mbKnop: "Koppel met Moneybird", mbTokenRoute: "Liever een API-token?", logoKies: "Kies je logo", logoWeg: "Logo weghalen", logoOrig: "Gebruik toch het origineel", mbMobiel: "Op je telefoon? Open de links in je browser (Safari of Chrome). Opent de Moneybird-app? Houd de link ingedrukt en kies Openen in browser.", mbK1: "Open de koppelingen in Moneybird", mbK1a: "Klik op", mbK1link: "deze link", mbK1b: "en kies je administratie. Je komt dan hier:", mbInst: "Instellingen", mbKopp: "Koppelingen", mbExt: "Externe applicaties", mbAanmaken: "API token aanmaken", mbK2: "Maak de token aan", mbK2a: "Noem hem Slim en zet het zo neer. Klik daarna op Opslaan.", mbRw: "Lezen en schrijven", mbV1: "Verkoopfacturen", mbV2: "Offertes", mbV3: "Inkomende documenten", mbV4: "Instellingen", mbV5: "Bank", mbV6: "Uren", mbK3: "Kopieer de token", mbK3a: "Moneybird laat hem maar één keer zien. Hij ziet er ongeveer zo uit:", mbVb: "voorbeeld", mbK4: "Je mailadres voor bonnetjes", mbK4a: "Hierheen stuurt Slim je bonnetjes, zodat ze in Moneybird klaarstaan.", mbInkomend: "Inkomend", mbInkKnop: "inkomend e-mailadres", mbInk: "Je Moneybird-inkoopadres", mbInkUitleg: "Eindigt op @inkomend.moneybird.nl", mbInkLink: "Open Moneybird", mbInkHulp: "Slim zet je bonnetjes zelf in Moneybird. Vul je dit adres in, dan kan Slim het noemen als je vraagt waar je facturen naartoe mailt. Je vindt het in Moneybird onder Inkomend, achter het @-knopje rechtsboven.", mbInkToon: "Laat zien waar", mbInkOnder: "Kopieer het adres onder Documenten mailen. Klik niet op Genereer nieuw e-mailadres.", mbInkAlt: "Moneybird, pagina Inkomend: het @-knopje rechtsboven opent Documenten mailen met je inkoopadres", mbWacht: "Moneybird staat open in een nieuw tabblad. Klik daar op Toestaan, dan zie je Gekoppeld.", mbTokenKort: "Dit lijkt te kort voor een token. Kopieer je de hele reeks?", bedrijfsnaam: "Bedrijfsnaam", mbH1: "Koppel je Moneybird", mbH1Sub: "Nog één stap: geef Slim toegang tot je Moneybird. Dat kost je een paar minuten.", korVraag: "Reken je btw?", korNee: "Ja, ik reken btw", korJa: "Nee, ik zit in de kleineondernemersregeling (KOR)", korVrij: "Nee, mijn werk is vrijgesteld van btw (bijvoorbeeld zorg of les)", korBtwNodig: "Vul je btw-nummer in, of kies hierboven KOR of vrijgesteld.", ibanFout: "Dit IBAN klopt niet. Controleer de letters en cijfers." };
 ---
 <Basis titel={T.titel} omschrijving={T.omschrijving} robots="noindex, nofollow" taal={taal} alternatief={{ nl: '/slim-chatbot-instellingen/', en: '/en/slim/settings/' }} cta={en ? '/en/slim/#aanmelden' : '/slim#aanmelden'}>
   <section class="si-kop">
@@ -28,7 +28,7 @@ const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats
   <section style="padding-top:0">
     <div class="wrap si-raster">
       <div>
-        <form class="aanmeld-form" id="slim-stap2" data-taal={taal} name="slim-chatbot-instellingen" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+        <form class="aanmeld-form" id="slim-stap2" novalidate data-taal={taal} name="slim-chatbot-instellingen" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="slim-chatbot-instellingen">
           <input type="hidden" name="taal" value={taal}>
           <input type="hidden" name="email" id="si-email">
@@ -37,30 +37,26 @@ const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats
           <p class="bij" id="si-wie" hidden></p>
 
           <div id="si-mb" class="si-mb" hidden>
-            <p class="uitleg-tekst">{T.mbSub}</p>
-            <p class="mb-mobiel">{T.mbMobiel}</p>
-            <ol class="mb-kaarten">
-              <li>
-                <b>{T.mbK4}</b>
-                <p>{T.mbK4a} <a href="https://moneybird.com/select_administration/documents" target="_blank" rel="noopener">{T.mbInkLink}</a></p>
-                <p class="pad"><span>{T.mbInkomend}</span>›<span class="knopje">{T.mbInkKnop}</span></p>
-                <label>{T.mbInk}<input name="moneybirdInkoopmail" type="email" autocomplete="off" placeholder="jouwbedrijf-1a2b3c4d@inkomend.moneybird.nl" pattern=".+@inkomend\.moneybird\.nl" data-mb required><small>{T.mbInkUitleg}</small></label>
-              </li>
-              <li>
-                <b>{T.mbKnopKop}</b>
-                <p>{T.mbKnopUitleg}</p>
-                <button class="knop vol mb-knop" type="button" id="si-koppel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>{T.mbKnop}</button>
-              </li>
-            </ol>
-            <details class="mb-token" id="si-token-route">
-              <summary>{T.mbTokenRoute}</summary>
+            <label>{T.mbInk} <span class="opt">{T.opt}</span><input name="moneybirdInkoopmail" type="email" autocomplete="off" placeholder="jouwbedrijf-1a2b3c4d@inkomend.moneybird.nl" pattern=".+@inkomend\.moneybird\.nl"><small>{T.mbInkHulp} <button type="button" class="hulp-link" id="si-ink-toon" aria-expanded="false" aria-controls="si-ink-vb">{T.mbInkToon}</button></small></label>
+            <figure class="ink-vb" id="si-ink-vb" hidden><img src="/img/slim/moneybird-inkoopadres.png" width="792" height="207" alt={T.mbInkAlt} loading="lazy"><figcaption>{T.mbInkOnder} <a href="https://moneybird.com/select_administration/documents" target="_blank" rel="noopener">{T.mbInkLink}</a></figcaption></figure>
+            <div class="mb-actie">
+              <button class="knop vol mb-knop" type="button" id="si-koppel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>{T.mbKnop}</button>
+              <p class="mb-uitleg">{T.mbKnopUitleg}</p>
+              <p class="mb-wacht" id="si-koppel-wacht" role="status" hidden>{T.mbWacht}</p>
+            </div>
+            <div class="mb-onder">
+              <button class="wissel-link" type="button" id="si-token-open" aria-expanded="false" aria-controls="si-token-route">{T.mbTokenRoute}</button>
+              <button class="wissel-link" type="button" data-route="light">{T.mbGeen}</button>
+            </div>
+            <div class="mb-token" id="si-token-route" hidden>
+              <p class="mb-mobiel">{T.mbMobiel}</p>
               <ol class="mb-kaarten">
-              <li>
+                <li>
                 <b>{T.mbK1}</b>
                 <p>{T.mbK1a} <a href="https://moneybird.com/select_administration/api_users" target="_blank" rel="noopener">{T.mbK1link}</a> {T.mbK1b}</p>
                 <p class="pad"><span>{T.mbInst}</span>›<span>{T.mbKopp}</span>›<span>{T.mbExt}</span>›<span class="knopje">{T.mbAanmaken}</span></p>
               </li>
-              <li>
+                <li>
                 <b>{T.mbK2}</b>
                 <p>{T.mbK2a}</p>
                 <ul class="vinken">
@@ -69,7 +65,7 @@ const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats
                   <li>{T.mbV5}</li><li>{T.mbV6}</li>
                 </ul>
               </li>
-              <li>
+                <li>
                 <b>{T.mbK3}</b>
                 <p>{T.mbK3a}</p>
                 <div class="token-vb" aria-hidden="true"><code>9f2c41e8b07d4a63c15e2f90ab84d7c6e31f05a29b6d8c47f1e0a3b52d9c6e18</code><span>{T.mbVb}</span></div>
@@ -77,8 +73,7 @@ const T = en ? { opt: "optional", adres: "Address", postcode: "Postcode", plaats
               </li>
               </ol>
               <button class="knop vol" type="submit">{T.mbOpslaan}</button>
-            </details>
-            <button class="wissel-link" type="button" data-route="light">{T.mbGeen}</button>
+            </div>
           </div>
 
           <div id="si-light">
@@ -177,7 +172,7 @@ try { a = JSON.parse(sessionStorage.getItem('slim-aanmelding') || '{}') || {}; }
 (document.getElementById('si-telefoon') as HTMLInputElement).value = a.telefoon || '';
 if (a.email) { const w = document.getElementById('si-wie')!; w.textContent = (EN ? 'For ' : 'Voor ') + (a.voornaam ? a.voornaam + ', ' : '') + a.email + (a.telefoon ? ', ' + a.telefoon : '') + '.'; w.hidden = false; }
 
-const tokenRoute = document.getElementById('si-token-route') as HTMLDetailsElement;
+const tokenRoute = document.getElementById('si-token-route')!, tokenOpen = document.getElementById('si-token-open')!;
 // Route: met Moneybird alleen het token, anders de factuurinstellingen (Light).
 // Komt uit stap 1 (sessionStorage) of uit ?moneybird=ja.
 let logoData = '';
@@ -186,23 +181,30 @@ function zetRoute(r: string) {
   const mb = r === 'mb';
   mbBlok.hidden = !mb; lightBlok.hidden = mb; voorbeeld.hidden = mb;
   document.querySelector('.si-raster')!.classList.toggle('alleen-form', mb);
+  document.body.classList.toggle('si-smal', mb);
   for (const id of ['si-h1', 'si-sub']) { const el = document.getElementById(id)!; if (!el.dataset.light) el.dataset.light = el.textContent || ''; el.textContent = mb ? el.dataset.mb! : el.dataset.light; }
   // Verborgen velden mogen het versturen niet blokkeren.
   lightBlok.querySelectorAll<HTMLInputElement>('[required],[data-req]').forEach((i) => { if (mb) { i.dataset.req = '1'; i.required = false; } else if (i.dataset.req) i.required = true; });
-  mbBlok.querySelectorAll<HTMLInputElement>('[data-mb]').forEach((i) => { i.required = mb && (i.name !== 'moneybirdToken' || tokenRoute.open); i.disabled = !mb; });
+  mbBlok.querySelectorAll<HTMLInputElement>('[data-mb]').forEach((i) => { i.required = mb && (i.name !== 'moneybirdToken' || !tokenRoute.hidden); i.disabled = !mb; });
 }
 document.querySelectorAll<HTMLButtonElement>('.wissel-link').forEach((b) => b.addEventListener('click', () => { zetRoute(b.dataset.route!); window.scrollTo({ top: 0 }); }));
 const viaUrl = new URLSearchParams(location.search).get('moneybird');
-tokenRoute.addEventListener('toggle', () => { const t = f.elements.namedItem('moneybirdToken') as HTMLInputElement; t.required = tokenRoute.open && !mbBlok.hidden; });
+const inkToon = document.getElementById('si-ink-toon')!, inkVb = document.getElementById('si-ink-vb')!;
+inkToon.addEventListener('click', () => { inkVb.hidden = !inkVb.hidden; inkToon.setAttribute('aria-expanded', String(!inkVb.hidden)); inkToon.textContent = inkVb.hidden ? (EN ? 'Show me where' : 'Laat zien waar') : (EN ? 'Hide' : 'Verbergen'); });
+tokenOpen.addEventListener('click', () => { tokenRoute.hidden = !tokenRoute.hidden; tokenOpen.setAttribute('aria-expanded', String(!tokenRoute.hidden)); const t = f.elements.namedItem('moneybirdToken') as HTMLInputElement; t.required = !tokenRoute.hidden && !mbBlok.hidden; if (!tokenRoute.hidden) tokenRoute.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 // Koppelknop: naar n8n (moneybird-start), die stuurt door naar het toestemmingsscherm van Moneybird.
 // Lokaal met test=1: dan slaat n8n niets op en toont het alleen of de koppeling werkt.
 document.getElementById('si-koppel')!.addEventListener('click', () => {
   const ink = f.elements.namedItem('moneybirdInkoopmail') as HTMLInputElement;
-  if (!ink.checkValidity()) { ink.reportValidity(); return; }
+  if (!controleer(ink.closest('label')!, EN)) return;
   const par: Record<string, string> = { e: a.email || '', t: a.telefoon || '', taal: EN ? 'en' : 'nl', ink: ink.value.trim() };
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) par.test = '1';
   ((window as any).dataLayer = (window as any).dataLayer || []).push({ event: 'formulier_verstuurd', formulier: 'slim-stap2-moneybird' });
-  location.href = 'https://n8n.slim-geregeld.nl/webhook/moneybird-start?' + Object.entries(par).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  const url = 'https://n8n.slim-geregeld.nl/webhook/moneybird-start?' + Object.entries(par).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  // In een nieuw tabblad, zodat deze pagina blijft staan. Blokkeert de browser dat, dan gewoon hier.
+  const venster = window.open(url, '_blank');
+  if (!venster) { location.href = url; return; }
+  document.getElementById('si-koppel-wacht')!.hidden = false;
 });
 zetRoute((viaUrl || a.moneybird) === 'ja' ? 'mb' : 'light');
 
@@ -310,6 +312,36 @@ logoVeld.addEventListener('change', async () => {
 });
 logoWeg.addEventListener('click', () => { logoVeld.value = ''; bewerkt = null; logoOrig.hidden = true; zetLogo(''); });
 
+
+  // Eigen foutmeldingen in de huisstijl (het formulier heeft novalidate). Geeft true als alles klopt.
+  function controleer(scope: any, en: boolean) {
+    let eerste: any = null; const gehad = new Set();
+    scope.querySelectorAll('input,select,textarea').forEach(function (i: any) {
+      if (i.disabled || i.type === 'hidden' || i.closest('[hidden]')) return;
+      const radio = i.type === 'radio';
+      const vak = radio ? i.closest('fieldset') : (i.closest('label') || i.closest('.tel-veld') || i.parentElement);
+      if (!vak || (radio && gehad.has(vak))) return; if (radio) gehad.add(vak);
+      let m = vak.querySelector(':scope > .veld-foutmelding');
+      if (i.checkValidity()) { vak.classList.remove('veld-fout'); if (m) m.remove(); return; }
+      const v = i.validity;
+      // IBAN heeft een eigen statusregel (si-iban-status): alleen markeren, geen tweede melding
+      if (i.id === 'si-iban' && v.customError) { vak.classList.add('veld-fout'); if (m) m.remove(); if (!eerste) eerste = i; return; }
+      const tekst = radio ? (en ? 'Please choose an option.' : 'Kies een van de opties.')
+        : v.customError && i.validationMessage ? i.validationMessage
+        : v.valueMissing ? (en ? 'Please fill this in.' : 'Vul dit veld in.')
+        : v.typeMismatch && i.type === 'email' ? (en ? 'Please enter a valid email address.' : 'Vul een geldig e-mailadres in.')
+        : v.patternMismatch && /inkomend/.test(i.pattern) ? (en ? 'This address ends in @inkomend.moneybird.nl.' : 'Dit adres eindigt op @inkomend.moneybird.nl.')
+        : (en ? 'Please check this field.' : 'Controleer dit veld.');
+      vak.classList.add('veld-fout');
+      if (!m) { m = document.createElement('small'); m.className = 'veld-foutmelding'; m.setAttribute('role', 'alert'); if (!radio && i.parentElement === vak) i.after(m); else vak.appendChild(m); }
+      m.textContent = tekst; if (!eerste) eerste = i;
+    });
+    if (eerste) { eerste.focus({ preventScroll: true }); eerste.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    return !eerste;
+  }
+  function wisFout(e: any) { const i = e.target; if (!i || !i.checkValidity || !i.checkValidity()) return; const vak = i.type === 'radio' ? i.closest('fieldset') : (i.closest('label') || i.closest('.tel-veld')); if (vak) { vak.classList.remove('veld-fout'); const m = vak.querySelector(':scope > .veld-foutmelding'); if (m) m.remove(); } }
+
+f.addEventListener('input', wisFout); f.addEventListener('change', wisFout);
 const v = (n: string) => ((f.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim();
 const plusDagen = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
@@ -377,7 +409,7 @@ new ResizeObserver(schaal).observe(papier); schaal();
 f.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!lightBlok.hidden) { checkIban(true); checkKor(); }
-  if (!f.checkValidity()) { f.reportValidity(); return; }
+  if (!controleer(mbBlok.hidden ? lightBlok : mbBlok, EN)) return;
   const knop = (mbBlok.hidden ? lightBlok : mbBlok).querySelector('button[type=submit]') as HTMLButtonElement; knop.disabled = true; knop.textContent = EN ? 'One moment...' : 'Even geduld...';
   const data = new FormData(f);
   // Op de lokale preview bestaat Netlify Forms niet: daar alleen het bedankblok tonen.
@@ -418,11 +450,21 @@ f.addEventListener('submit', (e) => {
 .uitleg-tekst code{background:var(--zacht);border-radius:5px;padding:1px 5px;font-size:.88em}
 .si-ander{opacity:.55}
 .si-mb{display:grid;gap:14px}
-.mb-knop{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
-.mb-token{border-top:1px solid var(--lijn);padding-top:14px}
-.mb-token summary{cursor:pointer;color:var(--blauw);font-weight:650;font-size:.9rem}
-.mb-token[open] summary{margin-bottom:14px}
-.mb-token .knop{margin-top:14px}
+.mb-actie{display:grid;gap:8px;text-align:center}
+.mb-knop{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font-size:1rem}
+.mb-uitleg{font-size:.86rem;color:var(--grijs);margin:0}
+.mb-wacht{font-size:.88rem;background:var(--blauw-t);border:1px solid var(--blauw-rand);color:var(--inkt);border-radius:10px;padding:10px 12px;margin:0}
+.hulp-link{font:inherit;color:var(--blauw);background:none;border:0;padding:0;cursor:pointer;font-weight:600;text-decoration:underline}
+.ink-vb{margin:-6px 0 0;display:grid;gap:8px}
+.ink-vb img{width:100%;height:auto;border-radius:10px;border:1px solid var(--lijn)}
+.ink-vb figcaption{font-size:.84rem;color:var(--grijs)}
+.ink-vb a{color:var(--blauw);font-weight:600}
+.mb-onder{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;border-top:1px solid var(--lijn);padding-top:16px}
+.mb-onder .wissel-link{margin-top:0;font-weight:600;color:var(--grijs)}
+.mb-onder .wissel-link:hover{color:var(--blauw)}
+.mb-token{display:grid;gap:14px}
+.mb-token .knop{margin-top:4px}
+:global(body.si-smal) .si-kop .wrap{max-width:600px}
 .mb-mobiel{display:none;font-size:.88rem;background:#fff7e6;border:1px solid #f1d39a;border-radius:10px;padding:10px 12px;color:var(--tekst)}
 @media (max-width:760px),(pointer:coarse){.mb-mobiel{display:block}}
 .mb-kaarten{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:mb}
@@ -445,7 +487,8 @@ f.addEventListener('submit', (e) => {
 .token-vb code{color:#e2e8f0;font-size:.78rem;word-break:break-all;font-family:ui-monospace,Menlo,monospace}
 .token-vb span{color:#94a3b8;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
 .si-voorbeeld[hidden]{display:none}
-@media (min-width:1000px){.si-raster.alleen-form{grid-template-columns:minmax(0,640px)}}
+@media (min-width:1000px){.si-raster.alleen-form{grid-template-columns:minmax(0,1fr);max-width:600px}}
+.si-raster.alleen-form{max-width:600px}
 .mb-stappen{padding-left:20px;display:grid;gap:6px;color:var(--tekst);font-size:.95rem}
 .mb-stappen a{color:var(--blauw);word-break:break-all}
 .wissel-link{font:inherit;font-size:.88rem;color:var(--blauw);background:none;border:0;padding:0;margin-top:12px;cursor:pointer;text-align:left;font-weight:650}
@@ -454,7 +497,8 @@ f.addEventListener('submit', (e) => {
 @media (max-width:999px){.si-voorbeeld{order:-1;scroll-margin-top:80px}.si-papier{max-width:420px}}
 @media (min-width:1000px){.si-mb{display:grid;gap:12px}
 .si-voorbeeld[hidden]{display:none}
-@media (min-width:1000px){.si-raster.alleen-form{grid-template-columns:minmax(0,640px)}}
+@media (min-width:1000px){.si-raster.alleen-form{grid-template-columns:minmax(0,1fr);max-width:600px}}
+.si-raster.alleen-form{max-width:600px}
 .mb-stappen{padding-left:20px;display:grid;gap:6px;color:var(--tekst);font-size:.95rem}
 .mb-stappen a{color:var(--blauw);word-break:break-all}
 .wissel-link{font:inherit;font-size:.88rem;color:var(--blauw);background:none;border:0;padding:0;margin-top:12px;cursor:pointer;text-align:left;font-weight:650}

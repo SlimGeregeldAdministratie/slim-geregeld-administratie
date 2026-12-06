@@ -78,6 +78,9 @@
     border-radius:12px;padding:.8rem 1.6rem;cursor:pointer;margin-top:1.4rem}
   button:hover{background:var(--blauw-donker)}
   button:disabled{opacity:.55;cursor:not-allowed}
+  .mb-koppel{display:inline-flex;align-items:center;gap:.5rem;margin-top:.6rem;background:var(--blauw);color:#fff;border:0;border-radius:10px;padding:.75rem 1.1rem;font:inherit;font-weight:650;cursor:pointer}
+  .mb-koppel:hover{filter:brightness(1.05)}
+  .mb-koppel-wacht{margin-top:.5rem}
   .melding{margin-top:1rem;font-size:.9rem}
   .melding.fout{color:#b91c1c}
   .voet{font-size:.82rem;color:var(--muted);margin-top:1.4rem}
@@ -620,6 +623,19 @@
           </div>
           <div class="vervolg" data-als="{p}moneybird=nee">
             <div class="veld">
+              <span class="vraag">Gebruik je zelf Moneybird? <span class="verplicht">*</span></span>
+              <div class="opties">
+                <label class="keuze"><input type="radio" name="{p}eigen_mb" value="ja" required><span class="titel">Ja</span></label>
+                <label class="keuze"><input type="radio" name="{p}eigen_mb" value="nee"><span class="titel">Nee</span></label>
+              </div>
+              <div class="vervolg" data-als="{p}eigen_mb=ja">
+                <p class="goed">Koppel je Moneybird, dan haal ik de cijfers er zelf uit. Je hoeft dan niets te uploaden.</p>
+                <button type="button" class="mb-koppel" data-koppel>Koppel met Moneybird</button>
+                <p class="bij mb-koppel-wacht" hidden>Moneybird staat open in een nieuw tabblad. Klik daar op Toestaan, dan zie je Gekoppeld.</p>
+              </div>
+            </div>
+            <div class="vervolg" data-als="{p}eigen_mb=nee">
+            <div class="veld">
               <span class="vraag">Heb je een balans en winst-en-verliesrekening over het jaar? <span class="verplicht">*</span>
                 <span class="bij">Bijvoorbeeld uit je boekhoudprogramma, of van je vorige boekhouder.</span></span>
               <div class="opties">
@@ -670,6 +686,7 @@
                 </div>
               </div>
               </div>
+            </div>
             </div>
           </div>
         </div>
@@ -860,6 +877,10 @@
     'Naam bedrijf': 'Business name', 'KvK-nummer': 'KvK number',
     'Doe ik de boekhouding in Moneybird?': 'Do I do your bookkeeping in Moneybird?',
     'Dan haal ik de cijfers daar zelf uit.': 'Then I take the figures from there myself.',
+    'Gebruik je zelf Moneybird?': 'Do you use Moneybird yourself?',
+    'Koppel je Moneybird, dan haal ik de cijfers er zelf uit. Je hoeft dan niets te uploaden.': 'Connect your Moneybird and I take the figures from there myself. You then do not need to upload anything.',
+    'Koppel met Moneybird': 'Connect with Moneybird',
+    'Moneybird staat open in een nieuw tabblad. Klik daar op Toestaan, dan zie je Gekoppeld.': 'Moneybird is open in a new tab. Click Allow there and you will see Connected.',
     'Heb je een balans en winst-en-verliesrekening over het jaar?': 'Do you have a balance sheet and profit and loss account for the year?',
     'Bijvoorbeeld uit je boekhoudprogramma, of van je vorige boekhouder.': 'For example from your bookkeeping software, or from your previous bookkeeper.',
     'Dan maak ik een financieel jaaroverzicht met balans en winst-en-verliesrekening. Hoeveel facturen en bonnetjes had je ongeveer?': 'Then I will prepare an annual financial overview with balance sheet and profit and loss account. Roughly how many invoices and receipts did you have?',
@@ -1021,6 +1042,20 @@
   };
   var taal = 'nl';
   function T(nl, en){ return taal === 'en' ? en : nl; }
+  // Koppelknop voor wie zelf Moneybird gebruikt (1-12-2026): nieuw tabblad naar n8n moneybird-start (doel ib).
+  // De koppeling komt in tabblad Moneybird-koppelingen; de RGS-export haalt daarmee balans en W&V op.
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-koppel]'); if (!b) return;
+    var w = b.parentNode.querySelector('.mb-koppel-wacht');
+    var mail = String((document.getElementById('email') || {}).value || '').trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) {
+      w.textContent = T('Vul eerst bovenaan je e-mailadres in, dan weet ik bij wie de koppeling hoort.', 'Fill in your email address at the top first, so I know who the connection belongs to.');
+      w.hidden = false; var em = document.getElementById('email'); if (em) { em.scrollIntoView({ block: 'center', behavior: 'smooth' }); em.focus({ preventScroll: true }); } return;
+    }
+    var url = 'https://n8n.slim-geregeld.nl/webhook/moneybird-start?doel=ib&taal=' + taal + '&e=' + encodeURIComponent(mail);
+    var v = window.open(url, '_blank'); if (!v) { location.href = url; return; }
+    w.textContent = T('Moneybird staat open in een nieuw tabblad. Klik daar op Toestaan, dan zie je Gekoppeld.', 'Moneybird is open in a new tab. Click Allow there and you will see Connected.'); w.hidden = false;
+  });
   var schoon = function(s){ return s.replace(/\s+/g, ' ').trim(); };
   // Vertaalt alle tekst en placeholders onder root; de Nederlandse tekst wordt
   // bewaard, zodat terugschakelen ook werkt.
