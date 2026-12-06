@@ -24,7 +24,7 @@ const T = en ? {
   kruimel: 'Slim on WhatsApp', tag: 'Slim on WhatsApp',
   kop: 'Run your admin straight from WhatsApp',
   sub: 'Slim is your bookkeeping assistant on WhatsApp. Send a photo of a receipt, ask for an invoice or ask who still owes you money. Slim sorts it, and I keep an eye on it.',
-  prijs: { bedrag: 'Free', per: 'for the first six months', uitleg: 'then €9.95 per month · included with full bookkeeping' },
+  prijs: { bedrag: 'Free', per: 'for the first six months', uitleg: 'then €9.95 per month, cancellable monthly · included with full bookkeeping' },
   knop: 'Try Slim',
   watTitel: 'What Slim does for you', watSub: 'Tap a card to see what it looks like.', kijk: 'See an example', vb: 'Example',
   functies: [
@@ -51,7 +51,8 @@ const T = en ? {
   los: [['Slim only', 'First six months free', 'Then €9.95 per month. Also without Moneybird.', 'Try Slim →', AANMELDEN], ['Full bookkeeping', 'From €79 per month', 'Your books, VAT returns and annual figures, in English, with Slim included.', 'See pricing →', '/en/pricing/']],
   stap: 'Step 1 of 2', aanTitel: 'Try Slim',
   aanSub: 'Fill in your basic details. In step 2 you connect Moneybird or set up your invoices. Within 24 hours you get a WhatsApp message to get started.',
-  aanVink: ['First six months free, then €9.95 per month', 'Also without Moneybird', 'No strings attached'],
+  aanVink: ['First six months free, then €9.95 per month', 'Two weeks before the end you get a heads-up', 'Cancellable monthly', 'Also without Moneybird'],
+  akkoord: ['By continuing you agree to our', 'terms and conditions', '(in Dutch).'],
   voornaam: 'First name', achternaam: 'Last name', bedrijf: 'Business name', email: 'Email address', emailPh: 'you@email.com',
   tel: 'Mobile number with WhatsApp', telPh: '6 12345678', telUitleg: 'This is the number Slim connects to.', land: 'Country code', mb: 'Do you already use Moneybird?', mbJa: 'Yes', mbNee: 'No',
   verder: 'Continue to step 2', wacht: 'One moment...',
@@ -59,7 +60,7 @@ const T = en ? {
   stap2: '/en/slim/settings/',
   faqTitel: 'Frequently asked questions',
   faq: [
-    ['What does Slim cost?', 'Slim is included with full bookkeeping. If you only use Slim, the first six months are free and then it is €9.95 per month. No strings attached.'],
+    ['What does Slim cost?', 'Slim is included with full bookkeeping. If you only use Slim, the first six months are free. Two weeks before the end, Slim sends you a message. If you still use Slim, it continues at €9.95 per month, cancellable monthly. If you haven\'t used Slim in the last 30 days, it stops by itself and you get no invoice.'],
     ['Do I need Moneybird?', 'No, Slim also works without Moneybird. Your invoices and quotes then go into a separate overview. With Moneybird, Slim puts everything straight into your books.'],
     ['Does Slim send invoices on its own?', 'No. Slim always shows you the invoice first. Only when you tap send does it go out. Reminders are also only sent after your OK.'],
     ['Can Slim handle voice messages?', 'Yes. Record your invoice or question, Slim turns it into text and gets to work.'],
@@ -73,7 +74,7 @@ const T = en ? {
   kruimel: 'Slim op WhatsApp', tag: 'Slim op WhatsApp',
   kop: 'Je administratie regel je gewoon in WhatsApp',
   sub: 'Slim is je boekhoudassistent op WhatsApp. Stuur een foto van een bonnetje, vraag om een factuur of vraag wie je nog moet betalen. Slim regelt het, en ik kijk mee.',
-  prijs: { bedrag: 'Gratis', per: 'het eerste halfjaar', uitleg: 'daarna €9,95 per maand · bij de volledige service zit Slim erbij' },
+  prijs: { bedrag: 'Gratis', per: 'het eerste halfjaar', uitleg: 'daarna €9,95 per maand, maandelijks opzegbaar · bij de volledige service zit Slim erbij' },
   knop: 'Probeer Slim',
   watTitel: 'Wat Slim voor je doet', watSub: 'Tik op een kaart en zie hoe het eruitziet.', kijk: 'Bekijk een voorbeeld', vb: 'Voorbeeld',
   functies: [
@@ -100,7 +101,8 @@ const T = en ? {
   los: [['Alleen Slim', 'Eerste halfjaar gratis', 'Daarna €9,95 per maand. Ook zonder Moneybird.', 'Probeer Slim →', AANMELDEN], ['Volledige service', '€95 per maand', 'Je boekhouding, btw-aangiftes en jaarcijfers, met Slim erbij.', 'Meer over de volledige service →', '/boekhouding-eenmanszaak']],
   stap: 'Stap 1 van 2', aanTitel: 'Probeer Slim',
   aanSub: 'Vul je basisgegevens in. In stap 2 koppel je Moneybird of stel je je facturen in. Binnen 24 uur krijg je een WhatsApp-bericht om te starten.',
-  aanVink: ['Eerste halfjaar gratis, daarna €9,95 per maand', 'Ook zonder Moneybird', 'Je zit nergens aan vast'],
+  aanVink: ['Eerste halfjaar gratis, daarna €9,95 per maand', 'Twee weken voor het einde krijg je een seintje', 'Maandelijks opzegbaar', 'Ook zonder Moneybird'],
+  akkoord: ['Met Naar stap 2 ga je akkoord met de', 'algemene voorwaarden', ''],
   voornaam: 'Voornaam', achternaam: 'Achternaam', bedrijf: 'Bedrijfsnaam', email: 'E-mailadres', emailPh: 'je@email.nl',
   tel: 'Mobiel nummer met WhatsApp', telPh: '6 12345678', telUitleg: 'Hierop koppelen we Slim.', land: 'Landcode', mb: 'Werk je al met Moneybird?', mbJa: 'Ja', mbNee: 'Nee',
   verder: 'Naar stap 2', wacht: 'Even geduld...',
@@ -108,7 +110,7 @@ const T = en ? {
   stap2: '/slim-chatbot-instellingen/',
   faqTitel: 'Veelgestelde vragen',
   faq: [
-    ['Wat kost Slim?', 'Bij de volledige service zit Slim erbij. Gebruik je alleen Slim, dan is het eerste halfjaar gratis en daarna €9,95 per maand. Je zit nergens aan vast.'],
+    ['Wat kost Slim?', 'Bij de volledige service zit Slim erbij. Gebruik je alleen Slim, dan is het eerste halfjaar gratis. Twee weken voor het einde krijg je een bericht van Slim. Gebruik je Slim nog, dan loopt het daarna door voor €9,95 per maand, maandelijks opzegbaar. Heb je Slim de laatste 30 dagen niet gebruikt, dan stopt het vanzelf en krijg je geen factuur.'],
     ['Heb ik Moneybird nodig?', 'Nee, Slim werkt ook zonder Moneybird. Je facturen en offertes komen dan in een eigen overzicht. Met Moneybird zet Slim alles direct in je administratie.'],
     ['Verstuurt Slim zomaar facturen?', 'Nee. Slim laat je altijd eerst de factuur zien. Pas als je op versturen tikt, gaat hij de deur uit. Herinneringen gaan ook pas na jouw akkoord.'],
     ['Kan Slim ook spraakberichten aan?', 'Ja. Spreek je factuur of vraag in, Slim zet het om in tekst en gaat ermee aan de slag.'],
@@ -185,6 +187,7 @@ const golf = [4,9,6,12,8,14,7,11,5,13,9,6,10,4,8,12,6,9];
         <input type="hidden" name="form-name" value="slim-chatbot-basisgegevens">
         <input type="hidden" name="taal" value={taal}>
         <input type="hidden" name="telefoon" id="slim-telefoon">
+        <input type="hidden" name="voorwaarden" value="akkoord via knop stap 1, versie 2026-12-06">
         <p style="display:none"><label>Laat dit leeg: <input name="bot-field"></label></p>
         <div class="rij"><label>{T.voornaam}<input name="voornaam" type="text" required autocomplete="given-name"></label>
           <label>{T.achternaam}<input name="achternaam" type="text" required autocomplete="family-name"></label></div>
@@ -202,6 +205,7 @@ const golf = [4,9,6,12,8,14,7,11,5,13,9,6,10,4,8,12,6,9];
           </div>
         </fieldset>
         <button class="knop vol" type="submit">{T.verder}</button>
+        <p class="akkoord">{T.akkoord[0]} <a href="/algemene-voorwaarden#slim" target="_blank" rel="noopener">{T.akkoord[1]}</a>{T.akkoord[2] ? ' ' + T.akkoord[2] : '.'}</p>
         <p class="fout" id="slim-fout" hidden>{T.fout}</p>
       </form>
     </div>
