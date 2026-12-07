@@ -18,6 +18,8 @@ faq:
   - q: "What if I genuinely started working for my BV during the year?"
     a: "A shorter actual working period can be relevant to the salary assessment. Any lower amount must fit the customary salary rules and be supported."
 kort: ["You can outsource DGA payroll separately from your bookkeeping.", "A midyear handover must identify who checks and corrects the months before the transfer.", "Starting payroll later does not by itself justify a lower annual salary."]
+klikken: 0
+klikkenBijgewerkt: 2026-12-07
 status: live
 image: /blog/img/dga-salary-2026-separate-payroll-midyear-start.png
 ---

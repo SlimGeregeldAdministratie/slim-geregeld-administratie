@@ -18,6 +18,8 @@ faq:
   - q: "Wat als ik echt pas halverwege het jaar voor mijn BV ben gaan werken?"
     a: "Een kortere werkperiode kan meetellen bij de beoordeling van het gebruikelijk loon. Een lager bedrag moet passen binnen de regels en worden onderbouwd."
 kort: ["Je kunt de DGA-loonadministratie los uitbesteden van je boekhouding.", "Bij een overdracht halverwege het jaar moet duidelijk zijn wie eerdere maanden controleert en corrigeert.", "Een latere start van de loonverwerking is op zichzelf geen reden voor een lager jaarsalaris."]
+klikken: 0
+klikkenBijgewerkt: 2026-12-07
 status: live
 image: /blog/img/dga-loon-2026-losse-loonadministratie.png
 ---
