@@ -104,6 +104,8 @@
   var form=document.getElementById('vraagform');
   var melding=document.getElementById('v-melding');
   var knop=document.getElementById('v-verstuur');
+  // Tijd sinds het laden: n8n weigert een verzending binnen 3 seconden (bots vullen alles in één keer in).
+  var geladen=Date.now();
 
   // Onderwerp alvast goed zetten vanaf de DJTT- en verlengingspagina (?over=djft).
   var over=document.getElementById('v-over');
@@ -165,9 +167,13 @@
         via:via,
         landing:bron.landing,
         gclid:bron.gclid,
-        website2:document.getElementById('v-website2').value
+        website2:document.getElementById('v-website2').value,
+        ms:Date.now()-geladen
       })});
       if(!r.ok)throw new Error('status '+r.status);
+      // n8n zegt of de vraag echt is binnengekomen (telt) of als spam is tegengehouden. Alleen een echte vraag
+      // gaat als conversie naar GTM, GA4 en Google Ads. De bezoeker ziet in beide gevallen dezelfde melding.
+      var uitslag={};try{uitslag=await r.json();}catch(e){}
       var verstuurdOver=over.value;
       form.reset();
       gevondenBlok.classList.add('verborgen');
@@ -175,8 +181,10 @@
       melding.textContent='Sent. I read every message myself and you will have an answer within one working day, usually sooner.';
       melding.className='melding ok';
       knop.disabled=false;knop.textContent='Send your question →';
-      window.dataLayer=window.dataLayer||[];
-      window.dataLayer.push({event:'daft_vraag_verstuurd',aanbod:verstuurdOver});
+      if(uitslag.telt===true){
+        window.dataLayer=window.dataLayer||[];
+        window.dataLayer.push({event:'daft_vraag_verstuurd',aanbod:verstuurdOver});
+      }
     }catch(err){
       melding.textContent='Sending failed. Please email kyle@slim-geregeld.nl directly and you will get the same fast reply.';
       melding.className='melding fout';
