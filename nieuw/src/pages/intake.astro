@@ -167,6 +167,8 @@ const radio = (naam: string, opties: string[], verplicht = true) => ({ naam, opt
             <label class="keuze"><input type="radio" name="transferMethod" value="Ik verzamel de gegevens zelf en mail ze naar intake.slimgeregeld@gmail.com"> Ik verzamel de gegevens zelf en mail ze naar intake.slimgeregeld@gmail.com</label>
             <label class="keuze"><input type="radio" name="transferMethod" value="Ik heb geen bestaande boekhoudprogramma"> Ik heb toch geen bestaand boekhoudprogramma</label>
           </div>
+          <div class="veld" id="toch-geen" hidden><label for="opmerking">Je noemde net <span id="toch-geen-programma">een boekhoudprogramma</span>. Wat staat daar in?
+            <span class="bij">Bijvoorbeeld: niets, alleen een paar maanden, of ik heb het nooit echt gebruikt.</span></label><textarea id="opmerking" name="opmerking" rows="2"></textarea></div>
         </fieldset>
 
         <!-- 7. Toegang geven -->
@@ -286,6 +288,12 @@ const radio = (naam: string, opties: string[], verplicht = true) => ({ naam, opt
     document.getElementById('akkoord-veld').value = akkoord.checked ? 'ja' : '';
     var kor = waarde('invoicingMethodUsual') === 'In verband met de KOR, 0% btw';
     document.getElementById('kvk-blok').hidden = kor;
+    // Een programma genoemd in stap 1 maar in stap 6 "toch geen": vraag kort wat erin staat.
+    var bkNu = waarde('currentBookkeeping');
+    var tochGeen = !!bkNu && bkNu !== 'Nee' && bkNu !== 'Moneybird' && waarde('transferMethod') === 'Ik heb geen bestaande boekhoudprogramma';
+    var tgBlok = document.getElementById('toch-geen'), tgVeld = document.getElementById('opmerking');
+    tgBlok.hidden = !tochGeen; tgVeld.required = tochGeen; if (!tochGeen) tgVeld.value = '';
+    document.getElementById('toch-geen-programma').textContent = bkNu === 'Anders…' ? 'een boekhoudprogramma' : bkNu;
     // Het omzetbelastingnummer staat in stap 2 of 3, afhankelijk van de route; houd ze gelijk.
     var o3 = document.getElementById('vatNumber3'), o2 = document.getElementById('vatNumber');
     if (o3.value && !o2.value) o2.value = o3.value; else if (o2.value && !o3.value) o3.value = o2.value;
