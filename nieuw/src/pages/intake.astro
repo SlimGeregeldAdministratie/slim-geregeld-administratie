@@ -96,6 +96,8 @@ const radio = (naam: string, opties: string[], verplicht = true) => ({ naam, opt
             <div class="veld"><label for="kvkNumber">KVK-nummer</label><input id="kvkNumber" name="kvkNumber" type="text" inputmode="numeric" required></div>
             <div class="veld"><label for="btwNumber">Btw-nummer</label><input id="btwNumber" name="btwNumber" type="text" required></div>
           </div>
+          <div class="veld"><label for="vatNumber3">Je omzetbelastingnummer
+            <span class="bij">Een ander nummer dan je btw-nummer. Te vinden in Mijn Belastingdienst Zakelijk, onder Omzetbelasting, Overzicht aangiften (rechtsboven). Het staat nooit op een factuur.</span></label><input id="vatNumber3" data-zelfde="vatNumber" type="text" required></div>
           <div class="veld"><label for="businessIban">Zakelijke IBAN</label><input id="businessIban" name="businessIban" type="text" required autocomplete="off"></div>
           <div class="veld"><label>Je standaard betalingstermijn</label>
             {['7 dagen', '14 dagen', '30 dagen', '60 dagen', anders].map((o, i) => <label class="keuze"><input type="radio" name="paymentTerm" value={o} required={i === 0}> {o}</label>)}
@@ -165,6 +167,8 @@ const radio = (naam: string, opties: string[], verplicht = true) => ({ naam, opt
             <label class="keuze"><input type="radio" name="transferMethod" value="Ik verzamel de gegevens zelf en mail ze naar intake.slimgeregeld@gmail.com"> Ik verzamel de gegevens zelf en mail ze naar intake.slimgeregeld@gmail.com</label>
             <label class="keuze"><input type="radio" name="transferMethod" value="Ik heb geen bestaande boekhoudprogramma"> Ik heb toch geen bestaand boekhoudprogramma</label>
           </div>
+          <div class="veld" id="toch-geen" hidden><label for="opmerking">Je noemde net <span id="toch-geen-programma">een boekhoudprogramma</span>. Wat staat daar in?
+            <span class="bij">Bijvoorbeeld: niets, alleen een paar maanden, of ik heb het nooit echt gebruikt.</span></label><textarea id="opmerking" name="opmerking" rows="2"></textarea></div>
         </fieldset>
 
         <!-- 7. Toegang geven -->
@@ -284,6 +288,15 @@ const radio = (naam: string, opties: string[], verplicht = true) => ({ naam, opt
     document.getElementById('akkoord-veld').value = akkoord.checked ? 'ja' : '';
     var kor = waarde('invoicingMethodUsual') === 'In verband met de KOR, 0% btw';
     document.getElementById('kvk-blok').hidden = kor;
+    // Een programma genoemd in stap 1 maar in stap 6 "toch geen": vraag kort wat erin staat.
+    var bkNu = waarde('currentBookkeeping');
+    var tochGeen = !!bkNu && bkNu !== 'Nee' && bkNu !== 'Moneybird' && waarde('transferMethod') === 'Ik heb geen bestaande boekhoudprogramma';
+    var tgBlok = document.getElementById('toch-geen'), tgVeld = document.getElementById('opmerking');
+    tgBlok.hidden = !tochGeen; tgVeld.required = tochGeen; if (!tochGeen) tgVeld.value = '';
+    document.getElementById('toch-geen-programma').textContent = bkNu === 'Anders…' ? 'een boekhoudprogramma' : bkNu;
+    // Het omzetbelastingnummer staat in stap 2 of 3, afhankelijk van de route; houd ze gelijk.
+    var o3 = document.getElementById('vatNumber3'), o2 = document.getElementById('vatNumber');
+    if (o3.value && !o2.value) o2.value = o3.value; else if (o2.value && !o3.value) o3.value = o2.value;
     if (waarde('currentBookkeeping') === 'Nee') {
       var g = form.querySelector('input[name="transferMethod"][value="Ik heb geen bestaande boekhoudprogramma"]'); if (g) g.checked = true;
     }
@@ -355,6 +368,8 @@ const radio = (naam: string, opties: string[], verplicht = true) => ({ naam, opt
       var w = el.type === 'radio' ? waarde(n) : el.value;
       data.append(n, inRoute ? w : '');
     });
+    // Wie nooit factureerde slaat stap 2 over: stuur dan het nummer uit stap 3 mee.
+    if (r.indexOf('2') < 0 && r.indexOf('3') > -1) data.set('vatNumber', document.getElementById('vatNumber3').value);
     verstuur.disabled = true; verstuur.textContent = 'Bezig...';
     try {
       var res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() });
