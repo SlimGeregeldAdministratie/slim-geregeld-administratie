@@ -80,7 +80,7 @@ const graaf = [...metKyle(taal),
                   <div class="carrousel" tabindex="0">
                     {m.paginas.map((q: string, i: number) => <figure><img src={q} alt={m.tekstPerPagina[i]} loading="lazy" decoding="async"><figcaption>{L.dia(i + 1, m.paginas.length)}<span class="visually-hidden">: {m.tekstPerPagina[i]}</span></figcaption></figure>)}
                   </div>
-                  <p class="carrousel-pdf"><a href={m.pdf} download>{L.pdf}</a></p>
+                  {m.download === true && m.pdf && <p class="carrousel-pdf"><a href={m.pdf} download>{L.pdf}</a></p>}
                 </section>
               )}
               {m?.type === 'video' && (yt
