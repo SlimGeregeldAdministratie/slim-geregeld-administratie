@@ -86,6 +86,13 @@ http://slim-geregeld.nl/*       https://slim-geregeld.nl/:splat   301!
 # DAFT-planner (26-11 tot 28-11-2026) weggehaald; terug naar de DAFT-pagina.
 /en/daft-planner    /daft/    301
 /en/daft-planner/   /daft/    301
+# Checklist DAFT eerste zes maanden (26-11 tot 29-11-2026) weggehaald.
+/downloads/daft-start-checklist     /daft/    301
+/downloads/daft-start-checklist/    /daft/    301
+/en/downloads/daft-first-six-months-checklist     /daft/    301
+/en/downloads/daft-first-six-months-checklist/    /daft/    301
+/downloads/daft-start-checklist-en.pdf    /daft/    301
+/downloads/daft-start-checklist-nl.pdf    /daft/    301
 
 # Geen catch-all naar /index.html: een onbekende URL krijgt dist/404.html met
 # een echte status 404 (Netlify doet dat vanzelf).
