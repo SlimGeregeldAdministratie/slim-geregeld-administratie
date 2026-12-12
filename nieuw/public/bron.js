@@ -8,7 +8,11 @@
  * - Anders een verwijzing ('ref-google', 'ref-chatgpt', 'ref-linkedin', ...),
  *   uit de referrer of utm_source, alleen als er nog niets bewaard staat.
  * - Alleen een label en de landingspagina, geen ID. De gclid (advertentie-ID)
- *   wordt alleen bewaard als de bezoeker cookies heeft geaccepteerd.
+ *   wordt alleen bewaard als de bezoeker cookies heeft geaccepteerd. Accepteert
+ *   iemand pas op de landingspagina (de banner verschijnt na de klik), dan houdt
+ *   dit script de gclid tot die keuze alleen in het geheugen (geen opslag) en
+ *   bewaart hem na 'Accepteren' alsnog. consent.js meldt de keuze met het
+ *   window-event 'sg-consent'.
  * - window.sgBron() geeft { via, landing, gclid } terug (of {}).
  */
 (function () {
@@ -53,6 +57,7 @@
   }
 
   var oud = lees();
+  var wachtend = '';
   try {
     var p = new URLSearchParams(location.search);
     var via = (p.get('via') || '').toLowerCase();
@@ -73,10 +78,23 @@
     if (nieuw && nieuw.via && (nieuw.via.indexOf('ref-') !== 0 || !oud)) {
       nieuw.landing = location.pathname;
       if (gclid && toestemming()) nieuw.gclid = gclid.slice(0, 200);
+      else if (gclid) wachtend = gclid.slice(0, 200);
       bewaar(nieuw);
       oud = nieuw;
     }
   } catch (e) {}
+
+  // Toestemming gegeven op deze pagina: de gclid van deze klik alsnog bewaren.
+  window.addEventListener('sg-consent', function (e) {
+    if (!wachtend || !e || !e.detail || e.detail.v !== 'ja') return;
+    var b = lees();
+    if (b && b.via) {
+      b.gclid = wachtend;
+      bewaar(b);
+      oud = b;
+    }
+    wachtend = '';
+  });
 
   window.sgBron = function () {
     var b = oud || {};
