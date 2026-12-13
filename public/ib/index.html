@@ -513,6 +513,21 @@
         <p class="goed verborgen" id="prijs_klant"></p>
         <p class="hint" id="prijs_hint" style="margin-top:.5rem"></p>
       </div>
+      <div class="veld" id="al_aangifte_veld">
+        <span class="vraag">Heb je over <span class="j">dit jaar</span> zelf al aangifte gedaan? <span class="verplicht">*</span>
+          <span class="bij">Of heeft iemand anders dat al voor je gedaan? Dan vervangt mijn aangifte die.</span></span>
+        <div class="opties">
+          <label class="keuze"><input type="radio" name="al_aangifte" value="ja" required><span class="titel">Ja</span></label>
+          <label class="keuze"><input type="radio" name="al_aangifte" value="nee"><span class="titel">Nee</span></label>
+        </div>
+        <div class="vervolg" data-als="al_aangifte=ja">
+          <div class="upload">
+            <label class="vraag" for="up_eigen_aangifte">Upload die aangifte <span class="verplicht">*</span>
+              <span class="bij">In Mijn Belastingdienst: Inkomstenbelasting, kies het jaar en daarna Aangifte bekijken of printen. Heb je er al een aanslag op gekregen, upload die dan ook.</span></label>
+            <input id="up_eigen_aangifte" type="file" data-vak="eigen_aangifte" multiple accept=".pdf,.jpg,.jpeg,.png" required>
+          </div>
+        </div>
+      </div>
       <div class="veld">
         <span class="vraag">Heb je van de Belastingdienst al een voorlopige aanslag of teruggave over dit jaar gekregen? <span class="verplicht">*</span>
           <span class="bij">Dat is een bedrag dat je elke maand betaalt of terugkrijgt.</span></span>
@@ -952,6 +967,10 @@
     'Heb je niets bij de hand? Zet hieronder de bedragen, dan kom ik erop terug.': 'Nothing at hand? Put the amounts below and I will come back to it.',
     'Bedragen': 'Amounts',
     '7. Afronden': '7. Finish',
+    'Heb je over': 'Did you already file a return for', 'zelf al aangifte gedaan?': 'yourself?',
+    'Of heeft iemand anders dat al voor je gedaan? Dan vervangt mijn aangifte die.': 'Or did someone else already file it for you? My return will then replace it.',
+    'Upload die aangifte': 'Upload that return',
+    'In Mijn Belastingdienst: Inkomstenbelasting, kies het jaar en daarna Aangifte bekijken of printen. Heb je er al een aanslag op gekregen, upload die dan ook.': 'In Mijn Belastingdienst: Inkomstenbelasting, choose the year, then view or print the return. If you already received an assessment for it, upload that too.',
     'Heb je van de Belastingdienst al een voorlopige aanslag of teruggave over dit jaar gekregen?': 'Did you already receive a provisional assessment or refund (voorlopige aanslag) from the tax office for this year?',
     'Dat is een bedrag dat je elke maand betaalt of terugkrijgt.': 'That is an amount you pay or receive every month.',
     'Brief van de voorlopige aanslag of teruggave': 'Letter about the provisional assessment or refund',
@@ -1240,6 +1259,12 @@
       var zien = gekozen(delen[0]).some(function(x){ return waarden.indexOf(x) >= 0; });
       el.classList.toggle('verborgen', !zien);
     });
+    // Kyle 10-12-2026: vragen of de klant al zelf aangifte deed. Over het vorige jaar pas vanaf 1 april, oudere jaren altijd.
+    (function(){
+      var vandaag = new Date(), y = Number(jaarSel.value);
+      var open = y < vandaag.getFullYear() - 1 || (y === vandaag.getFullYear() - 1 && vandaag.getMonth() >= 3);
+      document.getElementById('al_aangifte_veld').classList.toggle('verborgen', !open);
+    })();
     form.querySelectorAll('input,select,textarea').forEach(function(i){
       i.disabled = !!i.closest('.verborgen');
     });
