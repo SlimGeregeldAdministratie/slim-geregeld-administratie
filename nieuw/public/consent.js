@@ -117,6 +117,8 @@
   function kies(v) {
     bewaar(v);
     pasToe(v, 'banner');
+    // Voor bron.js: bewaart na 'ja' alsnog de gclid van de advertentieklik.
+    try { window.dispatchEvent(new CustomEvent('sg-consent', { detail: { v: v } })); } catch (e) {}
     var d = document.getElementById('sg-consent');
     if (d) d.parentNode.removeChild(d);
   }
