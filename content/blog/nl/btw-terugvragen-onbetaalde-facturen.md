@@ -20,6 +20,8 @@ faq:
   - q: "Kan ik btw terugvragen bij het kasstelsel?"
     a: "Nee. Bij het kasstelsel heb je de btw over de onbetaalde factuur nog niet afgedragen, dus is er geen btw over een oninbare vordering terug te vragen."
 kort: ["Je kunt btw terugvragen over het oninbare deel van een factuur.", "Een jaar na de afgesproken uiterste betaaldatum ontstaat het recht in ieder geval.", "Een betalingsregeling maakt een factuur niet vanzelf oninbaar."]
+klikken: 0
+klikkenBijgewerkt: 2026-12-14
 status: live
 image: /blog/img/btw-terugvragen-onbetaalde-facturen.png
 ---

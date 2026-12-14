@@ -20,6 +20,8 @@ faq:
   - q: "Does the opening balance sheet still have a purpose?"
     a: "Yes. It records the starting financial position and evidence of the investment, and remains relevant to renewal, an IND check, a change of residence purpose and often the bank."
 kort: ["For an American DAFT sole proprietor, the practical setup order is BSN, KVK, business bank account, then the capital deposit.", "Check the bank’s document requirements for American applicants before relying on an opening date.", "A first treaty application and a change of residence purpose have different evidence timing."]
+klikken: 0
+klikkenBijgewerkt: 2026-12-14
 status: live
 image: /blog/img/business-bank-account-netherlands-daft-order.png
 ---

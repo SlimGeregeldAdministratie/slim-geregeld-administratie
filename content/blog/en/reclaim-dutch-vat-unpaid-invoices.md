@@ -20,6 +20,8 @@ faq:
   - q: "Can I reclaim bad-debt VAT under cash accounting?"
     a: "No. Under cash accounting, VAT on the unpaid invoice has not yet been remitted, so there is no bad-debt VAT to recover."
 kort: ["Reclaim VAT on the uncollectible part, with the one-year point measured from the agreed final payment date.", "A payment arrangement alone does not establish that an invoice is uncollectible.", "Keep the outstanding invoice amount separate from the VAT contained in it."]
+klikken: 0
+klikkenBijgewerkt: 2026-12-14
 status: live
 image: /blog/img/reclaim-dutch-vat-unpaid-invoices.png
 ---
