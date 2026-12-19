@@ -227,6 +227,14 @@ const radio = (naam: string, opties: string[], verplicht = true) => ({ naam, opt
             <li>Je krijgt Slim, de WhatsApp-assistent: klanten toevoegen, facturen en offertes maken, bonnetjes verwerken, vragen stellen en direct contact met mij.</li>
             <li>Zelf koppel je daarna je bankrekening aan Moneybird en verifieer je je KVK. Je krijgt een korte video waarin precies staat hoe.</li>
           </ul>
+          <div class="veld"><label for="gevonden">Hoe heb je Slim Geregeld gevonden?<span class="bij">Zo weet ik waar ik mijn tijd het beste in kan steken.</span></label>
+            <select id="gevonden" name="gevonden" required>
+              <option value="">Kies...</option>
+              {[['Google', 'Via Google of een andere zoekmachine'], ['Google Bedrijfsprofiel', 'Via Google Maps'], ['AI-assistent', 'Via een AI-assistent zoals ChatGPT'], ['Moneybird', 'Via de expertpagina van Moneybird'], ['Via via', 'Via een vriend, familielid of collega'], ['LinkedIn', 'Via LinkedIn'], ['Instagram of Facebook', 'Via Instagram of Facebook'], ['Mail van ons', 'Via een mail van mij'], ['Slim', 'Ik gebruik Slim al'], ['Wil ik niet zeggen', 'Zeg ik liever niet'], [anders, 'Ergens anders']].map((o) => <option value={o[0]}>{o[1]}</option>)}
+            </select>
+            <input class="in-anders" type="text" name="gevondenOther" data-bij="gevonden" placeholder="Waar? Of via wie?">
+          </div>
+          <input type="hidden" name="via" id="bron-via"><input type="hidden" name="landing" id="bron-landing">
           <p class="hint" style="margin:0">Pas als je op "Verstuur" klikt, komen je gegevens bij mij binnen.</p>
         </fieldset>
 
@@ -359,6 +367,10 @@ const radio = (naam: string, opties: string[], verplicht = true) => ({ naam, opt
     bijwerken();
     var r = route();
     for (var i = 0; i < r.length; i++) { var el = eersteFout(stappen[r[i]]); if (el) { toon(r[i], false); return fout(el); } }
+    // Technische herkomst uit bron.js (?via=, verwijzer), naast wat de klant zelf invult.
+    var bron = (window.sgBron && window.sgBron()) || {};
+    document.getElementById('bron-via').value = bron.via || '';
+    document.getElementById('bron-landing').value = bron.landing || '';
     var data = new URLSearchParams();
     var gezien = {};
     form.querySelectorAll('[name]').forEach(function (el) {
