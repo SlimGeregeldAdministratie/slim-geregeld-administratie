@@ -266,6 +266,14 @@ const keuze = (naam: string, opties: [string, string][], verplicht = true) => ({
           </ul>
           <div class="in-info" id="slot-plan" hidden><b>The Compliance Plan</b><p>Your bookkeeping and VAT returns, your Dutch income tax return, a quarterly equity check and the signed statement for your renewal. EUR 79 a month when it is quiet, EUR 149 when you are busier. Two things I send you once we start: an authorisation to file on your behalf, and a request for a copy of your ID.</p></div>
           <div class="in-info" id="slot-boek" hidden><b>Bookkeeping, EUR 95 a month</b><p>Your bookkeeping in Moneybird, quarterly VAT returns and your annual figures. Your income tax return is separate. Two things I send you once we start: an authorisation to file on your behalf, and a request for a copy of your ID.</p></div>
+          <div class="veld"><label for="gevonden">How did you find Slim Geregeld?<span class="bij">It tells me where my time is best spent.</span></label>
+            <select id="gevonden" name="gevonden" required>
+              <option value="">Choose...</option>
+              {[['Google', 'Google or another search engine'], ['Google Bedrijfsprofiel', 'Google Maps'], ['AI-assistent', 'An AI assistant like ChatGPT'], ['Moneybird', 'The Moneybird expert page'], ['Via via', 'A friend, family member or colleague'], ['Adviseur', 'My immigration lawyer or adviser'], ['Reddit', 'Reddit'], ['Facebookgroep', 'A Facebook group for expats'], ['LinkedIn', 'LinkedIn'], ['Mail van ons', 'An email from me'], ['Slim', 'I already use Slim'], ['Wil ik niet zeggen', 'Rather not say'], [anders, 'Somewhere else']].map((o) => <option value={o[0]}>{o[1]}</option>)}
+            </select>
+            <input class="in-anders" type="text" name="gevondenOther" data-bij="gevonden" placeholder="Where? Or through whom?">
+          </div>
+          <input type="hidden" name="via" id="bron-via"><input type="hidden" name="landing" id="bron-landing">
           <p class="hint" style="margin:0">Your details reach me only when you click "Send".</p>
         </fieldset>
 
@@ -423,6 +431,10 @@ const keuze = (naam: string, opties: [string, string][], verplicht = true) => ({
     bijwerken();
     var r = route();
     for (var i = 0; i < r.length; i++) { var el = eersteFout(stappen[r[i]]); if (el) { toon(r[i], false); return fout(el); } }
+    // Technical origin from bron.js (?via=, referrer), next to what the client chose.
+    var bron = (window.sgBron && window.sgBron()) || {};
+    document.getElementById('bron-via').value = bron.via || '';
+    document.getElementById('bron-landing').value = bron.landing || '';
     var data = new FormData(), gezien = {}, totaal = 0;
     form.querySelectorAll('[name]').forEach(function (el) {
       var n = el.name; if (gezien[n]) return; gezien[n] = 1;
