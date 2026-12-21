@@ -36,7 +36,7 @@ const faq = [
       <div>
         <span class="tag">Boekhouder voor zzp'ers en kleine bv's</span>
         <h1>Je administratie op orde. Elk kwartaal, zonder gedoe.</h1>
-        <p class="sub">Slim Geregeld Administratie doet je btw-aangiftes, jaarcijfers en inkomstenbelasting, met één vaste boekhouder in Moneybird. Vanuit de Zaanstreek, voor heel Nederland. Bonnetjes stuur je gewoon via WhatsApp.</p>
+        <p class="sub">Btw-aangiftes, jaarcijfers en je inkomstenbelasting, gedaan door een vaste boekhouder in Moneybird. Bonnetjes stuur je gewoon via WhatsApp.</p>
         <p class="prijsregel"><b>€95</b><s>€125</s><span>per maand, excl. btw</span><span class="pr-uit">eenmanszaak, volledige service</span></p>
         <div class="knoppen"><a class="knop vol" href="#contact">Kennismaken</a><a class="knop leeg" href={WA} target="_blank" rel="noopener">Stuur een WhatsApp</a></div>
         <div class="bewijs">
@@ -46,8 +46,8 @@ const faq = [
         </div>
       </div>
       <figure class="herofoto">
-        <img src="/img/kyle-2.jpg" alt="Kyle Bouwmeester aan de telefoon met een klant" width="933" height="1400" fetchpriority="high">
-        <figcaption><img src="/img/kyle-profiel.jpg" alt="" width="40" height="40"><span><b>Kyle Bouwmeester</b>jouw vaste boekhouder</span></figcaption>
+        <picture><source type="image/webp" srcset="/img/kyle-2-480.webp 480w, /img/kyle-2-933.webp 933w" sizes="(max-width: 860px) 100vw, 520px"><img src="/img/kyle-2.jpg" alt="Kyle Bouwmeester aan de telefoon met een klant" width="933" height="1400" fetchpriority="high"></picture>
+        <figcaption><picture><source type="image/webp" srcset="/img/kyle-profiel-80.webp"><img src="/img/kyle-profiel-80.jpg" alt="" width="40" height="40"></picture><span><b>Kyle Bouwmeester</b>jouw vaste boekhouder</span></figcaption>
       </figure>
     </div>
   </section>
@@ -163,7 +163,8 @@ const faq = [
 .bewijs b{color:var(--inkt)}
 .bewijs .ster{color:#f5a524;letter-spacing:1px;font-size:.72rem}
 .herofoto{position:relative;border-radius:var(--r-groot);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--schaduw)}
-.herofoto>img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.herofoto>picture{display:contents}
+.herofoto>picture>img,.herofoto>img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .herofoto figcaption{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:14px;padding:8px 14px 8px 8px;font-size:.8rem;color:var(--grijs)}
 .herofoto figcaption img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .herofoto figcaption b{display:block;color:var(--inkt);font-size:.9rem}
