@@ -6,7 +6,7 @@ const en = taal === 'en';
 ---
 {en ? (
 <div class="prijzen">
-  <div class="pk hl"><span class="badge">Most chosen</span><h3>Full service</h3><div class="bedrag">€95<s>€125</s></div><small>a month, eenmanszaak or VOF</small>
+  <div class="pk hl"><span class="badge">Most chosen</span><h3>Full service</h3><div class="bedrag">€95<s><span class="visually-hidden">was </span>€125</s></div><small>a month, eenmanszaak or VOF</small>
     <ul><li>Bookkeeping in Moneybird</li><li>VAT return every quarter</li><li>Annual figures, ready for your tax return</li><li>Questions in between, by WhatsApp or email</li><li>Slim on WhatsApp</li></ul><a class="knop vol" href={knopVolledig}>Make the switch</a></div>
   <div class="pk"><h3>Income tax return</h3><div class="bedrag">€245</div><small>€395 with your tax partner</small>
     <ul><li>Full Dutch income tax return</li><li>Deductions checked</li><li>Draft first, for you to review</li><li>Filed by me</li><li>M form for the year you moved</li><li>Client? 15% off</li></ul><a class="knop leeg" href="/en/income-tax-return/">Get your return done</a></div>
@@ -15,7 +15,7 @@ const en = taal === 'en';
 </div>
 ) : (
 <div class="prijzen">
-  <div class="pk hl"><span class="badge">Meest gekozen</span><h3>Volledige service</h3><div class="bedrag">€95<s>€125</s></div><small>per maand, eenmanszaak of vof</small>
+  <div class="pk hl"><span class="badge">Meest gekozen</span><h3>Volledige service</h3><div class="bedrag">€95<s><span class="visually-hidden">was </span>€125</s></div><small>per maand, eenmanszaak of vof</small>
     <ul><li>Boekhouding in Moneybird</li><li>Btw-aangifte elk kwartaal</li><li>Jaarcijfers, klaar voor je aangifte IB</li><li>Vragen tussendoor, via WhatsApp of mail</li><li>Slim op WhatsApp</li></ul><a class="knop vol" href={knopVolledig}>Plan je overstap</a></div>
   <div class="pk"><h3>Aangifte IB</h3><div class="bedrag">€245</div><small>€395 met fiscale partner</small>
     <ul><li>Volledige aangifte inkomstenbelasting</li><li>Aftrekposten nagelopen</li><li>Concept eerst ter controle</li><li>Ingediend door mij</li><li>Klant? 15% korting</li></ul><a class="knop leeg" href="/aangifte-inkomstenbelasting">Aangifte laten doen</a></div>
