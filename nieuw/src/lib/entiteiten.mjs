@@ -4,6 +4,8 @@
 // worden bijgewerkt) gebruikt dezelfde @id's en dezelfde velden, zodat Google en
 // AI-zoekmachines alles als één organisatie met één eigenaar zien.
 // Wijzig gegevens als telefoon, adres of profielen alleen hier.
+import reviewsData from '../data/reviews.json' with { type: 'json' };
+
 export const B = 'https://slim-geregeld.nl';
 
 export const PROFIELEN = {
@@ -23,6 +25,14 @@ export const AUTEURPADEN = {
 
 const pad = (p) => B + p.split('/').map(encodeURIComponent).join('/');
 
+// Eén dienst met een vaste prijs in euro, exclusief btw.
+function aanbod(naam, bedrag, { maand = false, vanaf = false, url = B + '/tarieven/' } = {}) {
+  const prijs = { '@type': maand ? 'UnitPriceSpecification' : 'PriceSpecification', priceCurrency: 'EUR', valueAddedTaxIncluded: false };
+  if (vanaf) prijs.minPrice = bedrag; else prijs.price = bedrag;
+  if (maand) { prijs.unitCode = 'MON'; prijs.unitText = 'per maand'; }
+  return { '@type': 'Offer', url, priceCurrency: 'EUR', ...(vanaf ? {} : { price: bedrag }), priceSpecification: prijs, itemOffered: { '@type': 'Service', name: naam } };
+}
+
 export const ORG = {
   '@type': ['AccountingService', 'ProfessionalService'], '@id': B + '/#org',
   name: 'Slim Geregeld Administratie', alternateName: 'Slim Geregeld', url: B + '/',
@@ -39,6 +49,23 @@ export const ORG = {
   vatID: 'NL004963420B24',
   founder: { '@id': B + '/#kyle' },
   sameAs: [PROFIELEN.bedrijfLinkedin, PROFIELEN.moneybird, PROFIELEN.google, PROFIELEN.instagram, PROFIELEN.youtube],
+  // Google-score uit reviews.json (maandelijks bijgewerkt door n8n), dezelfde
+  // cijfers die zichtbaar op de site staan.
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: reviewsData.google.score.replace(',', '.'), reviewCount: reviewsData.google.aantal, bestRating: 5, worstRating: 1 },
+  priceRange: '€95 per maand tot €695 per jaar, excl. btw',
+  // Vaste prijzen zoals op /tarieven/ en /daft/ (excl. btw).
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog', name: 'Tarieven Slim Geregeld Administratie', url: B + '/tarieven/',
+    itemListElement: [
+      aanbod('Volledige service boekhouding eenmanszaak of vof', 95, { maand: true }),
+      aanbod('Aangifte inkomstenbelasting', 245),
+      aanbod('Aangifte inkomstenbelasting met fiscale partner', 395),
+      aanbod('Financieel jaaroverzicht tot 250 banktransacties per jaar', 395),
+      aanbod('Financieel jaaroverzicht tot 600 banktransacties per jaar', 695),
+      aanbod('Jaarrekening en vennootschapsbelasting voor een bv', 595, { vanaf: true }),
+      aanbod('Getekende openingsbalans voor DAFT (IND-formulier 7524)', 495, { vanaf: true, url: B + '/daft/' }),
+    ],
+  },
 };
 
 const BECON = {
