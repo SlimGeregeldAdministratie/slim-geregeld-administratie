@@ -120,6 +120,7 @@ const inhoud = {
 export default defineConfig({
   site: 'https://slim-geregeld.nl',
   trailingSlash: 'ignore',
-  build: { format: 'directory' },
+  // Alle css inline: geen blokkerende stylesheet-verzoeken voor de eerste weergave (SEO-scan B4).
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [inhoud],
 });
