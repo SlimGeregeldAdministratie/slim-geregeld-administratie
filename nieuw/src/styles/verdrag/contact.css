@@ -38,7 +38,7 @@
 .v-contact .melding.fout{display:block;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c}
 .v-contact .zij{display:grid;gap:1.1rem}
 .v-contact .kaart{background:var(--bg-zacht);border:1px solid var(--rand);border-radius:var(--r-groot);padding:1.4rem 1.4rem}
-.v-contact .kaart h3{font-size:.98rem;font-weight:750;margin-bottom:.4rem}
+.v-contact .kaart h3,.v-contact .kaart .h3-maat{font-size:.98rem;font-weight:750;margin-bottom:.4rem;letter-spacing:-.01em;line-height:inherit}
 .v-contact .kaart p{font-size:.92rem}
 .v-contact .kaart a{font-weight:600}
 .v-contact .wie{display:flex;gap:1rem;align-items:center}
