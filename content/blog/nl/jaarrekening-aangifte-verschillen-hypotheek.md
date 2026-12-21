@@ -18,6 +18,8 @@ faq:
   - q: "Moet ik mijn jaarrekening aanpassen zodat die gelijk is aan mijn aangifte?"
     a: "Pas geen bedrag aan om de stukken alleen gelijk te laten lijken. Controleer eerst de verwerking, corrigeer fouten en verklaar eventuele geldige verschillen."
 kort: ["Laat je jaarrekening en aangifte aansluiten voordat je een hypotheek aanvraagt.", "Leg ook kleine verschillen schriftelijk uit.", "Corrigeer fouten en verklaar verschillen die terecht zijn."]
+klikken: 0
+klikkenBijgewerkt: 2026-12-21
 status: live
 image: /blog/img/jaarrekening-aangifte-verschillen-hypotheek.png
 ---

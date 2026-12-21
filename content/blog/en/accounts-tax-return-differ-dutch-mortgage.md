@@ -18,6 +18,8 @@ faq:
   - q: "Should I change my accounts just to match the return?"
     a: "Do not change a figure solely to make the documents agree. Establish the correct treatment first, then correct any error and explain any valid remaining difference."
 kort: ["Have your annual accounts and tax return reconciled before applying for a mortgage.", "Explain small differences in writing too.", "Correct errors; retain and explain valid differences in treatment."]
+klikken: 0
+klikkenBijgewerkt: 2026-12-21
 status: live
 image: /blog/img/accounts-tax-return-differ-dutch-mortgage.png
 ---
