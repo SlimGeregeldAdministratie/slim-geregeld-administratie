@@ -48,6 +48,7 @@ export const ORG = {
   identifier: { '@type': 'PropertyValue', propertyID: 'KVK', value: '92596991' },
   vatID: 'NL004963420B24',
   founder: { '@id': B + '/#kyle' },
+  foundingDate: '2025-01',
   sameAs: [PROFIELEN.bedrijfLinkedin, PROFIELEN.moneybird, PROFIELEN.google, PROFIELEN.instagram, PROFIELEN.youtube],
   // Google-score uit reviews.json (maandelijks bijgewerkt door n8n), dezelfde
   // cijfers die zichtbaar op de site staan.
