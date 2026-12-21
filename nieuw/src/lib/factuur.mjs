@@ -87,6 +87,10 @@ table{width:100%;border-collapse:collapse}
 .voet{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:8.2pt;margin-top:14px;break-inside:avoid}
 .regels tr,.totalen,.teksten{break-inside:avoid}
 .logo{max-height:18mm;max-width:60mm;object-fit:contain;display:block}
+.merk.metlogo{font-size:10pt!important;letter-spacing:0!important;line-height:1.3!important;margin-top:3mm}
+.vanrij{display:flex;flex-wrap:wrap;column-gap:4mm}.vanrij span{white-space:nowrap}
+body.vol .regels tbody td{padding-top:4px!important;padding-bottom:4px!important}
+body.vol .teksten{margin-top:10px}
 `,
   // 1 Helder: rustig en modern, één donkerblauwe accentkleur, dunne lijnen.
   1: `
@@ -98,6 +102,7 @@ body{font-family:"Inter","Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans
 .meta{display:flex;gap:28px;margin:11mm 0 7mm;padding:10px 0;border-top:1px solid #d9e2ec;border-bottom:1px solid #d9e2ec}
 .meta div{font-size:8.6pt;color:#52606d}.meta b{display:block;color:#1f2933;font-size:9.6pt}
 .aanblok{margin-bottom:7mm}.aanblok .lbl{font-size:8.2pt;color:#52606d;text-transform:uppercase;letter-spacing:.06em}
+.vol .meta{margin:7mm 0 5mm}.vol .aanblok{margin-bottom:5mm}
 .regels thead th{font-size:8.2pt;color:#52606d;font-weight:600;border-bottom:1.5px solid #0f2a4a;text-align:left}
 .regels thead th.r{text-align:right}
 .regels tbody td{border-bottom:1px solid #e4e7eb}
@@ -118,6 +123,7 @@ body{font-family:Georgia,"Times New Roman","Liberation Serif","DejaVu Serif",ser
 .meta td{padding:4px 8px;border-bottom:1px solid #bbb}.meta tr:last-child td{border-bottom:0}
 .meta td:first-child{color:#444;width:44%}
 .titel{font-size:20pt;font-weight:700;margin:0 0 6mm;letter-spacing:.01em}
+.vol .brief{margin:7mm 0 6mm}.vol .titel{margin-bottom:4mm}.vol .regels td{padding-top:4px;padding-bottom:4px}
 .regels{border:1px solid #111}
 .regels thead th{background:#ececec;font-weight:700;font-size:8.8pt;border-bottom:1px solid #111;text-align:left;padding:6px 8px}
 .regels thead th.r{text-align:right}
@@ -128,6 +134,7 @@ body{font-family:Georgia,"Times New Roman","Liberation Serif","DejaVu Serif",ser
 .totalen{border:1px solid #111;border-top:0;width:80mm;margin-top:0}
 .totalen td{padding:4px 8px}
 .totalen tr.eind td{background:#ececec;border-top:1px solid #111;font-weight:700;font-size:11pt;padding:6px 8px}
+.regels thead th{box-shadow:0 0 0 .5px #ececec}
 .voet{justify-content:center;border-top:1px solid #111;padding-top:8px;color:#333;font-size:8pt}
 `,
   // 3 Kleur: gekleurde kopbalk met witte tekst, afgerond totaalblok.
@@ -135,9 +142,10 @@ body{font-family:Georgia,"Times New Roman","Liberation Serif","DejaVu Serif",ser
 body{font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif}
 .blad{padding:0 0 16mm}
 .kop{background:#0f766e;color:#fff;padding:14mm 18mm 10mm;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
-.kop .logo{background:#fff;padding:6px;border-radius:6px;margin-bottom:8px}
+.kop .logo{background:#fff;padding:6px;border-radius:6px}
 .merk{font-size:15pt;font-weight:700}
 .vanregels{font-size:8.6pt;color:#ccfbf1;margin-top:3px}
+.vol .kop{padding:11mm 18mm 8mm}.vol .meta{margin:6mm 0 6mm}.vol .aanblok{margin-bottom:6mm}
 .titel{font-size:26pt;font-weight:800;text-align:right;line-height:1}
 .inhoud,.voet{padding:0 18mm}
 .meta{display:flex;gap:10px;margin:8mm 0 8mm}
@@ -147,9 +155,10 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif}
 .regels thead th.r{text-align:right}
 .regels td,.regels th{padding-left:10px;padding-right:10px}
 .regels td+td,.regels th+th{padding-left:10px}
-.regels tbody tr:nth-child(even) td{background:#f6fbfa}
+.regels thead th{box-shadow:0 0 0 .5px #0f766e}
+.regels tbody tr:nth-child(even) td{background:#f6fbfa;box-shadow:0 0 0 .5px #f6fbfa}
 .totalen{background:#f0fdfa;border-radius:10px;width:80mm;border-collapse:separate;border-spacing:0}
-.totalen td{padding:4px 14px}
+.totalen td{padding:4px 10px 4px 14px}
 .totalen tr:first-child td{padding-top:10px}
 .totalen tr.eind td{padding-bottom:10px}
 .totalen tr.eind td{color:#0f766e;font-weight:800;font-size:12pt;padding-top:7px;border-top:1px solid #99d6cf}
@@ -158,24 +167,29 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif}
   // 4 Zijbalk: donkere kolom links met je gegevens en de betaalinformatie.
   4: `
 body{font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif}
-.blad{padding:0;display:grid;grid-template-columns:64mm 1fr;min-height:297mm}
-.zij{background:#1e293b;color:#cbd5e1;padding:18mm 9mm 14mm;display:flex;flex-direction:column;gap:9mm;font-size:8.6pt;line-height:1.55}
-.zij .logo{background:#fff;padding:6px;border-radius:4px;max-width:46mm}
-.zij .merk{color:#fff;font-size:13pt;font-weight:700;line-height:1.25}
-.zij .vanregels{margin-top:5px}
+.blad{padding:0;display:grid;grid-template-columns:62mm 1fr;min-height:297mm}
+.zij{background:#1e293b;color:#cbd5e1;padding:18mm 8mm 14mm;overflow-wrap:break-word;display:flex;flex-direction:column;gap:9mm;font-size:8.6pt;line-height:1.55}
+.zij .logo{background:#fff;padding:6px;border-radius:4px;max-width:42mm}
+.zij .merk{color:#fff;font-size:12pt;font-weight:700;line-height:1.25}
+.zij .vanregels{margin-top:5px;font-size:8pt}
+.zij .nw{white-space:nowrap}
 .zij .lbl{color:#fbbf24;font-size:7.6pt;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:3px}
 .zij .meta div{margin-bottom:6px}.zij .meta b{display:block;color:#fff;font-size:9.6pt;font-weight:600}
 .zij .betaal{margin-top:auto}.zij .betaal span{display:block}
-.hoofd{padding:18mm 16mm 14mm 14mm;display:flex;flex-direction:column}
+.hoofd{padding:18mm 13mm 14mm 12mm;display:flex;flex-direction:column}
 .titel{font-size:30pt;font-weight:800;color:#1e293b;letter-spacing:-.02em;line-height:1;margin-bottom:10mm}
 .titel small{display:block;font-size:10pt;font-weight:600;color:#64748b;letter-spacing:0;margin-top:6px}
 .aanblok{margin-bottom:9mm}.aanblok .lbl{font-size:7.6pt;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.12em;margin-bottom:2px}
 .regels thead th{font-size:7.8pt;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid #1e293b;text-align:left}
 .regels thead th.r{text-align:right}
 .regels tbody td{border-bottom:1px solid #e2e8f0}
-.regels .oms{width:50%}
-.totalen{width:70mm}
-.totalen tr.eind td{background:#1e293b;color:#fff;font-weight:700;font-size:11pt;padding:8px 10px}
+.regels{font-size:9pt}
+.regels .oms{width:auto}
+.regels td+td,.regels th+th{padding-left:8px}
+.regels td:last-child,.regels th:last-child{padding-right:10px}
+.totalen{width:72mm}
+.totalen td{padding:3px 10px}
+.totalen tr.eind td{background:#1e293b;color:#fff;font-weight:700;font-size:11pt;padding:8px 10px;box-shadow:0 0 0 .5px #1e293b}
 .totalen tr.eind td.r{color:#fbbf24}
 `,
   // 5 Minimaal: grote letters, veel wit, alleen het totaal in kleur.
@@ -199,7 +213,8 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;c
 .totalen{font-variant-numeric:tabular-nums;width:76mm;margin-top:6mm}
 .totalen td{color:#52525b}
 .totalen tr.eind td{color:#18181b;font-weight:600;font-size:12pt;border-top:1px solid #18181b;padding-top:8px}
-.voet{color:#a1a1aa;font-size:7.8pt;justify-content:space-between}
+.voet{color:#a1a1aa;font-size:7.8pt}
+.vol .titel{font-size:34pt;margin:9mm 0 7mm}.vol .raster{margin-bottom:7mm}.vol .regels tbody td{padding:5px 0!important}
 `,
   // 6 Zacht: warme zandkleur, witte afgeronde vlakken, terracotta accent.
   6: `
@@ -207,24 +222,28 @@ body{font-family:"Avenir Next","Nunito","Trebuchet MS","Helvetica Neue",Arial,"D
 html{background:#f7efe6}
 .blad{padding:14mm 14mm 12mm;background:#f7efe6}
 .kaart{background:#fff;border-radius:14px;padding:9mm 10mm}
-.kop{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:6mm}
-.kop .logo{margin-bottom:6px}
+.kop{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:5mm}
 .merk{font-size:15pt;font-weight:700;color:#3d2c24}
 .vanregels{font-size:8.6pt;color:#8a6f62;margin-top:3px}
-.titel{font-size:22pt;font-weight:700;color:#b4552d;text-align:right}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6mm}
-.meta div{background:#fff;border-radius:999px;padding:6px 14px;font-size:8.4pt;color:#8a6f62}.meta b{color:#3d2c24;margin-left:5px;font-weight:600}
-.aanblok{margin-bottom:6mm;background:#fff;border-radius:14px;padding:6mm 10mm}.aanblok .lbl{font-size:8pt;font-weight:700;color:#b4552d;margin-bottom:2px}
+.titel{font-size:22pt;font-weight:700;color:#b4552d;text-align:right;line-height:1}
+.aanmeta{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;margin-bottom:5mm;padding:7mm 10mm}
+.aanblok .lbl,.meta .lbl{font-size:8pt;font-weight:700;color:#b4552d;margin-bottom:2px}
+.meta{border-collapse:collapse;width:auto}
+.meta td{padding:1px 0;font-size:9.2pt}
+.meta td:first-child{color:#8a6f62;padding-right:8mm}
+.meta td+td{text-align:right;font-weight:600;white-space:nowrap}
 .regels thead th{font-size:8.2pt;color:#8a6f62;font-weight:600;text-align:left;border-bottom:1.5px solid #f0e2d4}
 .regels thead th.r{text-align:right}
 .regels tbody td{border-bottom:1px solid #f5ece3}
 .regels tbody tr:last-child td{border-bottom:0}
+.regels td:last-child,.regels th:last-child{padding-right:12px}
 .totalen{width:78mm;border-collapse:separate;border-spacing:0}
 .totalen td{padding:4px 12px}
-.totalen tr.eind td{background:#b4552d;color:#fff;font-weight:700;font-size:11.5pt;padding:8px 12px}
+.totalen tr.eind td{background:#b4552d;color:#fff;font-weight:700;font-size:11.5pt;padding:8px 12px;box-shadow:0 0 0 .5px #b4552d}
 .totalen tr.eind td:first-child{border-radius:10px 0 0 10px}.totalen tr.eind td:last-child{border-radius:0 10px 10px 0}
 .teksten{margin-top:6mm}
 .voet{color:#8a6f62;justify-content:center;font-size:8pt}
+.vol .blad{padding:11mm 14mm 10mm}.vol .kaart{padding:7mm 9mm}.vol .aanmeta{padding:6mm 9mm;margin-bottom:4mm}.vol .kop{margin-bottom:4mm}.vol .teksten{margin-top:4mm}
 `,
 };
 
@@ -252,7 +271,12 @@ export function factuurHtml(data, sjabloon) {
   const logoSrc = licht ? van.logoLicht : van.logo;
   const logo = logoSrc && /^(https?:|data:image\/)/.test(logoSrc) ? '<img class="logo"' + (licht ? ' style="background:none;padding:0"' : '') + ' src="' + esc(logoSrc) + '" alt="">' : '';
   const titel = offerte ? t.offerte : t.factuur;
-  const merk = logo + '<div class="merk">' + esc(van.bedrijf || '') + '</div>';
+  const merk = logo + '<div class="merk' + (logo ? ' metlogo' : '') + '">' + esc(van.bedrijf || '') + '</div>';
+  // Adres en contact op één rij die alleen tussen de onderdelen afbreekt (Kleur en Zacht).
+  const vanRij = '<div class="vanregels vanrij">' + [[van.adres, [van.postcode, van.plaats].filter(Boolean).join(' ')].filter((x) => String(x || '').trim()).join(', '), van.email, van.tel, van.web].filter((x) => String(x || '').trim()).map((x) => '<span>' + esc(x) + '</span>').join('') + '</div>';
+  // Veel regels of lange teksten: compacter, zodat het op één A4 past.
+  const gewicht = tot.regels.reduce((n, r) => n + 1 + Math.floor(String(r.omschrijving).length / 60) * 0.7, 0) + (offerte ? 2 : 0) + (d.opmerking ? 1 : 0) + tot.tarieven.filter((x) => x.pct > 0).length * 0.4;
+  const vol = gewicht > 7;
   const metaItems = [[t.nummer, esc(d.nummer || '')], [t.datum, dag(d.datum)], [offerte ? t.geldig : t.verval, dag(offerte ? d.geldigTot : d.verval)]];
   const metaDivs = metaItems.map((m) => '<div>' + m[0] + '<b>' + m[1] + '</b></div>').join('');
   const meta = '<div class="meta">' + metaDivs + '</div>';
@@ -276,9 +300,9 @@ export function factuurHtml(data, sjabloon) {
     const metaTabel = '<table class="meta">' + metaItems.map((m) => '<tr><td>' + m[0] + '</td><td>' + m[1] + '</td></tr>').join('') + '</table>';
     blad = '<div class="inhoud"><div class="kop">' + merk + '<div class="vanregels">' + vanRegels.map(esc).join('<br>') + '</div></div><div class="brief">' + aanBlok + metaTabel + '</div><div class="titel">' + titel + '</div>' + boven + regels + totalen + onder + '</div>' + voet;
   } else if (nr === 3) {
-    blad = '<div class="kop"><div>' + merk + '<div class="vanregels">' + vanRegels.map(esc).join(' · ') + '</div></div><div class="titel">' + titel + '</div></div><div class="inhoud">' + meta + aanBlok + boven + regels + totalen + onder + '</div>' + voet;
+    blad = '<div class="kop"><div>' + merk + vanRij + '</div><div class="titel">' + titel + '</div></div><div class="inhoud">' + meta + aanBlok + boven + regels + totalen + onder + '</div>' + voet;
   } else if (nr === 4) {
-    const betaal = voetItems.slice(1).map((x) => '<span>' + esc(x) + '</span>').join('');
+    const betaal = [van.kvk ? t.kvk + ' ' + van.kvk : '', van.btw ? t.btwNr + ' ' + van.btw : ''].filter(Boolean).map((x) => '<span>' + esc(x) + '</span>').join('') + (van.iban ? '<span class="nw">' + t.iban + ' ' + esc(van.iban) + '</span>' + (van.tnv ? '<span>' + t.tnv + ' ' + esc(van.tnv) + '</span>' : '') : '');
     blad = '<aside class="zij"><div>' + merk + '<div class="vanregels">' + vanRegels.map(esc).join('<br>') + '</div></div><div class="meta">' + metaDivs + '</div>' + (betaal ? '<div class="betaal"><div class="lbl">' + t.betalen + '</div>' + betaal + '</div>' : '') + '</aside>' +
       '<main class="hoofd"><div class="inhoud"><div class="titel">' + titel + '<small>' + esc(d.nummer || '') + '</small></div>' + aanBlok + boven + regels + totalen + onder + '</div></main>';
   } else if (nr === 5) {
@@ -286,10 +310,11 @@ export function factuurHtml(data, sjabloon) {
     blad = '<div class="inhoud"><div class="kop"><div>' + merk + '</div><div class="vanregels">' + vanRegels.map(esc).join('<br>') + '</div></div><div class="titel">' + titel + '</div>' +
       '<div class="raster">' + aanBlok + meta + bedrag + '</div>' + boven + regels + totalen + onder + '</div>' + voet;
   } else {
-    blad = '<div class="inhoud"><div class="kaart kop"><div>' + merk + '<div class="vanregels">' + vanRegels.map(esc).join(' · ') + '</div></div><div class="titel">' + titel + '</div></div>' + meta + aanBlok +
+    const metaTabel = '<table class="meta">' + metaItems.map((m) => '<tr><td>' + m[0] + '</td><td>' + m[1] + '</td></tr>').join('') + '</table>';
+    blad = '<div class="inhoud"><div class="kaart kop"><div>' + merk + vanRij + '</div><div class="titel">' + titel + '</div></div><div class="kaart aanmeta">' + aanBlok + metaTabel + '</div>' +
       '<div class="kaart">' + boven + regels + totalen + onder + '</div></div>' + voet;
   }
-  return '<!doctype html><html lang="' + (d.taal === 'en' ? 'en' : 'nl') + '"><head><meta charset="utf-8"><title>' + esc(titel + ' ' + (d.nummer || '')) + '</title><style>' + STIJL.basis + STIJL[nr] + '</style></head><body><div class="blad">' + blad + '</div></body></html>';
+  return '<!doctype html><html lang="' + (d.taal === 'en' ? 'en' : 'nl') + '"><head><meta charset="utf-8"><title>' + esc(titel + ' ' + (d.nummer || '')) + '</title><style>' + STIJL.basis + STIJL[nr] + '</style></head><body' + (vol ? ' class="vol"' : '') + '><div class="blad">' + blad + '</div></body></html>';
 }
 
 export const SJABLONEN = [
