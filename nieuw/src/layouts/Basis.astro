@@ -3,6 +3,9 @@ import '../styles/basis.css';
 import Kop from '../components/Kop.astro';
 import Voet from '../components/Voet.astro';
 import Extras from '../components/Extras.astro';
+// consent.js en bron.js inline in de head: zelfde volgorde (consent vóór GTM), zonder twee blokkerende verzoeken.
+import consentJs from '../../public/consent.js?raw';
+import bronJs from '../../public/bron.js?raw';
 
 interface Props {
   titel: string;
@@ -27,8 +30,8 @@ const ogLocale = { nl: 'nl_NL', en: 'en_US', ja: 'ja_JP' }[taal];
 <html lang={taal}>
 <head>
 <meta charset="utf-8">
-<script is:inline src="/consent.js"></script>
-<script is:inline src="/bron.js"></script>
+<script is:inline set:html={consentJs}></script>
+<script is:inline set:html={bronJs}></script>
 <!-- Google Tag Manager -->
 <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
