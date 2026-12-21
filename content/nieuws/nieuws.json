@@ -11,7 +11,10 @@
     "taal": "nl",
     "blogSlug": "reclaim-dutch-vat-unpaid-invoices",
     "cluster": "zzp-btw",
-    "toon": false
+    "toon": false,
+    "impressies": 4,
+    "impressiesBijgewerkt": "2026-12-21",
+    "reacties": 0
   },
   {
     "id": "urn:li:share:7538905857074438144",
@@ -25,7 +28,10 @@
     "taal": "en",
     "blogSlug": "business-bank-account-netherlands-daft-order",
     "cluster": "daft-verlenging",
-    "toon": false
+    "toon": false,
+    "impressies": 2,
+    "impressiesBijgewerkt": "2026-12-21",
+    "reacties": 0
   },
   {
     "id": "urn:li:ugcPost:7538543478155419648",
@@ -59,8 +65,8 @@
     "blogSlug": "dga-salary-2026-separate-payroll-midyear-start",
     "cluster": "bv-dga",
     "toon": false,
-    "impressies": 4,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 5,
+    "impressiesBijgewerkt": "2026-12-21",
     "reacties": 0
   },
   {
@@ -76,9 +82,9 @@
     "blogSlug": null,
     "cluster": "ib-aangifte",
     "toon": true,
-    "impressies": 503,
-    "impressiesBijgewerkt": "2026-12-14",
-    "reacties": 7
+    "impressies": 759,
+    "impressiesBijgewerkt": "2026-12-21",
+    "reacties": 8
   },
   {
     "id": "urn:li:ugcPost:7536006745693933568",
@@ -214,8 +220,8 @@
     "blogSlug": null,
     "cluster": "zzp-btw",
     "toon": true,
-    "impressies": 501,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 509,
+    "impressiesBijgewerkt": "2026-12-21",
     "reacties": 5
   },
   {
@@ -320,8 +326,8 @@
     "blogSlug": null,
     "cluster": "bv-dga",
     "toon": true,
-    "impressies": 971,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 973,
+    "impressiesBijgewerkt": "2026-12-21",
     "reacties": 16
   },
   {
@@ -456,8 +462,8 @@
     "taal": "nl",
     "cluster": "bv-dga",
     "blogSlug": null,
-    "impressies": 439,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 440,
+    "impressiesBijgewerkt": "2026-12-21",
     "reacties": 5
   },
   {
@@ -725,8 +731,8 @@
     "taal": "nl",
     "cluster": "zzp-btw",
     "blogSlug": null,
-    "impressies": 752,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 754,
+    "impressiesBijgewerkt": "2026-12-21",
     "reacties": 10
   },
   {
@@ -742,8 +748,8 @@
     "taal": "nl",
     "cluster": "jaarwerk",
     "blogSlug": null,
-    "impressies": 361,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 363,
+    "impressiesBijgewerkt": "2026-12-21",
     "reacties": 8
   },
   {
