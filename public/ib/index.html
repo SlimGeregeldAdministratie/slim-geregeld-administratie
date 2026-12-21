@@ -721,6 +721,42 @@
             </div>
           </div>
         </div>
+        <div class="veld met-partner-alleen">
+          <span class="vraag">Werkte {ander} mee in dit bedrijf? <span class="verplicht">*</span>
+            <span class="bij">Bijvoorbeeld met de administratie, klanten of de website. Dan krijg je soms extra aftrek.</span></span>
+          <div class="opties">
+            <label class="keuze"><input type="radio" name="{p}meewerk" value="ja" required><span class="titel">Ja</span></label>
+            <label class="keuze"><input type="radio" name="{p}meewerk" value="nee"><span class="titel">Nee</span></label>
+          </div>
+          <div class="vervolg" data-als="{p}meewerk=ja">
+            <div class="veld">
+              <span class="vraag">Hoeveel uur ongeveer, over het hele jaar? <span class="verplicht">*</span>
+                <span class="bij">525 uur is ongeveer 10 uur per week. Een schatting is goed.</span></span>
+              <div class="lijst">
+                <label class="keuze"><input type="radio" name="{p}meewerk_uren" value="tot525" required><span class="titel">Minder dan 525 uur</span></label>
+                <label class="keuze"><input type="radio" name="{p}meewerk_uren" value="525-875"><span class="titel">525 tot 875 uur</span></label>
+                <label class="keuze"><input type="radio" name="{p}meewerk_uren" value="875-1225"><span class="titel">875 tot 1.225 uur</span></label>
+                <label class="keuze"><input type="radio" name="{p}meewerk_uren" value="1225-1750"><span class="titel">1.225 tot 1.750 uur</span></label>
+                <label class="keuze"><input type="radio" name="{p}meewerk_uren" value="1750plus"><span class="titel">1.750 uur of meer</span></label>
+              </div>
+            </div>
+            <div class="vervolg" data-als="{p}meewerk_uren=525-875|875-1225|1225-1750|1750plus">
+              <div class="veld">
+                <span class="vraag">Kreeg {ander} daarvoor betaald uit het bedrijf? <span class="verplicht">*</span></span>
+                <div class="lijst">
+                  <label class="keuze"><input type="radio" name="{p}meewerk_vergoeding" value="geen" required><span class="titel">Nee</span></label>
+                  <label class="keuze"><input type="radio" name="{p}meewerk_vergoeding" value="onder5000"><span class="titel">Ja, minder dan € 5.000 over het jaar</span></label>
+                  <label class="keuze"><input type="radio" name="{p}meewerk_vergoeding" value="5000plus"><span class="titel">Ja, € 5.000 of meer over het jaar</span></label>
+                </div>
+              </div>
+              <div class="upload">
+                <label class="vraag">Overzicht van de uren van {ander}<span class="opt">optioneel</span>
+                  <span class="bij">Per week of maand wat er gedaan is, is genoeg. De Belastingdienst kan erom vragen.</span></label>
+                <input type="file" data-vak="{p}meewerk_urenlijst" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.csv">
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="veld">
           <span class="vraag">Is het bedrijf in de laatste 5 jaar gestart? <span class="verplicht">*</span></span>
           <div class="opties">
@@ -913,6 +949,16 @@
     'In de 5 jaar daarvoor ook al ondernemer geweest?': 'Self-employed at any time in the 5 years before that?',
     'Met een ander bedrijf, of als zzp\'er. Dat bepaalt welke starterskorting je krijgt.': 'With another business, or as a freelancer. This decides which starter deduction you get.',
     'Werkte {wie} 1.225 uur of meer aan het bedrijf?':'Did {wie} work 1,225 hours or more on the business?',
+    'Werkte {ander} mee in dit bedrijf?': 'Did {ander} help out in this business?',
+    'Bijvoorbeeld met de administratie, klanten of de website. Dan krijg je soms extra aftrek.': 'For example with the bookkeeping, customers or the website. This can give you an extra deduction.',
+    'Hoeveel uur ongeveer, over het hele jaar?': 'Roughly how many hours, over the whole year?',
+    '525 uur is ongeveer 10 uur per week. Een schatting is goed.': '525 hours is about 10 hours a week. An estimate is fine.',
+    'Minder dan 525 uur': 'Less than 525 hours', '525 tot 875 uur': '525 to 875 hours', '875 tot 1.225 uur': '875 to 1,225 hours',
+    '1.225 tot 1.750 uur': '1,225 to 1,750 hours', '1.750 uur of meer': '1,750 hours or more',
+    'Kreeg {ander} daarvoor betaald uit het bedrijf?': 'Was {ander} paid for this by the business?',
+    'Ja, minder dan € 5.000 over het jaar': 'Yes, less than € 5,000 for the year', 'Ja, € 5.000 of meer over het jaar': 'Yes, € 5,000 or more for the year',
+    'Overzicht van de uren van {ander}': 'Overview of the hours of {ander}',
+    'Per week of maand wat er gedaan is, is genoeg. De Belastingdienst kan erom vragen.': 'What was done per week or month is enough. The tax authorities may ask for it.',
     'Gemiddeld 24 uur per week. Reistijd, acquisitie en administratie tellen mee. Uren in loondienst niet.': 'About 24 hours a week. Travel, finding clients and admin count. Hours as an employee do not.',
     'Urenoverzicht, als je dat hebt': 'Hours overview, if you have one',
     'Per week of maand wat je deed is genoeg. Geen overzicht? Je agenda, offertes en facturen laten de uren ook zien.': 'What you did per week or month is enough. No overview? Your calendar, quotes and invoices can show the hours too.',
@@ -1213,7 +1259,9 @@
           var nm = '<span class="nm-' + x.p + '"></span>';
           // "you ... your own business" klopt niet voor de partner: daar "their"
           var h = x.p === 'jij_' ? html : html.replace(/\{wie\} have your own/g, '{wie} have their own');
-          return h.replace(/\{p\}/g, x.p).replace(/\{Naam\}/g, nm)
+          // {ander} is de naam van de ander: bij jou de partner, bij de partner jij
+          var ander = '<span class="nm-' + (x.p === 'jij_' ? 'partner_' : 'jij_') + '"></span>';
+          return h.replace(/\{p\}/g, x.p).replace(/\{Naam\}/g, nm).replace(/\{ander\}/g, ander)
             .replace(/\{wie\}/g, x.p === 'jij_' ? T('je','you') : nm).replace(/\{Wie\}/g, x.p === 'jij_' ? T('Je','You') : nm);
         }).join('');
         c.classList.toggle('met-partner', lijst.length > 1);
