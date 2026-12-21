@@ -28,7 +28,7 @@
 .v-daft .doc-wrap{position:relative}
 .v-daft .doc-label{position:absolute;z-index:2;top:-.7rem;left:1.3rem;background:var(--ink);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.32em .8em;border-radius:99px}
 .v-daft .doc{background:#fff;border:1px solid var(--rand);border-radius:var(--r-groot);box-shadow:var(--schaduw-diep);padding:1.7rem 1.6rem 1.5rem;font-size:.86rem;line-height:1.5}
-.v-daft .doc h4{font-size:1rem;letter-spacing:-.02em}
+.v-daft .doc h4,.v-daft .doc .doc-titel{font-size:1rem;letter-spacing:-.02em;font-weight:700;color:var(--ink);margin:0}
 .v-daft .doc .doc-sub{font-size:.76rem;color:var(--muted);margin-top:.1rem}
 .v-daft .doc hr{border:none;border-top:1px solid var(--rand);margin:1rem 0}
 .v-daft .doc-rij{display:flex;justify-content:space-between;gap:1rem;padding:.32rem 0;color:var(--ink-2)}

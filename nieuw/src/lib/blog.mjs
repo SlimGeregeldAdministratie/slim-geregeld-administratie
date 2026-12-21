@@ -170,8 +170,8 @@ export function auteurs(B) {
       id: B + '/#miguel',
       functie: { nl: 'DAFT-specialist', en: 'DAFT specialist', ja: 'DAFTスペシャリスト' },
       bio: {
-        nl: 'Miguel Weema is DAFT-specialist bij Slim Geregeld Administratie.',
-        en: 'Miguel Weema is the DAFT specialist at Slim Geregeld Administratie.',
+        nl: 'Miguel Weema is DAFT-specialist bij Slim Geregeld Administratie en begeleidt Amerikaanse ondernemers bij hun openingsbalans en verlenging.',
+        en: 'Miguel Weema is the DAFT specialist at Slim Geregeld Administratie and guides American entrepreneurs through their opening balance sheet and renewal.',
         ja: 'Miguel Weema は Slim Geregeld Administratie の DAFT スペシャリストです。',
       },
       url: { nl: AUTEURPADEN.miguel.nl, en: AUTEURPADEN.miguel.en, ja: AUTEURPADEN.miguel.en },

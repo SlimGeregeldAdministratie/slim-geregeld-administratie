@@ -19,7 +19,9 @@ const index = stukken.length > 0 || sleutel === 'kyle';
 const nieuwste = stukken.reduce((m: string, s: any) => ((s.updated || s.date) > m ? (s.updated || s.date) : m), '2026-11-05');
 const pad = AUTEURPADEN[sleutel][taal];
 const u = B + pad;
-const omschrijving = `${a.naam}, ${a.functie[taal]} bij Slim Geregeld Administratie.`.slice(0, 155);
+// De bio als omschrijving als die tussen 70 en 160 tekens valt, anders de korte vaste zin.
+const bio = a.bio?.[taal] || '';
+const omschrijving = bio.length >= 70 && bio.length <= 160 ? bio : `${a.naam}, ${a.functie[taal]} bij Slim Geregeld Administratie.`.slice(0, 155);
 const persoon = a.schema(taal);
 const graaf = [...metKyle(taal, persoon),
   { '@type': 'ProfilePage', '@id': u + '#webpage', url: u, name: TEKST.titel(a.naam), description: omschrijving, inLanguage: taal, isPartOf: { '@id': SITE['@id'] },

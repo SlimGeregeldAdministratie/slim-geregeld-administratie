@@ -13,6 +13,7 @@ export const PROFIELEN = {
   instagram: 'https://www.instagram.com/slimgeregeldadministratie/',
   // Google Bedrijfsprofiel, via de CID uit de Maps-link op de site.
   google: 'https://www.google.com/maps?cid=13727417383100848193',
+  youtube: 'https://www.youtube.com/@SlimGeregeldAdministratie',
 };
 
 export const AUTEURPADEN = {
@@ -25,6 +26,8 @@ const pad = (p) => B + p.split('/').map(encodeURIComponent).join('/');
 export const ORG = {
   '@type': ['AccountingService', 'ProfessionalService'], '@id': B + '/#org',
   name: 'Slim Geregeld Administratie', alternateName: 'Slim Geregeld', url: B + '/',
+  description: 'Boekhoudkantoor van Kyle Bouwmeester, Becon-geregistreerd boekhouder in Koog aan de Zaan. Boekhouding, btw-aangifte en aangifte inkomstenbelasting voor zzp\'ers met een eenmanszaak of vof en kleine bv\'s, en de getekende openingsbalans voor DAFT en DJTT.',
+  knowsAbout: ['boekhouding voor zzp\'ers', 'btw-aangifte', 'aangifte inkomstenbelasting', 'jaarrekening bv', 'Moneybird', 'DAFT openingsbalans', 'DJTT openingsbalans', 'IND-formulier 7524'],
   logo: { '@type': 'ImageObject', '@id': B + '/#logo', url: pad('/Slim Geregeld Administratie - Pictogram logo transparant 500x500.png'), width: 500, height: 500, caption: 'Slim Geregeld Administratie' },
   image: B + '/slim-geregeld-preview.jpg',
   email: 'kyle@slim-geregeld.nl', telephone: '+31621311043',
@@ -35,7 +38,7 @@ export const ORG = {
   identifier: { '@type': 'PropertyValue', propertyID: 'KVK', value: '92596991' },
   vatID: 'NL004963420B24',
   founder: { '@id': B + '/#kyle' },
-  sameAs: [PROFIELEN.bedrijfLinkedin, PROFIELEN.moneybird, PROFIELEN.google, PROFIELEN.instagram],
+  sameAs: [PROFIELEN.bedrijfLinkedin, PROFIELEN.moneybird, PROFIELEN.google, PROFIELEN.instagram, PROFIELEN.youtube],
 };
 
 const BECON = {
