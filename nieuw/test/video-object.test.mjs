@@ -3,7 +3,7 @@
 // Draai: npm --prefix nieuw test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { videoObject } from '../src/lib/blog.mjs';
+import { videoObject, datumTijd } from '../src/lib/blog.mjs';
 
 const B = 'https://slim-geregeld.nl';
 const post = (media, extra = {}) => ({ titel: 'Test', tekst: 'Eerste alinea.', datum: '2026-12-22', media: { type: 'video', transcript: 'Tekst.', ...media }, ...extra });
@@ -29,4 +29,10 @@ test('eigen mp4 zonder poster en zonder afbeelding: standaard deelbeeld, nooit n
     const v = videoObject(post({ src: '/nieuws/media/x/video.mp4' }, { afbeelding }), B);
     assert.equal(v.thumbnailUrl, B + '/slim-geregeld-preview.jpg');
   }
+});
+
+test('uploadDate met tijd en Amsterdamse tijdzone (winter +01:00, zomer +02:00)', () => {
+  assert.equal(videoObject(post({ src: '/nieuws/media/x/video.mp4' }), B).uploadDate, '2026-12-22T11:00:00+01:00');
+  assert.equal(datumTijd('2026-07-01'), '2026-07-01T11:00:00+02:00');
+  assert.equal(datumTijd('2026-12-22T09:30:00+01:00'), '2026-12-22T09:30:00+01:00');
 });

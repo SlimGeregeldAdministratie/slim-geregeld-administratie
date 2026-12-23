@@ -206,7 +206,7 @@ test('/nieuws/: carrousel als dia\'s met tekst en pdf, video met transcript en V
   const posts = soort(n, 'CollectionPage')[0].mainEntity.itemListElement.map((x) => x.item);
   const video = posts.find((x) => x.video).video;
   assert.equal(video['@type'], 'VideoObject');
-  assert.equal(video.uploadDate, '2026-11-02');
+  assert.equal(video.uploadDate, '2026-11-02T11:00:00+01:00');
   assert.equal(video.embedUrl, 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ');
   assert.ok(video.thumbnailUrl && video.transcript && video.name);
   assert.equal(posts.find((x) => Array.isArray(x.image)).image.length, 3);

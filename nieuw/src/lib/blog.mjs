@@ -352,12 +352,21 @@ function maten(bestand) {
 }
 const maatAttr = (map, p) => { const m = maten(mediaBestand(map, p)); return m ? ` width="${m[0]}" height="${m[1]}"` : ''; };
 
+// Google wil bij uploadDate een tijd met tijdzone (Search Console, 23-12-2026). De posts
+// hebben alleen een datum; de planner plaatst om 11:00 Amsterdamse tijd.
+export function datumTijd(d) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return d;
+  const tz = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Amsterdam', timeZoneName: 'longOffset' })
+    .formatToParts(new Date(d + 'T10:00:00Z')).find((x) => x.type === 'timeZoneName').value.replace('GMT', '') || '+00:00';
+  return `${d}T11:00:00${tz}`;
+}
+
 // VideoObject voor een nieuwspost met video (seo-paginas.mjs zet het in de ItemList).
 export function videoObject(n, B) {
   const v = n.media;
   const yt = youtubeId(v.src);
   return {
-    '@type': 'VideoObject', name: (n.titel || alineas(n.tekst)[0]).slice(0, 110), description: alineas(n.tekst)[0].slice(0, 300), uploadDate: n.datum,
+    '@type': 'VideoObject', name: (n.titel || alineas(n.tekst)[0]).slice(0, 110), description: alineas(n.tekst)[0].slice(0, 300), uploadDate: datumTijd(n.datum),
     // Google eist thumbnailUrl; zonder poster, YouTube of afbeelding het standaard deelbeeld.
     thumbnailUrl: v.poster ? B + v.poster : (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : (n.afbeelding ? (n.afbeelding.startsWith('/') ? B + n.afbeelding : n.afbeelding) : B + '/slim-geregeld-preview.jpg')),
     ...(yt ? { embedUrl: `https://www.youtube-nocookie.com/embed/${yt}` } : { contentUrl: B + v.src }),
