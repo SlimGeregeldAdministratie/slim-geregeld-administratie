@@ -333,7 +333,8 @@ export function videoObject(n, B) {
   const yt = youtubeId(v.src);
   return {
     '@type': 'VideoObject', name: (n.titel || alineas(n.tekst)[0]).slice(0, 110), description: alineas(n.tekst)[0].slice(0, 300), uploadDate: n.datum,
-    thumbnailUrl: v.poster ? B + v.poster : (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : (n.afbeelding?.startsWith('/') ? B + n.afbeelding : n.afbeelding)),
+    // Google eist thumbnailUrl; zonder poster, YouTube of afbeelding het standaard deelbeeld.
+    thumbnailUrl: v.poster ? B + v.poster : (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : (n.afbeelding ? (n.afbeelding.startsWith('/') ? B + n.afbeelding : n.afbeelding) : B + '/slim-geregeld-preview.jpg')),
     ...(yt ? { embedUrl: `https://www.youtube-nocookie.com/embed/${yt}` } : { contentUrl: B + v.src }),
     transcript: v.transcript, inLanguage: n.taal || 'nl',
   };

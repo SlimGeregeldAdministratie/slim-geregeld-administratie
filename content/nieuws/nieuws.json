@@ -15,7 +15,8 @@
     "media": {
       "type": "video",
       "src": "/nieuws/media/7541201272692023296/video.mp4",
-      "transcript": "Video (WhatsApp-mockup van /slim): twee bonnetjes als foto, Slim boekt ze"
+      "transcript": "Video (WhatsApp-mockup van /slim): twee bonnetjes als foto, Slim boekt ze",
+      "poster": "/nieuws/media/7541201272692023296/poster.jpg"
     }
   },
   {
@@ -68,7 +69,8 @@
     "media": {
       "type": "video",
       "src": "/nieuws/media/7538543478155419648/video.mp4",
-      "transcript": "Video (WhatsApp-mockup van /slim): seintje voor het einde van het gratis halfjaar, Doorgaan, bevestiging"
+      "transcript": "Video (WhatsApp-mockup van /slim): seintje voor het einde van het gratis halfjaar, Doorgaan, bevestiging",
+      "poster": "/nieuws/media/7538543478155419648/poster.jpg"
     }
   },
   {
@@ -121,7 +123,8 @@
     "media": {
       "type": "video",
       "src": "/nieuws/media/7536006745693933568/video.mp4",
-      "transcript": "Video (WhatsApp-mockup van /slim): factuur inspreken, pdf nakijken, akkoord, verstuurd"
+      "transcript": "Video (WhatsApp-mockup van /slim): factuur inspreken, pdf nakijken, akkoord, verstuurd",
+      "poster": "/nieuws/media/7536006745693933568/poster.jpg"
     }
   },
   {
