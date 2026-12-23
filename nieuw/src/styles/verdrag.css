@@ -109,3 +109,6 @@
 /* Intro onder een sectiekop: niet op 42rem afbreken als het op één regel past
    (Kyle 23-11-2026, "IND form 7524 lists..." stond op twee regels). */
 .verdrag .sectie-kop{max-width:66rem}
+
+/* Wijzigingsdatum onder de veelgestelde vragen (lib/bijgewerkt.mjs). */
+.verdrag p.bijgewerkt{margin-top:18px;font-size:.85rem;color:var(--grijs)}
