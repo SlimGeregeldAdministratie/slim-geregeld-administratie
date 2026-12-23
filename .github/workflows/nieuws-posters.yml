@@ -1,0 +1,57 @@
+# Poster bij nieuwe nieuwsvideo's. De LinkedIn-planner (n8n) zet een video als
+# content/nieuws/media/<id>/video.mp4 op main zonder stilstaand beeld. Google Search
+# Console eist een thumbnail bij een VideoObject (23-12-2026). Deze Action maakt met
+# ffmpeg een frame op 1 s als poster.jpg, zet media.poster in nieuws.json en pusht
+# naar main; Netlify bouwt daarna opnieuw. Doet niets als alle video's al een poster
+# hebben. Gratis: publieke repo. Lokaal: node scripts/nieuws-posters.mjs
+name: Nieuws-posters
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - content/nieuws/nieuws.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nieuws-posters
+  cancel-in-progress: false
+
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Posters maken
+        id: maak
+        run: echo "aantal=$(node scripts/nieuws-posters.mjs)" >> "$GITHUB_OUTPUT"
+
+      - name: Naar main
+        if: steps.maak.outputs.aantal != '0'
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/nieuws
+          git commit -q -m "Nieuws: poster bij ${{ steps.maak.outputs.aantal }} video('s)"
+          # n8n kan intussen nieuws.json bijwerken: opnieuw ophalen en het nog eens proberen.
+          for poging in 1 2 3; do
+            if git push -q origin HEAD:main; then exit 0; fi
+            git fetch -q origin main && git reset -q --hard origin/main
+            [ "$(node scripts/nieuws-posters.mjs)" = "0" ] && exit 0
+            git add content/nieuws && git commit -q -m "Nieuws: poster bij nieuwe video('s)"
+            sleep 5
+          done
+          exit 1
