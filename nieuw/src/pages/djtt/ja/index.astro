@@ -10,7 +10,8 @@ import '../../../styles/verdrag.css';
 import inhoud from '../../../inhoud/djttja.html?raw';
 import Bewijs from '../../../components/Bewijs.astro';
 import GoogleReviews from '../../../components/GoogleReviews.astro';
-const [voor, rest] = inhoud.split('<!--SCORES-->');
+import { metDatum } from '../../../lib/bijgewerkt.mjs';
+const [voor, rest] = metDatum(inhoud, 'src/pages/djtt/ja/index.astro', 'ja').split('<!--SCORES-->');
 const [midden, na] = rest.split('<!--REVIEWS-->');
 ---
 <Basis
