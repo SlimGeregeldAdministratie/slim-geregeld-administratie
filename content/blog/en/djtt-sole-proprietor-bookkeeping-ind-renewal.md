@@ -20,6 +20,8 @@ faq:
   - q: "Does the first-application change make the opening balance sheet unnecessary?"
     a: "No. Since April 2024, the IND has not required an opening balance sheet for a first treaty application, but it remains evidence of the investment and relevant for renewal, checks, changes of residence purpose and often the bank."
 kort: ["A spreadsheet can be a normal starting point for your bookkeeping.", "The EUR 4,500 investment concerns equity, calculated as assets minus debts.", "IND renewal requires accounts covering the previous year and the current year so far."]
+klikken: 0
+klikkenBijgewerkt: 2026-12-28
 status: live
 image: /blog/img/djtt-sole-proprietor-bookkeeping-ind-renewal.png
 ---

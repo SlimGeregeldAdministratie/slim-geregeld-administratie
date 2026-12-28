@@ -18,6 +18,8 @@ faq:
   - q: "Do private withdrawals reduce my business profit?"
     a: "Private withdrawals reduce business equity. They are not deductible business expenses."
 kort: ["You can prepare your own annual figures and outsource only your income tax return.", "Hand over accounts that reconcile with your records, plus relevant personal information.", "Agree beforehand who checks the figures and processes tax adjustments."]
+klikken: 0
+klikkenBijgewerkt: 2026-12-28
 status: live
 image: /blog/img/accountant-income-tax-return-own-annual-figures.png
 ---
