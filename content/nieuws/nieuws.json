@@ -11,7 +11,10 @@
     "taal": "nl",
     "blogSlug": "accounts-tax-return-differ-dutch-mortgage",
     "cluster": "zzp-btw",
-    "toon": false
+    "toon": false,
+    "impressies": 1,
+    "impressiesBijgewerkt": "2026-12-28",
+    "reacties": 0
   },
   {
     "id": "urn:li:share:7541804929456300032",
@@ -25,7 +28,10 @@
     "taal": "nl",
     "blogSlug": null,
     "cluster": "ib-aangifte",
-    "toon": true
+    "toon": true,
+    "impressies": 9123,
+    "impressiesBijgewerkt": "2026-12-28",
+    "reacties": 10
   },
   {
     "id": "urn:li:ugcPost:7541201272692023296",
@@ -60,8 +66,8 @@
     "blogSlug": "reclaim-dutch-vat-unpaid-invoices",
     "cluster": "zzp-btw",
     "toon": false,
-    "impressies": 4,
-    "impressiesBijgewerkt": "2026-12-21",
+    "impressies": 9,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 0
   },
   {
@@ -114,9 +120,9 @@
     "blogSlug": "dga-salary-2026-separate-payroll-midyear-start",
     "cluster": "bv-dga",
     "toon": false,
-    "impressies": 5,
-    "impressiesBijgewerkt": "2026-12-21",
-    "reacties": 0
+    "impressies": 6,
+    "impressiesBijgewerkt": "2026-12-28",
+    "reacties": 1
   },
   {
     "id": "urn:li:share:7536731518703116290",
@@ -131,8 +137,8 @@
     "blogSlug": null,
     "cluster": "ib-aangifte",
     "toon": true,
-    "impressies": 759,
-    "impressiesBijgewerkt": "2026-12-21",
+    "impressies": 793,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 8
   },
   {
@@ -270,8 +276,8 @@
     "blogSlug": null,
     "cluster": "zzp-btw",
     "toon": true,
-    "impressies": 509,
-    "impressiesBijgewerkt": "2026-12-21",
+    "impressies": 513,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 5
   },
   {
@@ -287,8 +293,8 @@
     "blogSlug": "daft-after-approval-six-months-to-invest",
     "cluster": "daft-verlenging",
     "toon": false,
-    "impressies": 16,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 18,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 0
   },
   {
@@ -359,8 +365,8 @@
     "blogSlug": null,
     "cluster": "daft-verlenging",
     "toon": true,
-    "impressies": 157,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 160,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 4
   },
   {
@@ -376,8 +382,8 @@
     "blogSlug": null,
     "cluster": "bv-dga",
     "toon": true,
-    "impressies": 973,
-    "impressiesBijgewerkt": "2026-12-21",
+    "impressies": 976,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 16
   },
   {
@@ -393,8 +399,8 @@
     "taal": "nl",
     "cluster": "zzp-btw",
     "blogSlug": null,
-    "impressies": 138,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 140,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 5
   },
   {
@@ -410,8 +416,8 @@
     "taal": "nl",
     "cluster": "bv-dga",
     "blogSlug": null,
-    "impressies": 251,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 253,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 6
   },
   {
@@ -427,8 +433,8 @@
     "taal": "nl",
     "cluster": "bv-dga",
     "blogSlug": null,
-    "impressies": 153,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 155,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 6
   },
   {
@@ -444,8 +450,8 @@
     "taal": "nl",
     "cluster": "zzp-btw",
     "blogSlug": null,
-    "impressies": 294,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 296,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 8
   },
   {
@@ -478,8 +484,8 @@
     "taal": "nl",
     "cluster": "bv-dga",
     "blogSlug": null,
-    "impressies": 348,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 350,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 7
   },
   {
@@ -495,8 +501,8 @@
     "taal": "nl",
     "cluster": "zzp-btw",
     "blogSlug": null,
-    "impressies": 444,
-    "impressiesBijgewerkt": "2026-12-07",
+    "impressies": 446,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 8
   },
   {
@@ -512,8 +518,8 @@
     "taal": "nl",
     "cluster": "bv-dga",
     "blogSlug": null,
-    "impressies": 440,
-    "impressiesBijgewerkt": "2026-12-21",
+    "impressies": 442,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 5
   },
   {
@@ -529,8 +535,8 @@
     "taal": "nl",
     "cluster": "ib-aangifte",
     "blogSlug": null,
-    "impressies": 241,
-    "impressiesBijgewerkt": "2026-12-07",
+    "impressies": 243,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 10
   },
   {
@@ -563,8 +569,8 @@
     "taal": "nl",
     "cluster": "zzp-btw",
     "blogSlug": null,
-    "impressies": 329,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 331,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 10
   },
   {
@@ -597,8 +603,8 @@
     "taal": "nl",
     "cluster": "zzp-btw",
     "blogSlug": null,
-    "impressies": 321,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 323,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 5
   },
   {
@@ -631,8 +637,8 @@
     "taal": "nl",
     "cluster": "zzp-btw",
     "blogSlug": null,
-    "impressies": 302,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 304,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 8
   },
   {
@@ -648,8 +654,8 @@
     "taal": "nl",
     "cluster": "bv-dga",
     "blogSlug": null,
-    "impressies": 482,
-    "impressiesBijgewerkt": "2026-11-04",
+    "impressies": 484,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 13
   },
   {
@@ -682,8 +688,8 @@
     "taal": "nl",
     "cluster": "bv-dga",
     "blogSlug": null,
-    "impressies": 306,
-    "impressiesBijgewerkt": "2026-11-04",
+    "impressies": 308,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 12
   },
   {
@@ -715,8 +721,8 @@
     "taal": "nl",
     "cluster": "zzp-btw",
     "blogSlug": null,
-    "impressies": 391,
-    "impressiesBijgewerkt": "2026-11-23",
+    "impressies": 393,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 8
   },
   {
@@ -748,8 +754,8 @@
     "taal": "nl",
     "cluster": "bv-dga",
     "blogSlug": null,
-    "impressies": 488,
-    "impressiesBijgewerkt": "2026-12-14",
+    "impressies": 490,
+    "impressiesBijgewerkt": "2026-12-28",
     "reacties": 9
   },
   {
