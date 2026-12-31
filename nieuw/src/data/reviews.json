@@ -1,9 +1,9 @@
 {
  "_uitleg": "Reviews en scores voor de site. De n8n-flow \"Site: reviews bijwerken\" werkt op de laatste dag van de maand de scores bij en voegt nieuwe reviews toe (minimaal 4 sterren, niet op de uitsluitlijst). Handmatig mag je branche, bedrijf, foto, link, vertaling en de volgorde aanpassen; die laat de flow staan. De lijst gezien bevat elke review die al beoordeeld is (getoond of bewust niet); alleen reviews die daar niet in staan voegt de flow toe, en daarna zet hij ze in gezien.",
- "bijgewerkt": "2026-11-30",
+ "bijgewerkt": "2026-12-31",
  "google": {
   "score": "4,9",
-  "aantal": 17,
+  "aantal": 18,
   "profiel": "https://g.page/r/CUGYPwNhlYG-EAE"
  },
  "moneybird": {
@@ -28,6 +28,7 @@
   "google:daan van der mark",
   "google:jeremy gomes",
   "google:jozsa-fetzer huba",
+  "google:lennard verhage",
   "google:mirte groen",
   "google:nosh van campenhout",
   "google:orlando guerra",
@@ -50,7 +51,8 @@
    "branche": "DAFT opening balance sheet",
    "sterren": 5,
    "taal": "en",
-   "tekst": "Kyle was extremely fast, efficient, accurate and personable. I am extremely happy with his service and would recommend him for others needing an opening balance sheet for their DAFT businesses."
+   "tekst": "Kyle was extremely fast, efficient, accurate and personable. I am extremely happy with his service and would recommend him for others needing an opening balance sheet for their DAFT businesses.",
+   "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT210bk5HcHJkVzFyV2pCdVZqSjBhMU5EY205UlJWRRAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841"
   },
   {
    "bron": "google",
@@ -59,7 +61,8 @@
    "sterren": 5,
    "taal": "en",
    "foto": "/img/reviews/orlando.png",
-   "tekst": "Very happy with the quick and precise services provided by Slim Geregeld in regards to establishing opening balances for my DAFT visa. Highly recommend Kyle's bookkeeping services in any regards!"
+   "tekst": "Very happy with the quick and precise services provided by Slim Geregeld in regards to establishing opening balances for my DAFT visa. Highly recommend Kyle's bookkeeping services in any regards!",
+   "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25NdFFqWlVNRkJtV1MxWFUwOHdaV1J0T0VoUmQxRRAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841"
   },
   {
    "bron": "google",
@@ -67,7 +70,8 @@
    "branche": "tax recovery project",
    "sterren": 5,
    "taal": "en",
-   "tekst": "I contacted Kyle with a tax recovery project. He was constructive, responsive, he worked extensively and delivered beyond expectations. I warmly recommend him!"
+   "tekst": "I contacted Kyle with a tax recovery project. He was constructive, responsive, he worked extensively and delivered beyond expectations. I warmly recommend him!",
+   "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25kT1JUSklTVXQ1VW1OQ1NTMUtNVkJmWkVacU5tYxAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841"
   },
   {
    "bron": "moneybird",
@@ -211,6 +215,16 @@
    "vertaling": "Top bookkeeper. Earlier this year, I started working with Kyle from SlimGeregeld Administratie for the bookkeeping of my BV. Kyle is committed, communicates proactively, and honors his agreements. He provides support where needed, thinks along with you, and offers valuable advice when he sees opportunities. A pleasant and reliable collaboration. Highly recommended!",
    "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT205NWJXVnJUVUpxTjNadGVqUmhNVXRVTmxKSWVtYxAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841",
    "branche": "consultant, bv"
+  },
+  {
+   "bron": "google",
+   "naam": "Lennard Verhage",
+   "sterren": 5,
+   "taal": "nl",
+   "tekst": "De samenwerking met Kyle verloopt uiterst vlot. Hij neemt de tijd, communiceert vlot en is erg duidelijk. Ik werk nu een jaar samen met Kyle en dat bevalt meer dan prima.",
+   "datum": "2026-12-10",
+   "vertaling": "Working with Kyle is going extremely smoothly. He takes his time, communicates effectively, and is very clear. I have been working with Kyle for a year now, and I am more than pleased.",
+   "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25wSmFHNW1abWgxVWtKR1UySkhVM2RpVUZSd1pXYxAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841"
   }
  ],
  "plaatsing": {},
@@ -238,5 +252,12 @@
   "Orlando Guerra|",
   "Rafaël Bossto|",
   "Umesh ten Kate|"
- ]
+ ],
+ "links": {
+  "google:barry sims": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT210bk5HcHJkVzFyV2pCdVZqSjBhMU5EY205UlJWRRAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841",
+  "google:orlando guerra": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25NdFFqWlVNRkJtV1MxWFUwOHdaV1J0T0VoUmQxRRAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841",
+  "google:jozsa-fetzer huba": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25kT1JUSklTVXQ1VW1OQ1NTMUtNVkJmWkVacU5tYxAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841",
+  "google:benthe bomans": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT205NWJXVnJUVUpxTjNadGVqUmhNVXRVTmxKSWVtYxAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841",
+  "google:lennard verhage": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25wSmFHNW1abWgxVWtKR1UySkhVM2RpVUZSd1pXYxAB!2m1!1s0x6e2416ab86cbb037:0xbe819561033f9841"
+ }
 }
